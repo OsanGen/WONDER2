@@ -1,0 +1,246 @@
+08_FINAL_BUILD_TARGET
+WONDERLAND: YELLOW BRAINS
+MVP Final Build Target (Context-Aware, Technical Finish Outline)
+Date: 2026-02-12
+
+PURPOSE
+This file defines the practical finish target for shipping a strong MVP build.
+It is intentionally context-aware to the current repository state so remaining work is real, bounded, and implementation-ready.
+
+AUTHORITATIVE PRECEDENCE
+1) This file (latest date) is the source of truth for final-target completion scope.
+2) README.md is source of truth for current implemented behavior snapshot.
+3) Core design specs remain authoritative unless they conflict with active overrides listed here.
+
+SOURCE REFERENCES
+- 00_GAME_OVERVIEW_AND_CORE_LOOP.txt
+- 01_DATA_MODEL_AND_ECS_ARCHITECTURE.txt
+- 02_HOUSE_GRAPH_AND_SCENE_ROUTING.txt
+- 03_SCENE_NODE_SPECS_CH1-CH11.txt
+- 04_RABBIT_AI_AND_DIALOGUE_SYSTEM.txt
+- 05_SCARE_DIRECTOR_AND_CONNECTOR_SEGMENTS.txt
+- 06_TENSION_FAIL_SAVE_BALANCE.txt
+- 07_MVP_IMPLEMENTATION_PLAN_AND_DEPLOYMENT.txt
+- README.md
+
+============================================================
+1) REPO-VERIFIED BASELINE (ALREADY IMPLEMENTED)
+============================================================
+Current build is beyond prototype and already satisfies major MVP structure:
+- Scenes: 11
+- Objective steps: 49
+- Set-piece beats: 46
+- Scare events: 20 (MICRO: 11, MESO: 9)
+- Dialogue lines: 81
+- Save schema: v5 with migration coverage
+- Runtime phases: MENU, SCENE, CONNECTOR, PRESSURE, WIN
+- Test/build gate: npm run check is clean
+
+Current architecture is valid for shipping MVP without major rewrites:
+- Data-driven content in JSON
+- Runtime orchestration in src/game/game.ts
+- Policy helpers extracted for fairness/rabbit/scare/telegraph/flow/capture
+- Strong deterministic/unit coverage for pacing-critical logic
+
+What is no longer a primary gap:
+- Scene content count depth (49/46 shape achieved)
+- Scare catalog breadth at MVP level (20 events with room-aware variants)
+- Core save/resume pipeline
+
+============================================================
+2) NON-NEGOTIABLE RULES (MVP SHIPPING CONTRACT)
+============================================================
+1. Always POV gameplay.
+2. Strict scene order 1 -> 11.
+3. One brain per scene, no brains in connectors.
+4. No softlocks; forward path must remain reachable.
+5. Data-driven progression and pacing rules.
+6. Browser performance/legibility first.
+7. Horror from pursuit, uncertainty, and space/audio lies, not gore.
+
+ACTIVE OVERRIDES (LOCKED)
+1. Brains are visible/readable in rooms.
+2. Brains auto-collect on look.
+3. Brains DO NOT drop on capture/death.
+4. Doors remain unlocked; pressure is delivered via AI/scare/tension, not lock friction.
+5. Door glyph guidance remains active for readability.
+
+============================================================
+3) MVP TECHNICAL DOCTRINE (HIGH IMPACT, LOW COMPLEXITY)
+============================================================
+Goal: maximize fear intensity per unit of implementation complexity.
+
+Doctrine A: Fast pressure loops over feature expansion.
+- Prefer tighter cadence and cleaner state transitions over adding systems.
+
+Doctrine B: Readable brutality.
+- Player must understand why danger increased, even when surprise is high.
+
+Doctrine C: Deterministic policies, stochastic presentation.
+- Core gating and pacing must be testable/deterministic.
+- Surface variation comes from weighted event selection and room variants.
+
+Doctrine D: Lightweight composition.
+- Reuse existing systems (Rabbit, Director, Flow, Capture, Visual policies).
+- Add small typed fields and policy helpers instead of large subsystem rewrites.
+
+Doctrine E: Fairness as force multiplier.
+- Ruthless pressure is allowed only when anti-frustration guards are explicit and tested.
+
+============================================================
+4) REMAINING REAL GAPS TO FINAL MVP QUALITY
+============================================================
+R1. Encounter rhythm consistency
+- Status: CLOSED (dead-air + rolling cadence simulation contract added).
+- Evidence: tests/scare-cadence-contract.spec.ts.
+
+R2. Rabbit hunt-cycle final readability
+- Status: CLOSED (fixed-seed late-scene burst/retreat/cooldown contract added).
+- Evidence: tests/rabbit-hunt-cycle-late.spec.ts.
+
+R3. Director orchestration polish
+- Status: CLOSED (signature spacing + shared fairness filters enforced for command/selector meso dispatch).
+- Evidence: tests/scare-signature-orchestration.spec.ts + tests/scare-role-rhythm.spec.ts + src/game/game.ts fireScareEvent connector meso gating + role-aware selector weighting.
+
+R4. Endgame frustration suppression (Scenes 9-11)
+- Status: CLOSED (repeated-catch assist + guide cadence + save/load continuity contract added).
+- Evidence: tests/endgame-repeated-catch.spec.ts.
+
+R5. Impact polish under comfort caps
+- Status: CLOSED (comfort/visual/audio bounds and late-intensity regression checks added).
+- Evidence: tests/impact-comfort-bounds.spec.ts.
+
+R6. Release hardening depth
+- Status: CLOSED (operational gate completion landed).
+- Remaining: none.
+- Evidence: tests/browser/progression.smoke.spec.ts, tests/browser/progression-sequence.smoke.spec.ts, tests/browser/win-resume-state.smoke.spec.ts, tests/browser/win-restart-continuity.smoke.spec.ts, tests/browser/resume-to-win.smoke.spec.ts, tests/browser/live-save-roundtrip.smoke.spec.ts, tests/browser/pressure-save-recovery.smoke.spec.ts, tests/browser/capture-recovery.smoke.spec.ts, tests/browser/menu-resume-loop.smoke.spec.ts, tests/browser/endgame-assist-continuity.smoke.spec.ts, tests/browser/save-load-continuity.smoke.spec.ts, tests/browser/save-corruption-recovery.smoke.spec.ts, tests/browser/restart-fresh-state.smoke.spec.ts, tests/browser/soak.smoke.spec.ts, tests/browser/runtimeGate.ts, tests/graph-restore.spec.ts, src/game/save.ts, src/game/game.ts, src/game/graph.ts, playwright.config.ts (chromium/firefox/webkit projects), package.json check:release, .github/workflows/release-hardening.yml (browser matrix + aggregate gate).
+
+============================================================
+5) TECHNICAL STRATEGY (LIGHTWEIGHT, IMPRESSIVE, MVP-SAFE)
+============================================================
+1. Keep architecture stable.
+- No engine migration.
+- No mechanics reboot.
+- No new dependency stack unless it removes measurable complexity.
+
+2. Improve quality through policy contracts.
+- Add minimal fields in existing types with backward-compatible defaults.
+- Enforce behavior through pure helper functions and tests.
+
+3. Use data-first tuning before code complexity.
+- Prefer JSON pacing/profile updates and selector weight policy before runtime branching.
+
+4. Instrument only what drives decisions.
+- Add lightweight runtime counters/telemetry for connector cadence and guide/meso spacing.
+- No heavy analytics layer.
+
+5. Preserve browser performance.
+- Keep hot paths allocation-light.
+- Reuse pooled visuals and existing material/mesh caches.
+
+============================================================
+6) DECISION-COMPLETE PR SEQUENCE
+============================================================
+PR1: Target Contract Rewrite + Baseline Lock [COMPLETE]
+Scope:
+- Update this file to current repo truth and remaining real gaps.
+- Align README references if any mismatch is discovered.
+Exit criteria:
+- Final target doc no longer claims already-closed gaps as open.
+
+PR2: Encounter Rhythm Contract (Dead-Air and Cadence) [COMPLETE]
+Scope:
+- Add deterministic pacing assertions for connector activity windows and dead-air ceilings.
+- Files: tests/scare-cadence-contract.spec.ts, src/game/scareDirector.ts, src/game/types.ts, src/game/data.ts.
+Implementation constraints:
+- Add threshold-based helper functions only; no new subsystem.
+Exit criteria:
+- Connector pacing tests fail on dead-air regressions and pass in tuned build.
+
+PR3: Rabbit Hunt-Cycle Finalization [COMPLETE]
+Scope:
+- Finalize burst/retreat/cooldown policy contract with optional pacing fields + deterministic late-scene tests.
+- Files: tests/rabbit-hunt-cycle-late.spec.ts, src/game/types.ts, src/game/data.ts.
+Implementation constraints:
+- No new Rabbit state enum values unless absolutely required.
+Exit criteria:
+- Deterministic tests prove improved hunt-cycle transitions across late scenes.
+
+PR4: Director Signature Orchestration Pass [COMPLETE]
+Scope:
+- Tighten meso spacing, post-peak-low valleys, and signature cooldown boundaries.
+- Ensure command-dispatched and director-dispatched meso obey same fairness filters.
+- Files: tests/scare-signature-orchestration.spec.ts, src/game/game.ts, src/game/scareDirector.ts, src/game/scareSelector.ts, src/game/scareRuntimePolicy.ts.
+Exit criteria:
+- No meso spam patterns; signature intervals stable in stress tests.
+
+PR5: Endgame Fairness Pass (Scenes 9-11) [COMPLETE]
+Scope:
+- Tune catch-assist and guide cadence for late scenes without flattening threat.
+- Files: tests/endgame-repeated-catch.spec.ts, src/game/game.ts, src/game/types.ts, src/game/data.ts.
+Exit criteria:
+- Repeat-catch loops reduce frustration while chase lethality remains high.
+
+PR6: Impact Polish Pass (Audio/Visual, Bounded) [COMPLETE]
+Scope:
+- Improve high-value event skins and scene-impact cues.
+- Keep comfort limits and visual policy constraints intact.
+- Files: tests/impact-comfort-bounds.spec.ts, src/game/audio.ts, src/game/visualDirector.ts.
+Exit criteria:
+- Perceived intensity increases without violating comfort caps or legibility tests.
+
+PR7: Release Hardening Gate [COMPLETE]
+Scope:
+- Add browser progression smoke coverage and long-session perf/soak checks.
+- Files: tests/browser/progression.smoke.spec.ts, tests/browser/progression-sequence.smoke.spec.ts, tests/browser/win-resume-state.smoke.spec.ts, tests/browser/win-restart-continuity.smoke.spec.ts, tests/browser/resume-to-win.smoke.spec.ts, tests/browser/live-save-roundtrip.smoke.spec.ts, tests/browser/pressure-save-recovery.smoke.spec.ts, tests/browser/capture-recovery.smoke.spec.ts, tests/browser/menu-resume-loop.smoke.spec.ts, tests/browser/endgame-assist-continuity.smoke.spec.ts, tests/browser/save-load-continuity.smoke.spec.ts, tests/browser/save-corruption-recovery.smoke.spec.ts, tests/browser/restart-fresh-state.smoke.spec.ts, tests/browser/soak.smoke.spec.ts, tests/browser/runtimeGate.ts, tests/graph-restore.spec.ts, src/game/save.ts, src/game/game.ts, src/game/graph.ts, playwright.config.ts, package.json, .github/workflows/release-hardening.yml.
+Exit criteria:
+- Full run reliability validated under repeat transitions/captures with no stale-state carryover.
+- Browser progression/win-resume/win-restart/resume-to-win/live-save/save-load/pressure-save/save-corruption/restart/capture/menu-resume/endgame-assist/soak scripts are green across Chromium/Firefox/WebKit CI matrix and aggregated by release-hardening gate job.
+
+============================================================
+7) PUBLIC API / INTERFACE CHANGES (MINIMAL + COMPATIBLE)
+============================================================
+If added, these must remain optional and backward compatible:
+1. ConnectorDef.rules: optional cadence guard fields for dead-air ceilings and guide frequency caps.
+2. RabbitScenePacingDef: optional hunt-shape fields (burst pressure window, retreat recovery floor).
+3. ScareEventDef: optional encounter-role metadata for rhythm weighting.
+4. Runtime pacing telemetry snapshot interface for tests/debug overlays.
+
+Compatibility requirements:
+- data.ts loaders must provide safe defaults.
+- Existing JSON should remain valid without migration edits.
+
+============================================================
+8) TEST CASES REQUIRED FOR MVP FINALIZATION
+============================================================
+1. Connector dead-air contract test. [IMPLEMENTED: tests/scare-cadence-contract.spec.ts]
+2. Guide cue cadence and lockout boundary test. [IMPLEMENTED: tests/scare-pacing.spec.ts + tests/endgame-repeated-catch.spec.ts]
+3. Rabbit hunt-cycle transition test under fixed seeds. [IMPLEMENTED: tests/rabbit-hunt-cycle-late.spec.ts]
+4. Endgame repeated-catch fairness test. [IMPLEMENTED: tests/endgame-repeated-catch.spec.ts + tests/browser/endgame-assist-continuity.smoke.spec.ts]
+5. Meso peak/valley and signature spacing test. [IMPLEMENTED: tests/scare-signature-orchestration.spec.ts]
+6. Save/load pacing-state continuity test (including pending-meso runtime timer continuity, transient-phase (`PRESSURE`/`MENU`) normalization, invalid `CONNECTOR` room-flow fallback, malformed graph-edge destination hardening, parseable malformed-payload rejection, and resume fallback). [IMPLEMENTED: tests/save-migration.spec.ts + tests/graph-restore.spec.ts + tests/endgame-repeated-catch.spec.ts + tests/browser/save-load-continuity.smoke.spec.ts + tests/browser/save-corruption-recovery.smoke.spec.ts + tests/browser/resume-to-win.smoke.spec.ts + tests/browser/live-save-roundtrip.smoke.spec.ts + tests/browser/pressure-save-recovery.smoke.spec.ts]
+7. Full 1 -> 11 progression smoke test with no softlock. [IMPLEMENTED: tests/browser/progression.smoke.spec.ts + tests/browser/progression-sequence.smoke.spec.ts + tests/browser/win-resume-state.smoke.spec.ts + tests/browser/win-restart-continuity.smoke.spec.ts]
+8. Long-session soak test for stale-state leaks and repeated capture/recover continuity. [IMPLEMENTED: tests/browser/soak.smoke.spec.ts + tests/browser/capture-recovery.smoke.spec.ts + tests/browser/menu-resume-loop.smoke.spec.ts + tests/browser/endgame-assist-continuity.smoke.spec.ts + tests/browser/restart-fresh-state.smoke.spec.ts + tests/soak-runtime.spec.ts]
+
+============================================================
+9) MVP DEFINITION OF DONE (FINAL)
+============================================================
+Build is final-MVP complete only when all are true:
+1. Full 11-scene run is stable and repeatably completable.
+2. Pressure pacing remains aggressive but readable, with no chaos fatigue.
+3. Rabbit is consistently threatening and behaviorally legible in late game.
+4. Capture/recovery flow is punishing without frustration loops.
+5. Visual/audio impact is strong under comfort and readability caps.
+6. No critical progression blockers, softlocks, or stale runtime carryover.
+7. npm run check is green and release hardening gates pass.
+
+============================================================
+10) NON-GOALS (TO PREVENT OVERENGINEERING)
+============================================================
+1. No large mechanic reboot.
+2. No enemy roster expansion.
+3. No engine or renderer replacement.
+4. No narrative scope growth beyond current chapter set.
+5. No broad subsystem additions that reduce shipping velocity.
+
+This target intentionally optimizes for a minimal real build with high technical signal, strong fear pacing, and shippable reliability.

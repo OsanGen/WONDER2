@@ -1,0 +1,211 @@
+02_HOUSE_GRAPH_AND_SCENE_ROUTING
+WONDERLAND: YELLOW BRAINS (v1.0)
+Date: 2026-02-10
+
+GOAL
+Keep a modular, rewireable haunted house graph while forcing strict Scene Node order (Ch1 → Ch11) without soft locks.
+
+--------------------------------------------
+1) DEFINITIONS
+--------------------------------------------
+Room Node:
+- A playable space instance (bathroom, bedroom, hallway variant, basement, attic).
+
+Edge:
+- A connection between two room nodes, implemented by a door, hallway, or staircase transition.
+
+Scene Node:
+- An authored set-piece that must occur in order and contains exactly one Yellow Brain.
+
+Scene Anchor:
+- A room node guaranteed reachable that hosts the active Scene Node.
+
+Connector Segment:
+- A replayable segment between scenes that uses procedural micro/meso scares (no macro set-pieces).
+
+--------------------------------------------
+2) MINIMUM ROOM TYPES
+--------------------------------------------
+Required room types (MVP):
+- ENTRY_HALL
+- LIVING_ROOM (or STUDY corner for Desk scene)
+- KITCHEN
+- BATHROOM
+- BEDROOM
+- BASEMENT (operating table)
+- HALLWAY variants (at least 2)
+
+Optional for richness:
+- ATTIC
+- STAIRS_LANDING
+- UTILITY_CLOSET
+
+Rule:
+- The same physical room prefab can serve multiple scenes by changing lighting profile, props, and distortion flags.
+
+--------------------------------------------
+3) ROOM DEFINITION (ROOMS.JSON)
+--------------------------------------------
+Each room defines:
+- Spawn eligibility: which scenes can anchor here
+- Brain spawn sockets (scene-specific)
+- Rabbit spawn points: corners, door cracks, mirror positions
+- Allowed distortions (from visual bible lie library)
+- Lighting profile id
+- Audio profile id
+- Navigation mesh or waypoint graph id
+
+Minimal RoomDef fields:
+- roomId, type, prefab
+- tags: ["BATHROOM", "MIRROR_PRESENT", "SINK_PRESENT"]
+- sockets: named attachment points for props and brains
+- spawnPoints: player and rabbit
+- lightingProfileId, audioProfileId
+- distortionsAllowed[]
+- navGraphId
+
+--------------------------------------------
+4) HOUSE GRAPH MODEL
+--------------------------------------------
+Represent the house as:
+- nodes: Map<roomInstanceId, RoomInstance>
+- edges: Map<edgeId, Edge>
+- adjacency: Map<roomInstanceId, edgeId[]>
+
+Edge includes:
+- fromRoom, toRoom
+- doorId / transition prefab
+- lockedBySceneGate: boolean
+- transitionType: DOOR | HALLWAY | STAIRS
+- rewireGroup: string (edges in same group may be swapped)
+
+--------------------------------------------
+5) SCENE ROUTING (STRICT ORDER WITHOUT RIGID LEVEL)
+--------------------------------------------
+Problem:
+- We need strict narrative order but still want a “living, hostile” house that can rewire.
+
+Solution:
+- SceneDirectorSystem owns the “critical path.”
+- HouseGraphSystem is allowed to rewire only the “non-critical graph.”
+
+Invariants (must always hold):
+I1. There is always a reachable forward path from player’s current room to the active Scene Anchor.
+I2. The forward path cannot be destroyed by rewiring.
+I3. The player can be misled, looped, or delayed, but never hard-blocked.
+I4. Anchor rooms remain present (instantiated) and reachable.
+
+Implementation approach:
+- Build a base template graph at run start (seeded).
+- For each scene index:
+  - assign an AnchorRoom (by tags) for that scene.
+  - precompute a protected forward path (sequence of roomInstanceIds and edgeIds).
+  - mark those edges as “protected.”
+
+Rewiring can only affect edges that are NOT protected.
+
+--------------------------------------------
+6) REWIRING RULES (WHEN AND HOW)
+--------------------------------------------
+Allowed rewiring times:
+- OnDoorTransitionStart (player crosses threshold trigger)
+- OnBlackoutEvent (screen goes dark for >300ms)
+- OnDistractionEvent (player is forced to focus on phone or loud PSA spike)
+
+Never rewire:
+- while player is freely moving inside a room
+- during active chase within the same room (fairness)
+
+Rewiring operations (low-risk, MVP):
+- Swap two edges within the same rewireGroup:
+  - Example: hallway_A->kitchen becomes hallway_A->bathroom, and hallway_B swaps accordingly.
+- Flip a hallway variant (A becomes B) while preserving endpoints.
+- Insert a short loop: redirect one edge to a “loop hallway” that returns after 1 transition.
+
+Constraints:
+- Preserve critical path (protected edges).
+- Preserve at least one “return edge” back toward a known anchor (no dead ends).
+- Limit rewires per connector:
+  - early scenes: max 1 rewire
+  - mid scenes: max 2 rewires
+  - late scenes: max 3 rewires (but never more than 1 per 8 seconds)
+
+--------------------------------------------
+7) SOFTLOCK PREVENTION (NON-NEGOTIABLE)
+--------------------------------------------
+Hard rules:
+- Every room must have at least 1 exit edge.
+- Every connector segment must have at least one forward edge that reaches the next Scene Anchor in <= N transitions.
+  - N defaults: 3 early, 4 mid, 5 late.
+
+Lost detection:
+- Player is “lost” if:
+  - distance-to-objective does not decrease for 45 seconds, AND
+  - player has crossed >= 3 transitions without reaching a new objective cue.
+When lost:
+- Rabbit shifts to GUIDE mode for <= 10 seconds:
+  - audio knocks or whispers from the correct direction
+  - one diegetic highlight (warm edge light on correct doorframe)
+- Guide mode never reveals the Rabbit fully.
+
+Failsafe:
+- If player remains lost for 90 seconds:
+  - freeze rewiring
+  - force-enable a “forward path” door highlight (diegetic) until next scene is entered.
+
+--------------------------------------------
+8) “SCENE ANCHOR” SETUP PER CHAPTER
+--------------------------------------------
+Recommended anchor mapping:
+- Scene 01 (Invocation): ENTRY_HALL
+- Scene 02 (Death Montage): BASEMENT
+- Scene 03 (Desk Wake): STUDY corner of LIVING_ROOM
+- Scene 04 (Bathroom Rabbit): BATHROOM
+- Scene 05 (Bedroom Refuge): BEDROOM
+- Scene 06 (Phone / YouTube): BEDROOM (re-skin lighting)
+- Scene 07 (Name Glitch): BEDROOM or HALLWAY with phone focus
+- Scene 08 (Phone Panic): HALLWAY (connector-like but treated as scene)
+- Scene 09 (JBL Distortion): LIVING_ROOM (speaker setup)
+- Scene 10 (Rabbit Returns): BEDROOM (safe zone violation)
+- Scene 11 (Kitchen Chairs): KITCHEN + ENTRY_HALL exit
+
+Note:
+- This uses a small set of rooms but recontextualizes them through lighting, audio, and distortion flags.
+
+--------------------------------------------
+9) LOADING / STREAMING (BROWSER-FRIENDLY)
+--------------------------------------------
+MVP approach:
+- Keep the house small and keep all rooms loaded (fast and simple).
+- Use occlusion + doors to control line of sight.
+
+Scale-up approach:
+- Stream room prefabs:
+  - keep current room + neighbor rooms loaded
+  - unload rooms > 2 edges away
+  - preserve the graph state so returns still work
+
+--------------------------------------------
+10) HOW THIS LAYERS ON TOP OF PRIOR ARCHITECTURE
+--------------------------------------------
+Changes required to the prior haunted-house architecture:
+1) New SceneNode schema:
+   - objective steps
+   - setPiece beats
+   - brain definition (spawn options + bank rule)
+   - exit triggers
+
+2) New ConnectorSegment schema:
+   - fromSceneId, toSceneId
+   - roomFlow (optional)
+   - scare budget and pacing rules
+
+3) New Brain reward hooks:
+   - OnBrainPickedUp -> set carried state
+   - OnSceneExit -> bank brain and advance scene
+   - OnRabbitCaught while carrying -> drop and respawn brain in the active scene
+
+4) Updated progression gates:
+   - Door locks and unlocks are scene-driven
+   - “Forward path” edges become protected during rewiring
+

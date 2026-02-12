@@ -1,0 +1,126 @@
+[
+  {
+    "roomType": "ENTRY_HALL",
+    "referenceRoomId": "APT_ENTRY_ARCH",
+    "wallColor": "#e7e1d6",
+    "trimColor": "#f6f3ea",
+    "ceilingColor": "#f4f1e8",
+    "floorColor": "#a8713f",
+    "accentColor": "#7f5a3c",
+    "floorPattern": "WOOD_PLANK",
+    "wallPattern": "PLASTER_CREAM",
+    "notes": [
+      "arch transition silhouette",
+      "banker lamp green accent",
+      "sparse shelf wall",
+      "high-contrast mirror edge for stress readability"
+    ]
+  },
+  {
+    "roomType": "BASEMENT",
+    "referenceRoomId": "APT_SERVICE_CORE",
+    "wallColor": "#d8d8d6",
+    "trimColor": "#ececeb",
+    "ceilingColor": "#f0f0ee",
+    "floorColor": "#6a635c",
+    "accentColor": "#282b30",
+    "floorPattern": "MOSAIC_DOT",
+    "wallPattern": "CONCRETE_WASH",
+    "notes": [
+      "cool utility mood",
+      "low-saturation concrete feel"
+    ]
+  },
+  {
+    "roomType": "LIVING_ROOM",
+    "referenceRoomId": "APT_LIVING_LONG",
+    "wallColor": "#e6e0d4",
+    "trimColor": "#f5f2e9",
+    "ceilingColor": "#f5f1e8",
+    "floorColor": "#ae7845",
+    "accentColor": "#26262a",
+    "floorPattern": "WOOD_PLANK",
+    "wallPattern": "PLASTER_CREAM",
+    "notes": [
+      "long narrow volume",
+      "tv wall cable exposure",
+      "dual floor lamps"
+    ]
+  },
+  {
+    "roomType": "BATHROOM",
+    "referenceRoomId": "APT_BATH_PINK",
+    "wallColor": "#f2eddf",
+    "trimColor": "#f7f3e9",
+    "ceilingColor": "#f6f2e8",
+    "floorColor": "#c5afa1",
+    "accentColor": "#161618",
+    "floorPattern": "MOSAIC_DOT",
+    "wallPattern": "PINK_TILE_BAND",
+    "notes": [
+      "pink ceramic tile with black trim",
+      "high-contrast mirror edge"
+    ]
+  },
+  {
+    "roomType": "BEDROOM",
+    "referenceRoomId": "APT_BEDROOM_WHITE",
+    "wallColor": "#e9e3d8",
+    "trimColor": "#f8f5ee",
+    "ceilingColor": "#f7f4eb",
+    "floorColor": "#ad7743",
+    "accentColor": "#786754",
+    "floorPattern": "WOOD_PLANK",
+    "wallPattern": "PLASTER_CREAM",
+    "notes": [
+      "open floor with sparse furniture",
+      "white fan light core"
+    ]
+  },
+  {
+    "roomType": "KITCHEN",
+    "referenceRoomId": "APT_GALLEY_KITCHEN",
+    "wallColor": "#efeadf",
+    "trimColor": "#f8f4eb",
+    "ceilingColor": "#f8f5ed",
+    "floorColor": "#a6703f",
+    "accentColor": "#f2efe9",
+    "floorPattern": "WOOD_PLANK",
+    "wallPattern": "CABINET_GRID",
+    "notes": [
+      "white cabinets and appliances",
+      "narrow galley proportions"
+    ]
+  },
+  {
+    "roomType": "HALLWAY_A",
+    "referenceRoomId": "APT_ARCH_PASSAGE",
+    "wallColor": "#e5dfd3",
+    "trimColor": "#f7f2e8",
+    "ceilingColor": "#f5f1e8",
+    "floorColor": "#a96f3d",
+    "accentColor": "#6f4f36",
+    "floorPattern": "WOOD_PLANK",
+    "wallPattern": "PLASTER_CREAM",
+    "notes": [
+      "arched cut-through",
+      "long sightline to door"
+    ]
+  },
+  {
+    "roomType": "HALLWAY_B",
+    "referenceRoomId": "APT_ARCH_PASSAGE",
+    "wallColor": "#e4ddd1",
+    "trimColor": "#f6f1e7",
+    "ceilingColor": "#f4f0e6",
+    "floorColor": "#a66f3e",
+    "accentColor": "#6d4d34",
+    "floorPattern": "WOOD_PLANK",
+    "wallPattern": "PLASTER_CREAM",
+    "notes": [
+      "echo corridor",
+      "subtle asymmetry for dread",
+      "runner rug keeps forward lane legible under pressure"
+    ]
+  }
+]

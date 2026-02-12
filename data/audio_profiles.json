@@ -1,0 +1,10 @@
+{
+  "hall_tone": { "droneHz": 56, "gain": 0.018 },
+  "basement_hum": { "droneHz": 48, "gain": 0.02 },
+  "living_tone": { "droneHz": 52, "gain": 0.017 },
+  "bathroom_drip": { "droneHz": 60, "gain": 0.016 },
+  "bedroom_breath": { "droneHz": 50, "gain": 0.015 },
+  "kitchen_hum": { "droneHz": 58, "gain": 0.019 },
+  "hallway_draft": { "droneHz": 46, "gain": 0.017 },
+  "hallway_low": { "droneHz": 44, "gain": 0.018 }
+}

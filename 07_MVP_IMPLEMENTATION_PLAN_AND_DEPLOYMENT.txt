@@ -1,0 +1,168 @@
+07_MVP_IMPLEMENTATION_PLAN_AND_DEPLOYMENT
+WONDERLAND: YELLOW BRAINS (v1.0)
+Date: 2026-02-10
+
+GOAL
+Ship a playable end-to-end run (Scenes 1–11) in a browser with MVP-first discipline.
+
+Principle:
+- Build the engine and rules once.
+- Add content via JSON.
+- Always keep a shippable build.
+
+--------------------------------------------
+1) MVP “SHIP BAR” (DEFINITION OF DONE)
+--------------------------------------------
+Core:
+- FPS movement + collisions + door transitions
+- House graph with scene anchors and safe rewiring
+- Scene system (11 scenes in strict order)
+- Yellow Brain system (spawn, pick up, carry, bank, drop on catch)
+- Rabbit AI (stalk + pressure + 1 chase mode) + dialogue
+- Scare Director for connectors (micro + selected meso events)
+- Tension drives lighting/audio/rabbit/rewiring
+- Save and resume
+- Win + pressure (caught) loop
+- No soft locks (automated test)
+
+Content:
+- Minimum 8 rooms, reused and re-skinned across scenes
+- Mirror, phone, speaker, sink, basic props
+
+--------------------------------------------
+2) BUILD PLAN (3–5 STEP, MVP-FIRST)
+--------------------------------------------
+
+STEP 1: Core FPS + Room Transitions (foundation)
+Deliverables:
+- pointer lock camera
+- WASD + sprint + crouch
+- collisions vs room colliders
+- door interact + transition (fade to black)
+Done criteria:
+- You can walk between 3 test rooms reliably.
+
+STEP 2: Data-driven HouseGraph + Scene Director (structure)
+Deliverables:
+- rooms.json + minimal prefabs
+- house graph template
+- SceneDirectorSystem that:
+  - tracks current scene index
+  - assigns anchor room
+  - gates doors
+  - protects forward path
+- HouseGraphSystem rewiring at transitions only
+Done criteria:
+- You can progress through Scene 01 → Scene 03 using placeholder objectives.
+
+STEP 3: Yellow Brain loop + Tension system (core loop)
+Deliverables:
+- BrainCollectible component
+- carry + bank + drop rules
+- TensionSystem + AudioDirector + LightingSystem (basic)
+Done criteria:
+- Brain pickup changes tension and escalates ambience.
+
+STEP 4: Rabbit AI (presence) + Dialogue (intelligence feel)
+Deliverables:
+- Rabbit navigation on waypoint graph
+- presence modes: audio-only, reflection-only, corner peek, chase
+- Dialogue selection (authored banks) + behavior tag extraction
+- Capture + pressure sequence
+Done criteria:
+- Rabbit feels present in every connector and in key scenes, and catch loop works.
+
+STEP 5: Scare Director + Full 11 Scene content pass (ship)
+Deliverables:
+- ScareDirectorSystem with pacing rules
+- Implement top quartile meso events (Ideas 11/16/06/08/15)
+- Author 11 scenes in scenes.json with objectives and exit triggers
+- Polish passes: audio mix, lighting profiles, comfort mode, bug fixes
+Done criteria:
+- Full run playable end-to-end with win and pressure loop.
+
+--------------------------------------------
+3) CONTENT AUTHORING PIPELINE (FAST ITERATION)
+--------------------------------------------
+Data-first authoring loop:
+1) Edit JSON (scenes, connectors, dialogue, tuning)
+2) Hot reload in dev build
+3) Validate schema
+4) Run “Reachability Test” and “Scene Objective Test”
+5) Play 5-minute smoke test
+
+Tools:
+- A “Scene Preview” dev command to jump to any scene index.
+- A “Seed Replay” command to reproduce a bug.
+
+--------------------------------------------
+4) TECHNICAL IMPLEMENTATION NOTES (BROWSER)
+--------------------------------------------
+Input + camera:
+- Pointer lock
+- Smoothing minimal (horror needs precise control)
+
+Rendering:
+- Use baked lighting for room geometry where possible.
+- Use dynamic lights for flickers and emissive eyes.
+
+Audio:
+- Keep room tone always on, then weaponize silence drops.
+- Use HRTF spatialization for behind-player cues.
+
+Networking:
+- None required for MVP.
+- If optional LLM: keep it off by default and gated by settings.
+
+--------------------------------------------
+5) TESTING CHECKLIST (MUST PASS)
+--------------------------------------------
+Soft lock prevention:
+- For each scene i:
+  - there exists a forward path to scene anchor i
+  - after banking brain i, there exists forward path to anchor i+1
+Rewiring invariants:
+- protected forward edges never rewired
+- loop events never trap indefinitely
+Catch fairness:
+- after catch, player can reach current scene objective again
+- dropped brain respawns correctly
+Accessibility:
+- comfort mode reduces intensity but keeps beats
+- exit anchor works
+
+Performance:
+- 60 fps target on desktop
+- audio does not crackle
+- memory stable (no room prefab leaks)
+
+--------------------------------------------
+6) DEPLOYMENT (MVP)
+--------------------------------------------
+Build outputs:
+- static site bundle
+- assets hosted via CDN or same origin
+
+Recommended deployment:
+- Vercel or Netlify (static hosting)
+- Provide build hash in footer (diegetic hidden in a wall scribble in dev builds)
+
+Telemetry (optional):
+- track:
+  - time per scene
+  - number of catches per scene
+  - average tension
+- store locally only unless user opts in
+
+--------------------------------------------
+7) POST-MVP EXPANSION PATH (SCALABLE)
+--------------------------------------------
+Once MVP ships, scale via data:
+- Add more room variants and props (no new systems)
+- Add more connector event skins (same event ids)
+- Add more dialogue banks and prediction variants
+- Add optional “Hard Mode”:
+  - fewer safe zones
+  - higher base tension floor
+  - reduced guide assistance
+

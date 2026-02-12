@@ -1,0 +1,190 @@
+06_TENSION_FAIL_SAVE_BALANCE
+WONDERLAND: YELLOW BRAINS (v1.0)
+Date: 2026-02-10
+
+GOAL
+Define the full tension, fail (pressure) sequence, saving, and balance rules so the game is relentless but fair.
+
+--------------------------------------------
+1) TENSION SCALAR (0.0–1.0)
+--------------------------------------------
+Single global scalar:
+- TENSION ∈ [0.0, 1.0]
+- drives: lighting, audio, rabbit aggression, rewiring frequency, post effects, scare director intensity
+
+Recommended default:
+- Start of run: TENSION = 0.12
+- After each banked Brain: add a step increase (see below)
+
+--------------------------------------------
+2) TENSION INCREASES (INPUTS)
+--------------------------------------------
+All increases are additive then clamped to 1.0.
+
+2.1 Brain events
+- OnBrainPickedUp (carried):
+  +0.06 immediate spike
+  +mark “postBrainWindow” for 12s (enables pressure events)
+- OnBrainBanked:
+  +0.08 permanent step increase
+  +increase “baseTensionFloor” by +0.03 (run escalates)
+
+2.2 Movement and panic
+- Running (sprint):
+  +0.02 per second while sprinting
+- Panic look (high camera angular velocity):
+  +0.01 per second while above threshold
+
+2.3 Rabbit proximity
+- If rabbitDistance < 4m:
+  +0.015 per second
+- If rabbitDistance < 2m:
+  +0.03 per second
+
+2.4 Being lost / looping
+- Backtracking across same door within 20s:
+  +0.04 per backtrack
+- No progress toward objective for 45s:
+  +0.06 spike, then Rabbit GUIDE (to avoid frustration)
+
+--------------------------------------------
+3) TENSION DECREASES (OUTPUTS THAT REWARD SURRENDER)
+--------------------------------------------
+3.1 Stillness mechanic (core)
+If:
+- player input magnitude < threshold AND
+- camera rotation speed < threshold AND
+- player is not in chase
+Then:
+- after 2 seconds, begin tension decay:
+  - -0.02 per second for up to 6 seconds
+- cap: cannot decay below baseTensionFloor
+
+Stillness also:
+- reduces Scare Director intensity
+- forces Rabbit to retreat one “presence tier” temporarily (but not fully disappear)
+
+3.2 Safe zones (limited)
+A safe zone exists only in early game and is weak later.
+- Safe zone rooms: BEDROOM (Scenes 5–6 only), ENTRY_HALL (Scene 1 only)
+Safe zone effects:
+- tension decay rate +50%
+- rabbit cannot chase into safe zone during early scenes
+Late scenes:
+- safe zones are violated (Scene 10 explicitly breaks bedroom safety)
+
+--------------------------------------------
+4) HOW TENSION AFFECTS SYSTEMS (CLEAR TABLE)
+--------------------------------------------
+| System | Low (0.0–0.35) | Mid (0.35–0.70) | High (0.70–1.0) |
+|-------|-----------------|----------------|----------------|
+| Lighting | minimal flicker | irregular flicker + shadow lies | blackouts + aggressive flicker |
+| Audio | room tone, low Shepard | Shepard rises, whispers | silence drops, sub pulses, voice-in-room |
+| Rabbit | audio/reflection | corner peeks + short pressure | chase beats + traps |
+| Rewiring | rare (1 per 30s) | moderate (1 per 15s) | frequent but gated (1 per 8s max) |
+| Post | light vignette | stronger vignette + CA | cap at comfort limits |
+
+Comfort caps (from visual bible intent):
+- no true infrasound, rely on glides and distortion
+- strobe events must be brief and signposted (avoid seizure risk), and can be reduced in comfort mode
+
+--------------------------------------------
+5) CAUGHT MECHANIC (NO INSTANT DEATH)
+--------------------------------------------
+Definition:
+“Caught” occurs when:
+- Rabbit is within captureRadius (default 1.2m)
+AND either:
+- player’s back is turned (gaze away), OR
+- capture is scripted for a scene beat (rare), OR
+- player is trapped in a dead-end loop after repeated warnings
+
+5.1 Pressure Sequence (caught)
+A caught event is always the same shape so players understand the rule.
+
+PHASE A: Shock (0.3–0.6s)
+- Input disabled
+- Visual: CA spike, vignette spike, 1-frame slip
+- Audio: layered whisper “dead” / “mine” / “again”
+
+PHASE B: Collapse (0.8–1.5s)
+- Fade to black
+- “house breath” audio inhale then cut
+
+PHASE C: Relocation (instant on fade-out)
+- Player is teleported to the last checkpoint room (scene entry room) OR a designated “loop room.”
+- HouseGraph rewires a subset of non-protected edges.
+- Rabbit enters COOLDOWN state (8–12s).
+
+PHASE D: Penalty application
+Penalty rules:
+- If player was carrying an unbanked Brain:
+  - drop it (state resets to “spawned” within the active scene)
+  - objective step resets to “retrieve brain” (not full scene restart unless desired)
+- If player was not carrying a brain:
+  - no progress loss, only tension spike and rewired layout
+
+Tension after catch:
+- Set to max(TENSION, 0.65) then decay is slowed for 10s.
+
+Fairness guarantees:
+- Banked Brains never removed.
+- Player always remains in the same Scene index (no story skip backwards), unless explicitly designed.
+
+--------------------------------------------
+6) CHECKPOINT / SAVE SYSTEM (RUN-BASED)
+--------------------------------------------
+Goal:
+Allow pause/resume without breaking horror pacing.
+
+Checkpoint events:
+- After banking a Brain (scene exit)
+- After a catch relocation completes (post COOLDOWN start)
+- Manual pause save (if allowed)
+
+Save fields:
+- runSeed
+- currentSceneIndex
+- brainsBanked[11]
+- brainCarried (sceneId or null)
+- currentRoomId
+- tension value + baseTensionFloor
+- houseGraph snapshot (node/edge connectivity)
+- rabbit state minimal (mode + cooldown timers)
+
+Loading:
+- Restore room, graph, tension floor, scene index.
+- On load, force a 2-second “settle window” with no meso events.
+
+--------------------------------------------
+7) BALANCE TARGETS (MVP)
+--------------------------------------------
+Time targets:
+- Full run: 18–30 minutes (first-time player)
+- Average time per Scene Node: 1–2 minutes
+- Average time per Connector: 30–60 seconds
+
+Catch rate targets:
+- First playthrough: 3–7 catches is acceptable.
+- Late game (Scenes 9–11): catches more likely but never feel unavoidable.
+
+Anti-frustration:
+- Lost detection -> GUIDE mode
+- Softlock prevention invariants always hold
+- After 2 catches in the same scene without banking:
+  - temporarily reduce rewiring frequency
+  - provide one stronger guide cue
+
+--------------------------------------------
+8) ACCESSIBILITY / SAFETY SWITCHES (MUST SHIP)
+--------------------------------------------
+Comfort Mode (toggle):
+- Reduce CA/vignette caps by 40%
+- Disable strobe micro-events in connectors
+- Reduce audio distortion intensity
+- Keep story beats and objectives intact
+
+Exit Anchor (always available):
+- A diegetic “exit anchor” object (plant/lamp/window) can be stared at for 3 seconds to trigger a safe fade to the RETURN epilogue.
+- This is a fail-safe, not a win, and can be disabled in “hard mode.”
+

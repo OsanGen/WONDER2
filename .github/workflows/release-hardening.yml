@@ -1,0 +1,100 @@
+name: release-hardening
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: release-hardening-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gate:
+    name: quality-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run type/test/build gate
+        run: npm run check
+
+  browser-matrix:
+    name: browser-${{ matrix.suite }}-${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [smoke, capture, soak]
+        browser: [chromium, firefox, webkit]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browser + system deps
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Run browser hardening suite
+        run: |
+          if [ "${{ matrix.suite }}" = "smoke" ]; then
+            npx playwright test tests/browser/progression.smoke.spec.ts --project=${{ matrix.browser }}
+            npx playwright test tests/browser/progression-sequence.smoke.spec.ts --project=${{ matrix.browser }}
+            npx playwright test tests/browser/win-resume-state.smoke.spec.ts --project=${{ matrix.browser }}
+            npx playwright test tests/browser/win-restart-continuity.smoke.spec.ts --project=${{ matrix.browser }}
+            WONDER_RESUME_TO_WIN_PREP_STEPS=24 npx playwright test tests/browser/resume-to-win.smoke.spec.ts --project=${{ matrix.browser }}
+            WONDER_LIVE_SAVE_PREP_STEPS=28 npx playwright test tests/browser/live-save-roundtrip.smoke.spec.ts --project=${{ matrix.browser }}
+            npx playwright test tests/browser/save-load-continuity.smoke.spec.ts --project=${{ matrix.browser }}
+            WONDER_PRESSURE_SAVE_PREP_STEPS=20 npx playwright test tests/browser/pressure-save-recovery.smoke.spec.ts --project=${{ matrix.browser }}
+            npx playwright test tests/browser/save-corruption-recovery.smoke.spec.ts --project=${{ matrix.browser }}
+            npx playwright test tests/browser/restart-fresh-state.smoke.spec.ts --project=${{ matrix.browser }}
+          elif [ "${{ matrix.suite }}" = "capture" ]; then
+            WONDER_CAPTURE_CYCLES=12 npx playwright test tests/browser/capture-recovery.smoke.spec.ts --project=${{ matrix.browser }}
+            WONDER_MENU_RESUME_CYCLES=8 npx playwright test tests/browser/menu-resume-loop.smoke.spec.ts --project=${{ matrix.browser }}
+            WONDER_ENDGAME_MAX_ADVANCE_STEPS=40 npx playwright test tests/browser/endgame-assist-continuity.smoke.spec.ts --project=${{ matrix.browser }}
+          else
+            WONDER_SOAK_CYCLES=48 npx playwright test tests/browser/soak.smoke.spec.ts --project=${{ matrix.browser }}
+          fi
+
+  release-hardening-gate:
+    name: release-hardening-gate
+    runs-on: ubuntu-latest
+    if: ${{ always() }}
+    needs:
+      - quality-gate
+      - browser-matrix
+    steps:
+      - name: Assert upstream jobs are green
+        run: |
+          if [ "${{ needs.quality-gate.result }}" != "success" ]; then
+            echo "quality-gate failed."
+            exit 1
+          fi
+          if [ "${{ needs.browser-matrix.result }}" != "success" ]; then
+            echo "browser-matrix failed."
+            exit 1
+          fi
+          echo "release-hardening-gate passed."

@@ -1,0 +1,50 @@
+{
+  "templateId": "house_mvp_v1",
+  "nodes": [
+    "ENTRY_HALL_01",
+    "BASEMENT_01",
+    "LIVING_ROOM_01",
+    "BATHROOM_01",
+    "BEDROOM_01",
+    "KITCHEN_01",
+    "HALLWAY_A_01",
+    "HALLWAY_B_01"
+  ],
+  "edges": [
+    { "edgeId": "E_ENTRY_TO_HALLA", "fromRoomId": "ENTRY_HALL_01", "toRoomId": "HALLWAY_A_01", "transitionType": "DOOR", "rewireGroup": "entry" },
+    { "edgeId": "E_HALLA_TO_ENTRY", "fromRoomId": "HALLWAY_A_01", "toRoomId": "ENTRY_HALL_01", "transitionType": "DOOR", "rewireGroup": "entry" },
+
+    { "edgeId": "E_ENTRY_TO_LIVING", "fromRoomId": "ENTRY_HALL_01", "toRoomId": "LIVING_ROOM_01", "transitionType": "DOOR", "rewireGroup": "entry" },
+    { "edgeId": "E_LIVING_TO_ENTRY", "fromRoomId": "LIVING_ROOM_01", "toRoomId": "ENTRY_HALL_01", "transitionType": "DOOR", "rewireGroup": "entry" },
+
+    { "edgeId": "E_HALLA_TO_BATH", "fromRoomId": "HALLWAY_A_01", "toRoomId": "BATHROOM_01", "transitionType": "DOOR", "rewireGroup": "wing_a" },
+    { "edgeId": "E_BATH_TO_HALLA", "fromRoomId": "BATHROOM_01", "toRoomId": "HALLWAY_A_01", "transitionType": "DOOR", "rewireGroup": "wing_a" },
+
+    { "edgeId": "E_HALLA_TO_BED", "fromRoomId": "HALLWAY_A_01", "toRoomId": "BEDROOM_01", "transitionType": "DOOR", "rewireGroup": "wing_a" },
+    { "edgeId": "E_BED_TO_HALLA", "fromRoomId": "BEDROOM_01", "toRoomId": "HALLWAY_A_01", "transitionType": "DOOR", "rewireGroup": "wing_a" },
+
+    { "edgeId": "E_HALLA_TO_BASEMENT", "fromRoomId": "HALLWAY_A_01", "toRoomId": "BASEMENT_01", "transitionType": "STAIRS", "rewireGroup": "wing_b" },
+    { "edgeId": "E_BASEMENT_TO_HALLA", "fromRoomId": "BASEMENT_01", "toRoomId": "HALLWAY_A_01", "transitionType": "STAIRS", "rewireGroup": "wing_b" },
+
+    { "edgeId": "E_HALLA_TO_HALLB", "fromRoomId": "HALLWAY_A_01", "toRoomId": "HALLWAY_B_01", "transitionType": "HALLWAY", "rewireGroup": "connector" },
+    { "edgeId": "E_HALLB_TO_HALLA", "fromRoomId": "HALLWAY_B_01", "toRoomId": "HALLWAY_A_01", "transitionType": "HALLWAY", "rewireGroup": "connector" },
+
+    { "edgeId": "E_HALLB_TO_KITCHEN", "fromRoomId": "HALLWAY_B_01", "toRoomId": "KITCHEN_01", "transitionType": "DOOR", "rewireGroup": "wing_c" },
+    { "edgeId": "E_KITCHEN_TO_HALLB", "fromRoomId": "KITCHEN_01", "toRoomId": "HALLWAY_B_01", "transitionType": "DOOR", "rewireGroup": "wing_c" },
+
+    { "edgeId": "E_HALLB_TO_LIVING", "fromRoomId": "HALLWAY_B_01", "toRoomId": "LIVING_ROOM_01", "transitionType": "DOOR", "rewireGroup": "wing_c" },
+    { "edgeId": "E_LIVING_TO_HALLB", "fromRoomId": "LIVING_ROOM_01", "toRoomId": "HALLWAY_B_01", "transitionType": "DOOR", "rewireGroup": "wing_c" },
+
+    { "edgeId": "E_HALLB_TO_BED", "fromRoomId": "HALLWAY_B_01", "toRoomId": "BEDROOM_01", "transitionType": "DOOR", "rewireGroup": "wing_d" },
+    { "edgeId": "E_BED_TO_HALLB", "fromRoomId": "BEDROOM_01", "toRoomId": "HALLWAY_B_01", "transitionType": "DOOR", "rewireGroup": "wing_d" },
+
+    { "edgeId": "E_LIVING_TO_KITCHEN", "fromRoomId": "LIVING_ROOM_01", "toRoomId": "KITCHEN_01", "transitionType": "DOOR", "rewireGroup": "main_loop" },
+    { "edgeId": "E_KITCHEN_TO_LIVING", "fromRoomId": "KITCHEN_01", "toRoomId": "LIVING_ROOM_01", "transitionType": "DOOR", "rewireGroup": "main_loop" },
+
+    { "edgeId": "E_HALLA_TO_LIVING", "fromRoomId": "HALLWAY_A_01", "toRoomId": "LIVING_ROOM_01", "transitionType": "DOOR", "rewireGroup": "main_loop" },
+    { "edgeId": "E_LIVING_TO_HALLA", "fromRoomId": "LIVING_ROOM_01", "toRoomId": "HALLWAY_A_01", "transitionType": "DOOR", "rewireGroup": "main_loop" },
+
+    { "edgeId": "E_BED_TO_KITCHEN", "fromRoomId": "BEDROOM_01", "toRoomId": "KITCHEN_01", "transitionType": "DOOR", "rewireGroup": "wing_d" },
+    { "edgeId": "E_KITCHEN_TO_BED", "fromRoomId": "KITCHEN_01", "toRoomId": "BEDROOM_01", "transitionType": "DOOR", "rewireGroup": "wing_d" }
+  ]
+}

@@ -1,0 +1,121 @@
+[
+  {
+    "policyId": "PSYCORP_BASE",
+    "variant": "OSAN_v2_CogSec_Pastel_PsyCorp",
+    "maxCuesPerScene": 1,
+    "proofRegion": {
+      "default": "CENTER",
+      "requireCueOutside": true
+    },
+    "echoLayer": {
+      "opacityMin": 0.06,
+      "opacityMax": 0.14,
+      "offsetPxMin": 8,
+      "offsetPxMax": 24,
+      "scaleMin": 1.01,
+      "scaleMax": 1.04,
+      "delayMsMin": 140,
+      "delayMsMax": 220
+    },
+    "recursionWindow": {
+      "minLevels": 2,
+      "maxLevels": 4,
+      "missingElementModes": [
+        "MISSING_CORNER",
+        "BROKEN_DIVIDER"
+      ]
+    },
+    "copyCompression": {
+      "minPct": 10,
+      "maxPct": 20,
+      "defaultPct": 14
+    },
+    "denyList": [
+      "NEON_SWIRL",
+      "NOISE_GRAIN",
+      "CHROMATIC_ABERRATION",
+      "GLOW",
+      "PLAYFUL_TONE"
+    ]
+  },
+  {
+    "policyId": "PSYCORP_TERMINAL",
+    "variant": "OSAN_v3_Terminal_LateGame",
+    "maxCuesPerScene": 1,
+    "proofRegion": {
+      "default": "CENTER",
+      "requireCueOutside": true
+    },
+    "echoLayer": {
+      "opacityMin": 0.08,
+      "opacityMax": 0.16,
+      "offsetPxMin": 10,
+      "offsetPxMax": 28,
+      "scaleMin": 1.015,
+      "scaleMax": 1.05,
+      "delayMsMin": 110,
+      "delayMsMax": 210
+    },
+    "recursionWindow": {
+      "minLevels": 3,
+      "maxLevels": 5,
+      "missingElementModes": [
+        "MISSING_CORNER",
+        "BROKEN_DIVIDER",
+        "OFFSET_PANE"
+      ]
+    },
+    "copyCompression": {
+      "minPct": 14,
+      "maxPct": 24,
+      "defaultPct": 18
+    },
+    "denyList": [
+      "NEON_SWIRL",
+      "NOISE_GRAIN",
+      "CHROMATIC_ABERRATION",
+      "GLOW",
+      "PLAYFUL_TONE"
+    ]
+  },
+  {
+    "policyId": "PSYCORP_CRUCIBLE",
+    "variant": "OSAN_v4_Crucible_Endgame",
+    "maxCuesPerScene": 1,
+    "proofRegion": {
+      "default": "CENTER",
+      "requireCueOutside": true
+    },
+    "echoLayer": {
+      "opacityMin": 0.1,
+      "opacityMax": 0.18,
+      "offsetPxMin": 12,
+      "offsetPxMax": 32,
+      "scaleMin": 1.02,
+      "scaleMax": 1.058,
+      "delayMsMin": 90,
+      "delayMsMax": 170
+    },
+    "recursionWindow": {
+      "minLevels": 4,
+      "maxLevels": 6,
+      "missingElementModes": [
+        "MISSING_CORNER",
+        "BROKEN_DIVIDER",
+        "OFFSET_PANE"
+      ]
+    },
+    "copyCompression": {
+      "minPct": 16,
+      "maxPct": 26,
+      "defaultPct": 21
+    },
+    "denyList": [
+      "NEON_SWIRL",
+      "NOISE_GRAIN",
+      "CHROMATIC_ABERRATION",
+      "GLOW",
+      "PLAYFUL_TONE"
+    ]
+  }
+]

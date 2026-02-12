@@ -1,0 +1,167 @@
+{
+  "tension": {
+    "start": 0.12,
+    "brainPickupSpike": 0.06,
+    "brainBankedSpike": 0.08,
+    "baseFloorIncreasePerBank": 0.03,
+    "sprintPerSecond": 0.02,
+    "panicLookPerSecond": 0.01,
+    "rabbitNear4PerSecond": 0.015,
+    "rabbitNear2PerSecond": 0.03,
+    "backtrackSpike": 0.04,
+    "lostSpike": 0.06,
+    "stillnessDecayPerSecond": 0.02,
+    "stillnessDelaySec": 2,
+    "stillnessMaxSec": 6,
+    "catchFloor": 0.65,
+    "catchDecayLockSec": 10
+  },
+  "capture": {
+    "radius": 1.2,
+    "inputFreezeMs": 450,
+    "fadeMs": 900,
+    "cooldownMinSec": 8,
+    "cooldownMaxSec": 12
+  },
+  "scareDirector": {
+    "microMinIntervalSec": 4,
+    "mesoMinIntervalSec": 10,
+    "postPeakLowSec": 15,
+    "silenceDropCooldownSec": 20,
+    "recentHistory": 8,
+    "noRepeatWithin": 6,
+    "noSignatureRepeatWithin": 4
+  },
+  "comfort": {
+    "vignetteCap": 0.32,
+    "caCap": 1,
+    "flashMaxMs": 120,
+    "comfortReduction": 0.4
+  },
+  "flow": {
+    "objectiveTimeScale": 0.82,
+    "connectorForwardBias": 0.9,
+    "backwardTensionPenaltyPerSec": 0.06,
+    "decisionHintCadenceSec": 8,
+    "anticipationLeadSec": 1.2,
+    "laneBiasMinSec": 3.4,
+    "laneBiasMaxSec": 6.1,
+    "lanePressureThreshold": 2.35,
+    "laneShiftCooldownSec": 3.2,
+    "retreatDebtCap": 3.4,
+    "retreatSpikeThreshold": 1.95,
+    "retreatSpikeCooldownSec": 6.2,
+    "retreatSignalSec": 0.8,
+    "retreatLaneLockSec": 2.8,
+    "funnelPressureThreshold": 2.75,
+    "funnelMinSec": 1.8,
+    "funnelMaxSec": 3.1,
+    "funnelCooldownSec": 7.8,
+    "funnelSignalSec": 0.72,
+    "funnelLaneLockSec": 3.2,
+    "surgePressureThreshold": 3.1,
+    "surgeMinSec": 1.5,
+    "surgeMaxSec": 2.9,
+    "surgeCooldownSec": 6.6,
+    "surgeSignalSec": 0.66,
+    "surgeLaneLockSec": 2.7,
+    "noiseDebtCap": 3.2,
+    "noiseSpikeThreshold": 1.45,
+    "noiseSpikeCooldownSec": 5.8,
+    "noiseSignalSec": 0.7,
+    "noiseLaneLockSec": 2.6
+  },
+  "presentation": {
+    "pixelScale": 0.58,
+    "fovBase": 74,
+    "fovTensionMax": 87,
+    "silhouettePulse": 0.35,
+    "hudMinimal": true
+  },
+  "abilities": {
+    "pulseCooldownSec": 4.2,
+    "pulseRange": 7.8,
+    "pulseConeDot": 0.88,
+    "pulseTensionDrop": 0.07,
+    "pulseRabbitCooldownSec": 4.2,
+    "bombCooldownSec": 16,
+    "bombRange": 5.2,
+    "bombTensionDrop": 0.12,
+    "bombRabbitCooldownSec": 6.3,
+    "bombSilenceMs": 420,
+    "threatSpawnIntervalSec": 5.5,
+    "threatMaxActive": 3,
+    "threatSpeedMin": 1.2,
+    "threatSpeedMax": 2.4,
+    "threatContactTension": 0.085
+  },
+  "overdrive": {
+    "maxSec": 4.5,
+    "triggerCharge": 100,
+    "decayPerSec": 16,
+    "baseGainPerSec": 8.4,
+    "clutchCharge": 24,
+    "preemptCharge": 19,
+    "routeCharge": 8.5,
+    "activationSec": 2.8,
+    "movementBonus": 0.16,
+    "cooldownFactor": 0.78,
+    "pulseRangeBonus": 0.9,
+    "bombRangeBonus": 1.1,
+    "tensionReliefPerSec": 0.016,
+    "pressureReliefPerSec": 0.38
+  },
+  "progression": {
+    "upgradeMilestones": [2, 5, 8],
+    "upgradeOrder": ["FAST_HANDS", "BOMB_DEPTH", "NERVE_SHIELD"],
+    "lessonSceneMap": [
+      {
+        "sceneIndex": 5,
+        "lessonId": "STILLNESS_PROTOCOL",
+        "text": "Lesson: stillness controls fear."
+      },
+      {
+        "sceneIndex": 6,
+        "lessonId": "VOICE_PREDICTION",
+        "text": "Lesson: the phone predicts action."
+      },
+      {
+        "sceneIndex": 8,
+        "lessonId": "FORWARD_COMMIT",
+        "text": "Lesson: commit forward in corridors."
+      }
+    ],
+    "floorMutators": [
+      {
+        "mutatorId": "QUIET_HALL",
+        "fromScene": 1,
+        "toScene": 3,
+        "label": "Quiet Hall",
+        "threatIntervalScale": 1.08,
+        "threatSpeedScale": 0.92,
+        "spawnTensionSpike": 0.008,
+        "telegraphMs": 680
+      },
+      {
+        "mutatorId": "MIRROR_DEBT",
+        "fromScene": 4,
+        "toScene": 7,
+        "label": "Mirror Debt",
+        "threatIntervalScale": 0.92,
+        "threatSpeedScale": 1.06,
+        "spawnTensionSpike": 0.014,
+        "telegraphMs": 540
+      },
+      {
+        "mutatorId": "TERMINAL_RUSH",
+        "fromScene": 8,
+        "toScene": 11,
+        "label": "Terminal Rush",
+        "threatIntervalScale": 0.82,
+        "threatSpeedScale": 1.15,
+        "spawnTensionSpike": 0.02,
+        "telegraphMs": 420
+      }
+    ]
+  }
+}

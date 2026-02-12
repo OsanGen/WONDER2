@@ -1,0 +1,1067 @@
+[
+  {
+    "roomType": "ENTRY_HALL",
+    "props": [
+      {
+        "id": "console_table",
+        "shape": "BOX",
+        "size": [
+          2.2,
+          0.82,
+          0.58
+        ],
+        "position": [
+          -3.8,
+          0.41,
+          -4.8
+        ],
+        "color": "#f2eee6",
+        "roughness": 0.78
+      },
+      {
+        "id": "banker_lamp",
+        "shape": "CYLINDER",
+        "size": [
+          0.16,
+          0.28,
+          0.16
+        ],
+        "position": [
+          -3.8,
+          0.97,
+          -4.8
+        ],
+        "color": "#3ea36f",
+        "emissiveColor": "#2f8f61",
+        "emissiveIntensity": 0.42
+      },
+      {
+        "id": "entry_rug",
+        "shape": "BOX",
+        "size": [
+          2.8,
+          0.04,
+          1.7
+        ],
+        "position": [
+          0,
+          0.02,
+          -2.9
+        ],
+        "color": "#cbc3b6",
+        "roughness": 0.92
+      },
+      {
+        "id": "entry_ladder_shelf",
+        "shape": "BOX",
+        "size": [
+          0.7,
+          2.6,
+          0.36
+        ],
+        "position": [
+          5.1,
+          1.3,
+          -4.7
+        ],
+        "color": "#7b5f43",
+        "roughness": 0.9
+      },
+      {
+        "id": "entry_laundry_hamper",
+        "shape": "BOX",
+        "size": [
+          0.92,
+          1,
+          0.92
+        ],
+        "position": [
+          2.9,
+          0.5,
+          -3.2
+        ],
+        "color": "#d8d4cd",
+        "roughness": 0.88
+      },
+      {
+        "id": "entry_shoe_bench",
+        "shape": "BOX",
+        "size": [
+          1.9,
+          0.52,
+          0.56
+        ],
+        "position": [
+          4.7,
+          0.26,
+          -0.9
+        ],
+        "color": "#cdb89e",
+        "roughness": 0.86
+      },
+      {
+        "id": "entry_wall_mirror",
+        "shape": "BOX",
+        "size": [
+          1.2,
+          1.7,
+          0.05
+        ],
+        "position": [
+          -5.1,
+          1.7,
+          -1.1
+        ],
+        "rotationYDeg": 8,
+        "color": "#c7ced7",
+        "roughness": 0.16,
+        "metalness": 0.26
+      },
+      {
+        "id": "entry_key_hook_panel",
+        "shape": "BOX",
+        "size": [
+          0.82,
+          0.34,
+          0.05
+        ],
+        "position": [
+          2.5,
+          1.58,
+          -4.9
+        ],
+        "color": "#d9d1c4",
+        "roughness": 0.83
+      }
+    ]
+  },
+  {
+    "roomType": "BASEMENT",
+    "props": [
+      {
+        "id": "utility_shelf",
+        "shape": "BOX",
+        "size": [
+          2.4,
+          2.2,
+          0.62
+        ],
+        "position": [
+          4.8,
+          1.1,
+          -4.9
+        ],
+        "color": "#838b95",
+        "roughness": 0.88,
+        "metalness": 0.2
+      },
+      {
+        "id": "service_rack",
+        "shape": "BOX",
+        "size": [
+          1.8,
+          1.4,
+          0.56
+        ],
+        "position": [
+          -4.8,
+          0.7,
+          -4.6
+        ],
+        "color": "#676c72",
+        "roughness": 0.9,
+        "metalness": 0.12
+      },
+      {
+        "id": "operating_table",
+        "shape": "BOX",
+        "size": [
+          2.6,
+          0.88,
+          1.1
+        ],
+        "position": [
+          0,
+          0.44,
+          -1.2
+        ],
+        "color": "#d7dbe0",
+        "roughness": 0.74,
+        "metalness": 0.16
+      },
+      {
+        "id": "basement_tray",
+        "shape": "BOX",
+        "size": [
+          0.9,
+          0.12,
+          0.6
+        ],
+        "position": [
+          1.8,
+          1,
+          -1.7
+        ],
+        "color": "#bcc2c8",
+        "roughness": 0.62,
+        "metalness": 0.24
+      },
+      {
+        "id": "basement_iv_stand",
+        "shape": "CYLINDER",
+        "size": [
+          0.08,
+          2.1,
+          0.08
+        ],
+        "position": [
+          -1.7,
+          1.05,
+          -1.5
+        ],
+        "color": "#aab1b9",
+        "roughness": 0.7,
+        "metalness": 0.2
+      },
+      {
+        "id": "clinical_divider",
+        "shape": "BOX",
+        "size": [
+          2.8,
+          1.9,
+          0.06
+        ],
+        "position": [
+          -2.2,
+          0.95,
+          2
+        ],
+        "color": "#f1f3f5",
+        "roughness": 0.88
+      },
+      {
+        "id": "basement_overhead_strip",
+        "shape": "BOX",
+        "size": [
+          3.8,
+          0.12,
+          0.28
+        ],
+        "position": [
+          0,
+          3.55,
+          0
+        ],
+        "color": "#f3f5f6",
+        "emissiveColor": "#e7f0ff",
+        "emissiveIntensity": 0.2
+      },
+      {
+        "id": "basement_stool",
+        "shape": "CYLINDER",
+        "size": [
+          0.28,
+          0.56,
+          0.28
+        ],
+        "position": [
+          2.4,
+          0.28,
+          1.8
+        ],
+        "color": "#8f959d",
+        "roughness": 0.78,
+        "metalness": 0.18
+      },
+      {
+        "id": "basement_file_cabinet",
+        "shape": "BOX",
+        "size": [
+          1.1,
+          1.4,
+          0.72
+        ],
+        "position": [
+          -3.9,
+          0.7,
+          3.8
+        ],
+        "color": "#7d848d",
+        "roughness": 0.86,
+        "metalness": 0.16
+      },
+      {
+        "id": "basement_drain_grate",
+        "shape": "BOX",
+        "size": [
+          1.2,
+          0.03,
+          0.8
+        ],
+        "position": [
+          -0.6,
+          0.015,
+          3.2
+        ],
+        "color": "#646a72",
+        "roughness": 0.72,
+        "metalness": 0.28
+      }
+    ]
+  },
+  {
+    "roomType": "LIVING_ROOM",
+    "props": [
+      {
+        "id": "sofa_long",
+        "shape": "BOX",
+        "size": [
+          3.8,
+          1,
+          1.45
+        ],
+        "position": [
+          -5.8,
+          0.5,
+          0.4
+        ],
+        "color": "#e6ded2",
+        "roughness": 0.82
+      },
+      {
+        "id": "living_rug",
+        "shape": "BOX",
+        "size": [
+          5.9,
+          0.04,
+          3
+        ],
+        "position": [
+          -0.6,
+          0.02,
+          -0.3
+        ],
+        "color": "#d6cec1",
+        "roughness": 0.95
+      },
+      {
+        "id": "floor_lamp_left",
+        "shape": "CYLINDER",
+        "size": [
+          0.08,
+          2.4,
+          0.08
+        ],
+        "position": [
+          -6.2,
+          1.2,
+          -4.2
+        ],
+        "color": "#f3f0e9",
+        "emissiveColor": "#fff7ea",
+        "emissiveIntensity": 0.32
+      },
+      {
+        "id": "floor_lamp_right",
+        "shape": "CYLINDER",
+        "size": [
+          0.08,
+          2.4,
+          0.08
+        ],
+        "position": [
+          6.1,
+          1.2,
+          -3.5
+        ],
+        "color": "#f3f0e9",
+        "emissiveColor": "#fff7ea",
+        "emissiveIntensity": 0.28
+      },
+      {
+        "id": "whiteboard_panel",
+        "shape": "BOX",
+        "size": [
+          2.6,
+          1.4,
+          0.08
+        ],
+        "position": [
+          6.1,
+          0.7,
+          -2.4
+        ],
+        "rotationYDeg": -8,
+        "color": "#f1eee7",
+        "roughness": 0.7
+      },
+      {
+        "id": "wall_tv_panel",
+        "shape": "BOX",
+        "size": [
+          2.8,
+          1.5,
+          0.06
+        ],
+        "position": [
+          6.7,
+          1.55,
+          0.5
+        ],
+        "color": "#1b2028",
+        "roughness": 0.42,
+        "metalness": 0.18
+      },
+      {
+        "id": "desk_station",
+        "shape": "BOX",
+        "size": [
+          2.5,
+          0.76,
+          0.86
+        ],
+        "position": [
+          2.9,
+          0.38,
+          -3.8
+        ],
+        "color": "#efebe2",
+        "roughness": 0.82
+      },
+      {
+        "id": "desk_monitor_left",
+        "shape": "BOX",
+        "size": [
+          0.7,
+          0.44,
+          0.07
+        ],
+        "position": [
+          2.55,
+          0.99,
+          -3.43
+        ],
+        "rotationYDeg": 8,
+        "color": "#182334",
+        "emissiveColor": "#4f6ea3",
+        "emissiveIntensity": 0.18
+      },
+      {
+        "id": "desk_monitor_right",
+        "shape": "BOX",
+        "size": [
+          0.7,
+          0.44,
+          0.07
+        ],
+        "position": [
+          3.35,
+          0.99,
+          -3.43
+        ],
+        "rotationYDeg": -6,
+        "color": "#182334",
+        "emissiveColor": "#4f6ea3",
+        "emissiveIntensity": 0.18
+      }
+    ]
+  },
+  {
+    "roomType": "BATHROOM",
+    "props": [
+      {
+        "id": "tub_body",
+        "shape": "BOX",
+        "size": [
+          3.9,
+          0.9,
+          2
+        ],
+        "position": [
+          0,
+          0.45,
+          2.9
+        ],
+        "color": "#f2efe9",
+        "roughness": 0.86
+      },
+      {
+        "id": "shower_curtain",
+        "shape": "BOX",
+        "size": [
+          3.7,
+          2.1,
+          0.03
+        ],
+        "position": [
+          0,
+          1.3,
+          1.9
+        ],
+        "color": "#f7f6f1",
+        "roughness": 0.9
+      },
+      {
+        "id": "toilet_block",
+        "shape": "BOX",
+        "size": [
+          0.9,
+          1,
+          1.2
+        ],
+        "position": [
+          3.2,
+          0.5,
+          -0.6
+        ],
+        "color": "#f3f0e7",
+        "roughness": 0.85
+      },
+      {
+        "id": "bath_sink_pedestal",
+        "shape": "BOX",
+        "size": [
+          1.24,
+          1.04,
+          0.82
+        ],
+        "position": [
+          2.8,
+          0.52,
+          -2.65
+        ],
+        "color": "#f3f0e9",
+        "roughness": 0.84
+      },
+      {
+        "id": "bath_mirror_slab",
+        "shape": "BOX",
+        "size": [
+          1.5,
+          1.08,
+          0.05
+        ],
+        "position": [
+          2.8,
+          1.8,
+          -3.15
+        ],
+        "color": "#b5bcc7",
+        "roughness": 0.2,
+        "metalness": 0.25
+      }
+    ]
+  },
+  {
+    "roomType": "BEDROOM",
+    "props": [
+      {
+        "id": "dresser",
+        "shape": "BOX",
+        "size": [
+          2,
+          1.1,
+          0.7
+        ],
+        "position": [
+          -4.6,
+          0.55,
+          -3.7
+        ],
+        "color": "#efece5",
+        "roughness": 0.82
+      },
+      {
+        "id": "cat_tree",
+        "shape": "CYLINDER",
+        "size": [
+          0.34,
+          1.5,
+          0.34
+        ],
+        "position": [
+          1.3,
+          0.75,
+          0.4
+        ],
+        "color": "#b59d7d",
+        "roughness": 0.95
+      },
+      {
+        "id": "laundry_basket",
+        "shape": "CYLINDER",
+        "size": [
+          0.52,
+          0.66,
+          0.52
+        ],
+        "position": [
+          -4.9,
+          0.33,
+          2.2
+        ],
+        "color": "#2c3038",
+        "roughness": 0.92
+      },
+      {
+        "id": "ceiling_fan_stub",
+        "shape": "CYLINDER",
+        "size": [
+          0.14,
+          0.2,
+          0.14
+        ],
+        "position": [
+          0,
+          3.7,
+          0
+        ],
+        "color": "#f2f0ec",
+        "spinSpeed": 0.8
+      },
+      {
+        "id": "bedroom_tv_panel",
+        "shape": "BOX",
+        "size": [
+          1.9,
+          1,
+          0.08
+        ],
+        "position": [
+          3.8,
+          0.52,
+          -0.5
+        ],
+        "rotationYDeg": -12,
+        "color": "#1e2026",
+        "roughness": 0.5
+      },
+      {
+        "id": "bedside_table",
+        "shape": "BOX",
+        "size": [
+          0.78,
+          0.66,
+          0.58
+        ],
+        "position": [
+          -1.5,
+          0.33,
+          1.5
+        ],
+        "color": "#cab59d",
+        "roughness": 0.86
+      }
+    ]
+  },
+  {
+    "roomType": "KITCHEN",
+    "props": [
+      {
+        "id": "fridge_block",
+        "shape": "BOX",
+        "size": [
+          1.2,
+          2.2,
+          1.1
+        ],
+        "position": [
+          4.8,
+          1.1,
+          0
+        ],
+        "color": "#f4f3ee",
+        "roughness": 0.72
+      },
+      {
+        "id": "base_cabinet_run",
+        "shape": "BOX",
+        "size": [
+          4.6,
+          1,
+          0.78
+        ],
+        "position": [
+          0.5,
+          0.5,
+          -4.7
+        ],
+        "color": "#f0ede5",
+        "roughness": 0.86
+      },
+      {
+        "id": "upper_cabinet_run",
+        "shape": "BOX",
+        "size": [
+          4.6,
+          1,
+          0.52
+        ],
+        "position": [
+          0.5,
+          2,
+          -4.8
+        ],
+        "color": "#f2efe8",
+        "roughness": 0.86
+      },
+      {
+        "id": "stove_block",
+        "shape": "BOX",
+        "size": [
+          1.4,
+          1,
+          0.95
+        ],
+        "position": [
+          2,
+          0.5,
+          -3.95
+        ],
+        "color": "#faf8f1",
+        "roughness": 0.68,
+        "metalness": 0.08
+      },
+      {
+        "id": "kitchen_dining_table",
+        "shape": "BOX",
+        "size": [
+          1.8,
+          0.74,
+          1
+        ],
+        "position": [
+          -3.2,
+          0.37,
+          2.35
+        ],
+        "color": "#9f7b58",
+        "roughness": 0.84
+      },
+      {
+        "id": "kitchen_dining_chair",
+        "shape": "BOX",
+        "size": [
+          0.58,
+          1,
+          0.58
+        ],
+        "position": [
+          -4.3,
+          0.5,
+          2.3
+        ],
+        "color": "#7a5f45",
+        "roughness": 0.88
+      },
+      {
+        "id": "kitchen_microwave",
+        "shape": "BOX",
+        "size": [
+          1.08,
+          0.58,
+          0.56
+        ],
+        "position": [
+          2,
+          1.8,
+          -4.45
+        ],
+        "color": "#f1efe9",
+        "roughness": 0.54,
+        "metalness": 0.14
+      },
+      {
+        "id": "kitchen_red_pot",
+        "shape": "CYLINDER",
+        "size": [
+          0.26,
+          0.3,
+          0.26
+        ],
+        "position": [
+          2,
+          1.16,
+          -3.72
+        ],
+        "color": "#aa392f",
+        "roughness": 0.66,
+        "metalness": 0.1
+      }
+    ]
+  },
+  {
+    "roomType": "HALLWAY_A",
+    "props": [
+      {
+        "id": "hall_rug",
+        "shape": "BOX",
+        "size": [
+          2.4,
+          0.04,
+          1.6
+        ],
+        "position": [
+          0,
+          0.02,
+          -2.8
+        ],
+        "color": "#cfc7ba",
+        "roughness": 0.95
+      },
+      {
+        "id": "arch_column_left",
+        "shape": "BOX",
+        "size": [
+          0.4,
+          2.6,
+          0.45
+        ],
+        "position": [
+          -2.2,
+          1.3,
+          -0.4
+        ],
+        "color": "#f2eee4",
+        "roughness": 0.9
+      },
+      {
+        "id": "arch_column_right",
+        "shape": "BOX",
+        "size": [
+          0.4,
+          2.6,
+          0.45
+        ],
+        "position": [
+          2.2,
+          1.3,
+          -0.4
+        ],
+        "color": "#f2eee4",
+        "roughness": 0.9
+      },
+      {
+        "id": "arch_top",
+        "shape": "BOX",
+        "size": [
+          4.8,
+          0.35,
+          0.5
+        ],
+        "position": [
+          0,
+          2.62,
+          -0.4
+        ],
+        "color": "#f2eee4",
+        "roughness": 0.9
+      },
+      {
+        "id": "hall_beach_canvas",
+        "shape": "BOX",
+        "size": [
+          2.9,
+          0.98,
+          0.06
+        ],
+        "position": [
+          -4.8,
+          1.56,
+          -1.1
+        ],
+        "color": "#cfddd9",
+        "roughness": 0.78
+      },
+      {
+        "id": "hall_floor_lamp",
+        "shape": "CYLINDER",
+        "size": [
+          0.08,
+          2.26,
+          0.08
+        ],
+        "position": [
+          -1.6,
+          1.13,
+          0.5
+        ],
+        "color": "#f2efe7",
+        "emissiveColor": "#fff3df",
+        "emissiveIntensity": 0.3
+      }
+    ]
+  },
+  {
+    "roomType": "HALLWAY_B",
+    "props": [
+      {
+        "id": "hall_table",
+        "shape": "BOX",
+        "size": [
+          1.9,
+          0.84,
+          0.52
+        ],
+        "position": [
+          -4.2,
+          0.42,
+          -2.9
+        ],
+        "color": "#f1eee6",
+        "roughness": 0.8
+      },
+      {
+        "id": "hall_green_lamp",
+        "shape": "CYLINDER",
+        "size": [
+          0.16,
+          0.28,
+          0.16
+        ],
+        "position": [
+          -4.2,
+          0.96,
+          -2.9
+        ],
+        "color": "#3ea36f",
+        "emissiveColor": "#2f8f61",
+        "emissiveIntensity": 0.42
+      },
+      {
+        "id": "wall_shelf_stack",
+        "shape": "BOX",
+        "size": [
+          0.6,
+          2.6,
+          0.48
+        ],
+        "position": [
+          4.8,
+          1.3,
+          -3.2
+        ],
+        "color": "#75573b",
+        "roughness": 0.9
+      },
+      {
+        "id": "hallb_rug",
+        "shape": "BOX",
+        "size": [
+          2.3,
+          0.04,
+          1.4
+        ],
+        "position": [
+          0.2,
+          0.02,
+          -4
+        ],
+        "color": "#d1cabd",
+        "roughness": 0.95
+      },
+      {
+        "id": "hallb_floor_lamp",
+        "shape": "CYLINDER",
+        "size": [
+          0.08,
+          2.2,
+          0.08
+        ],
+        "position": [
+          3.5,
+          1.1,
+          -2.3
+        ],
+        "color": "#f2efe8",
+        "emissiveColor": "#fff2dc",
+        "emissiveIntensity": 0.28
+      },
+      {
+        "id": "hallb_photo_cluster",
+        "shape": "BOX",
+        "size": [
+          1.4,
+          0.7,
+          0.05
+        ],
+        "position": [
+          -1.2,
+          1.8,
+          -4.9
+        ],
+        "rotationYDeg": 6,
+        "color": "#dcd5c8",
+        "roughness": 0.83
+      },
+      {
+        "id": "hallb_shoe_rack",
+        "shape": "BOX",
+        "size": [
+          1.6,
+          0.44,
+          0.38
+        ],
+        "position": [
+          3.9,
+          0.22,
+          -4.7
+        ],
+        "color": "#b8a084",
+        "roughness": 0.88
+      },
+      {
+        "id": "hallb_wall_mirror",
+        "shape": "BOX",
+        "size": [
+          0.9,
+          1.3,
+          0.05
+        ],
+        "position": [
+          4.9,
+          1.6,
+          -0.2
+        ],
+        "rotationYDeg": -10,
+        "color": "#c0c7d1",
+        "roughness": 0.2,
+        "metalness": 0.2
+      },
+      {
+        "id": "hallb_console_radio",
+        "shape": "BOX",
+        "size": [
+          0.86,
+          0.34,
+          0.46
+        ],
+        "position": [
+          -4.2,
+          1.09,
+          -2.82
+        ],
+        "color": "#2c333b",
+        "roughness": 0.64,
+        "metalness": 0.22
+      },
+      {
+        "id": "hallb_ceiling_pipe",
+        "shape": "BOX",
+        "size": [
+          3.4,
+          0.12,
+          0.12
+        ],
+        "position": [
+          1.6,
+          3.4,
+          -1.5
+        ],
+        "color": "#d3cec2",
+        "roughness": 0.78,
+        "metalness": 0.1
+      }
+    ]
+  }
+]

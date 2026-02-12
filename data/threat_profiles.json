@@ -1,0 +1,35 @@
+[
+  {
+    "profileId": "DRIFTER",
+    "label": "Drifter",
+    "color": "#e27f4b",
+    "telegraphText": "Drift signature detected.",
+    "spawnWeight": 0.36,
+    "speedMul": 0.88,
+    "wobbleAmp": 0.7,
+    "wobbleHz": 1.5,
+    "lungeChance": 0.05
+  },
+  {
+    "profileId": "RUSHER",
+    "label": "Rusher",
+    "color": "#ff5f3d",
+    "telegraphText": "Rush vector locked.",
+    "spawnWeight": 0.39,
+    "speedMul": 1.24,
+    "wobbleAmp": 0.28,
+    "wobbleHz": 2.2,
+    "lungeChance": 0.22
+  },
+  {
+    "profileId": "PHASE",
+    "label": "Phase",
+    "color": "#ffc285",
+    "telegraphText": "Phase seam opening.",
+    "spawnWeight": 0.25,
+    "speedMul": 1.02,
+    "wobbleAmp": 0.44,
+    "wobbleHz": 1.9,
+    "lungeChance": 0.14
+  }
+]

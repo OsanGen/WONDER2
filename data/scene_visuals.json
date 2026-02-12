@@ -1,0 +1,167 @@
+[
+  {
+    "sceneId": "SCENE_01_INVOCATION",
+    "policyId": "PSYCORP_BASE",
+    "proofRegion": "CENTER",
+    "copyCompressionPct": 12,
+    "psyCue": {
+      "type": "RECURSION_WINDOW",
+      "target": "HUD",
+      "intensity": 0.58,
+      "outsideProofRegion": true
+    },
+    "proofLabel": "Ritual Stability",
+    "proofValue": "31%",
+    "overlayText": "Entry protocol active."
+  },
+  {
+    "sceneId": "SCENE_02_DEATH_MONTAGE",
+    "policyId": "PSYCORP_BASE",
+    "proofRegion": "LEFT",
+    "copyCompressionPct": 14,
+    "psyCue": {
+      "type": "IMPOSSIBLE_CONTINUITY",
+      "target": "OVERLAY",
+      "intensity": 0.62,
+      "outsideProofRegion": true
+    },
+    "proofLabel": "Mortality Audit",
+    "proofValue": "FAILED",
+    "overlayText": "Clinical sequence locked."
+  },
+  {
+    "sceneId": "SCENE_03_DESK_WAKE",
+    "policyId": "PSYCORP_BASE",
+    "proofRegion": "RIGHT",
+    "copyCompressionPct": 13,
+    "psyCue": {
+      "type": "TYPE_ECHO",
+      "target": "OVERLAY",
+      "intensity": 0.52,
+      "outsideProofRegion": true
+    },
+    "proofLabel": "Signal Integrity",
+    "proofValue": "49%",
+    "overlayText": "Monitor confidence degraded."
+  },
+  {
+    "sceneId": "SCENE_04_BATHROOM_RABBIT",
+    "policyId": "PSYCORP_BASE",
+    "proofRegion": "CENTER",
+    "copyCompressionPct": 15,
+    "psyCue": {
+      "type": "MIRROR_MISMATCH",
+      "target": "HUD",
+      "intensity": 0.68,
+      "outsideProofRegion": true
+    },
+    "proofLabel": "Reflection Audit",
+    "proofValue": "DIVERGED",
+    "overlayText": "Mirror model unsynced."
+  },
+  {
+    "sceneId": "SCENE_05_BEDROOM_REFUGE",
+    "policyId": "PSYCORP_BASE",
+    "proofRegion": "LEFT",
+    "copyCompressionPct": 11,
+    "psyCue": {
+      "type": "ECHO_LAYER",
+      "target": "HUD",
+      "intensity": 0.44,
+      "outsideProofRegion": true
+    },
+    "proofLabel": "Refuge Contract",
+    "proofValue": "TEMP",
+    "overlayText": "Calm window available."
+  },
+  {
+    "sceneId": "SCENE_06_PHONE_PSA",
+    "policyId": "PSYCORP_BASE",
+    "proofRegion": "RIGHT",
+    "copyCompressionPct": 16,
+    "psyCue": {
+      "type": "RECURSIVE_ICON",
+      "target": "OVERLAY",
+      "intensity": 0.66,
+      "outsideProofRegion": true
+    },
+    "proofLabel": "Instruction Feed",
+    "proofValue": "LOCKED",
+    "overlayText": "Lesson channel active."
+  },
+  {
+    "sceneId": "SCENE_07_NAME_GLITCH",
+    "policyId": "PSYCORP_BASE",
+    "proofRegion": "CENTER",
+    "copyCompressionPct": 18,
+    "psyCue": {
+      "type": "TYPE_ECHO",
+      "target": "OVERLAY",
+      "intensity": 0.78,
+      "outsideProofRegion": true
+    },
+    "proofLabel": "Identity Thread",
+    "proofValue": "PSILO",
+    "overlayText": "Name token propagated."
+  },
+  {
+    "sceneId": "SCENE_08_PHONE_PANIC",
+    "policyId": "PSYCORP_BASE",
+    "proofRegion": "LEFT",
+    "copyCompressionPct": 17,
+    "psyCue": {
+      "type": "IMPOSSIBLE_CONTINUITY",
+      "target": "HUD",
+      "intensity": 0.71,
+      "outsideProofRegion": true
+    },
+    "proofLabel": "Recovery Window",
+    "proofValue": "NARROW",
+    "overlayText": "Retrieve device fragment."
+  },
+  {
+    "sceneId": "SCENE_09_JBL_DISTORTION",
+    "policyId": "PSYCORP_TERMINAL",
+    "proofRegion": "RIGHT",
+    "copyCompressionPct": 18,
+    "psyCue": {
+      "type": "RECURSIVE_ICON",
+      "target": "OVERLAY",
+      "intensity": 0.59,
+      "outsideProofRegion": true
+    },
+    "proofLabel": "Acoustic Escalation",
+    "proofValue": "PEAK",
+    "overlayText": "Bass payload compiling."
+  },
+  {
+    "sceneId": "SCENE_10_RABBIT_RETURNS",
+    "policyId": "PSYCORP_TERMINAL",
+    "proofRegion": "CENTER",
+    "copyCompressionPct": 18,
+    "psyCue": {
+      "type": "MIRROR_MISMATCH",
+      "target": "HUD",
+      "intensity": 0.82,
+      "outsideProofRegion": true
+    },
+    "proofLabel": "Containment Status",
+    "proofValue": "BREACHED",
+    "overlayText": "Interior threat confirmed."
+  },
+  {
+    "sceneId": "SCENE_11_KITCHEN_CHAIRS",
+    "policyId": "PSYCORP_CRUCIBLE",
+    "proofRegion": "CENTER",
+    "copyCompressionPct": 22,
+    "psyCue": {
+      "type": "ECHO_LAYER",
+      "target": "OVERLAY",
+      "intensity": 0.9,
+      "outsideProofRegion": true
+    },
+    "proofLabel": "Exit Decision",
+    "proofValue": "IRREVERSIBLE",
+    "overlayText": "Final route constrained."
+  }
+]

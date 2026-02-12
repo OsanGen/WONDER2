@@ -1,0 +1,770 @@
+[
+  {
+    "eventId": "REFLECTION_LAG_SPIKE",
+    "type": "MICRO",
+    "minIntensity": 0.3,
+    "cooldownSec": 12,
+    "signature": "REFLECTION_TIME_EYE",
+    "selectionWeight": 1.1,
+    "anchorCue": "mirror flicker",
+    "motifCue": "orange-eye glint",
+    "returnCue": "reflection resync",
+    "allowedRoomTypes": [
+      "BATHROOM",
+      "BEDROOM",
+      "HALLWAY_A",
+      "HALLWAY_B",
+      "ENTRY_HALL"
+    ],
+    "variants": [
+      {
+        "roomType": "BATHROOM",
+        "skinId": "mirror_sink_glint",
+        "weight": 1
+      },
+      {
+        "roomType": "BEDROOM",
+        "skinId": "windowpane_lag",
+        "weight": 0.8
+      },
+      {
+        "roomType": "HALLWAY_A",
+        "skinId": "frame_reflection_lag",
+        "weight": 0.7
+      }
+    ],
+    "params": {
+      "durationSecMin": 0.2,
+      "durationSecMax": 0.8
+    },
+    "encounterRole": "SETUP"
+  },
+  {
+    "eventId": "FOOTSTEP_ECHO_DESYNC",
+    "type": "MICRO",
+    "minIntensity": 0.28,
+    "cooldownSec": 10,
+    "signature": "AUDIO_SPACE_REARSTEP",
+    "selectionWeight": 1,
+    "anchorCue": "rear footstep",
+    "motifCue": "rabbit whisper",
+    "returnCue": "room tone settle",
+    "allowedRoomTypes": [
+      "HALLWAY_A",
+      "HALLWAY_B",
+      "ENTRY_HALL",
+      "BASEMENT"
+    ],
+    "variants": [
+      {
+        "roomType": "HALLWAY_A",
+        "skinId": "hardwood_echo",
+        "weight": 1
+      },
+      {
+        "roomType": "HALLWAY_B",
+        "skinId": "tile_echo",
+        "weight": 1
+      },
+      {
+        "roomType": "BASEMENT",
+        "skinId": "concrete_snap",
+        "weight": 0.7
+      }
+    ],
+    "params": {
+      "durationSecMin": 2,
+      "durationSecMax": 4
+    },
+    "encounterRole": "SETUP"
+  },
+  {
+    "eventId": "SINGLE_FLICKER_WRONG_SHADOW",
+    "type": "MICRO",
+    "minIntensity": 0.25,
+    "cooldownSec": 9,
+    "signature": "LIGHT_SHADOW_DRIFT",
+    "selectionWeight": 0.85,
+    "anchorCue": "single light flicker",
+    "motifCue": "shepard glide",
+    "returnCue": "light stabilizes",
+    "allowedRoomTypes": [
+      "LIVING_ROOM",
+      "ENTRY_HALL",
+      "KITCHEN",
+      "HALLWAY_A"
+    ],
+    "variants": [
+      {
+        "roomType": "LIVING_ROOM",
+        "skinId": "desk_lamp_drift",
+        "weight": 1
+      },
+      {
+        "roomType": "KITCHEN",
+        "skinId": "ceiling_strip_drift",
+        "weight": 0.9
+      },
+      {
+        "roomType": "ENTRY_HALL",
+        "skinId": "hall_sconce_drift",
+        "weight": 0.8
+      }
+    ],
+    "params": {
+      "flashMs": 120
+    },
+    "encounterRole": "SETUP"
+  },
+  {
+    "eventId": "PROP_DISPLACEMENT_TICK",
+    "type": "MICRO",
+    "minIntensity": 0.26,
+    "cooldownSec": 8,
+    "signature": "TIME_PROP_SHIFT",
+    "selectionWeight": 0.95,
+    "anchorCue": "prop scrape",
+    "motifCue": "orange-eye glint",
+    "returnCue": "prop settles",
+    "allowedRoomTypes": [
+      "LIVING_ROOM",
+      "KITCHEN",
+      "BEDROOM",
+      "ENTRY_HALL"
+    ],
+    "variants": [
+      {
+        "roomType": "LIVING_ROOM",
+        "skinId": "mug_slide",
+        "weight": 1
+      },
+      {
+        "roomType": "KITCHEN",
+        "skinId": "utensil_shift",
+        "weight": 0.9
+      },
+      {
+        "roomType": "BEDROOM",
+        "skinId": "lamp_shift",
+        "weight": 0.8
+      }
+    ],
+    "params": {
+      "offsetMetersMax": 0.08
+    },
+    "encounterRole": "SETUP"
+  },
+  {
+    "eventId": "DOOR_DISTANCE_LIE",
+    "type": "MESO",
+    "minIntensity": 0.52,
+    "cooldownSec": 18,
+    "signature": "SPACE_STEPS_MISMATCH",
+    "selectionWeight": 1,
+    "anchorCue": "door latch stretch",
+    "motifCue": "shepard glide",
+    "returnCue": "distance normalizes",
+    "allowedRoomTypes": [
+      "HALLWAY_A",
+      "HALLWAY_B",
+      "ENTRY_HALL"
+    ],
+    "variants": [
+      {
+        "roomType": "HALLWAY_A",
+        "skinId": "long_hall_pull",
+        "weight": 1
+      },
+      {
+        "roomType": "HALLWAY_B",
+        "skinId": "narrow_hall_pull",
+        "weight": 0.9
+      },
+      {
+        "roomType": "ENTRY_HALL",
+        "skinId": "foyer_pull",
+        "weight": 0.7
+      }
+    ],
+    "params": {
+      "durationSecMin": 5,
+      "durationSecMax": 12
+    },
+    "encounterRole": "STRIKE"
+  },
+  {
+    "eventId": "RABBIT_LOOM_WITHOUT_STEPS",
+    "type": "MESO",
+    "minIntensity": 0.6,
+    "cooldownSec": 20,
+    "signature": "SPACE_AUDIO_SHEPARD",
+    "selectionWeight": 1.2,
+    "anchorCue": "far creak",
+    "motifCue": "shepard glide",
+    "returnCue": "fov recovers",
+    "allowedRoomTypes": [
+      "HALLWAY_A",
+      "HALLWAY_B",
+      "ENTRY_HALL"
+    ],
+    "variants": [
+      {
+        "roomType": "HALLWAY_A",
+        "skinId": "endcap_loom",
+        "weight": 1
+      },
+      {
+        "roomType": "HALLWAY_B",
+        "skinId": "crosshall_loom",
+        "weight": 1
+      },
+      {
+        "roomType": "ENTRY_HALL",
+        "skinId": "foyer_loom",
+        "weight": 0.65
+      }
+    ],
+    "params": {
+      "loomDurationMs": 1100,
+      "stareRetreatMs": 500
+    },
+    "encounterRole": "STRIKE"
+  },
+  {
+    "eventId": "PHONE_AUTOCOMPLETE_SWAP",
+    "type": "MICRO",
+    "minIntensity": 0.24,
+    "cooldownSec": 9,
+    "signature": "UI_TEXT_SWAP",
+    "selectionWeight": 0.75,
+    "anchorCue": "phone chirp",
+    "motifCue": "rabbit whisper",
+    "returnCue": "text normalizes",
+    "allowedRoomTypes": [
+      "BEDROOM",
+      "HALLWAY_A",
+      "HALLWAY_B"
+    ],
+    "variants": [
+      {
+        "roomType": "BEDROOM",
+        "skinId": "psa_subtitle_swap",
+        "weight": 1
+      },
+      {
+        "roomType": "HALLWAY_A",
+        "skinId": "chat_hint_swap",
+        "weight": 0.85
+      },
+      {
+        "roomType": "HALLWAY_B",
+        "skinId": "cursor_blink_swap",
+        "weight": 0.85
+      }
+    ],
+    "params": {
+      "durationSecMin": 0.5,
+      "durationSecMax": 1.5
+    },
+    "encounterRole": "RECOVERY"
+  },
+  {
+    "eventId": "WHISPER_NAME_DROP",
+    "type": "MESO",
+    "minIntensity": 0.5,
+    "cooldownSec": 18,
+    "signature": "AUDIO_SILENCE_WHISPER",
+    "selectionWeight": 1.15,
+    "anchorCue": "silence drop",
+    "motifCue": "rabbit whisper",
+    "returnCue": "house creak",
+    "allowedRoomTypes": [
+      "BEDROOM",
+      "HALLWAY_A",
+      "HALLWAY_B",
+      "ENTRY_HALL"
+    ],
+    "variants": [
+      {
+        "roomType": "BEDROOM",
+        "skinId": "near_ear_drop",
+        "weight": 1
+      },
+      {
+        "roomType": "HALLWAY_A",
+        "skinId": "hallway_name_drop",
+        "weight": 1
+      },
+      {
+        "roomType": "ENTRY_HALL",
+        "skinId": "foyer_drop",
+        "weight": 0.7
+      }
+    ],
+    "params": {
+      "silenceDropMs": 600,
+      "usesNameAfterScene": 7
+    },
+    "encounterRole": "SETUP"
+  },
+  {
+    "eventId": "PHANTOM_CHAIR_SCRAPE",
+    "type": "MESO",
+    "minIntensity": 0.48,
+    "cooldownSec": 16,
+    "signature": "AUDIO_PROP_SCRAPE",
+    "selectionWeight": 0.88,
+    "anchorCue": "chair scrape",
+    "motifCue": "orange-eye glint",
+    "returnCue": "ambient reset",
+    "allowedRoomTypes": [
+      "KITCHEN",
+      "LIVING_ROOM",
+      "HALLWAY_B"
+    ],
+    "variants": [
+      {
+        "roomType": "KITCHEN",
+        "skinId": "tile_chair_drag",
+        "weight": 1
+      },
+      {
+        "roomType": "LIVING_ROOM",
+        "skinId": "wood_chair_drag",
+        "weight": 0.9
+      },
+      {
+        "roomType": "HALLWAY_B",
+        "skinId": "offscreen_scrape",
+        "weight": 0.8
+      }
+    ],
+    "params": {
+      "durationSecMin": 3,
+      "durationSecMax": 6
+    },
+    "encounterRole": "SETUP"
+  },
+  {
+    "eventId": "WINDOW_DOUBLE",
+    "type": "MESO",
+    "minIntensity": 0.5,
+    "cooldownSec": 17,
+    "signature": "REFLECTION_IDENTITY_STILL",
+    "selectionWeight": 0.86,
+    "anchorCue": "window shimmer",
+    "motifCue": "orange-eye glint",
+    "returnCue": "pane clears",
+    "allowedRoomTypes": [
+      "ENTRY_HALL",
+      "BEDROOM",
+      "LIVING_ROOM"
+    ],
+    "variants": [
+      {
+        "roomType": "BEDROOM",
+        "skinId": "dark_window_double",
+        "weight": 1
+      },
+      {
+        "roomType": "ENTRY_HALL",
+        "skinId": "doorpane_double",
+        "weight": 0.8
+      },
+      {
+        "roomType": "LIVING_ROOM",
+        "skinId": "screen_reflect_double",
+        "weight": 0.9
+      }
+    ],
+    "params": {
+      "durationSecMin": 0.5,
+      "durationSecMax": 1.5
+    },
+    "encounterRole": "STRIKE"
+  },
+  {
+    "eventId": "PHONE_CHAT_PREDICTION",
+    "type": "MESO",
+    "minIntensity": 0.45,
+    "cooldownSec": 18,
+    "signature": "UI_AUDIO_RABBIT",
+    "selectionWeight": 1.25,
+    "anchorCue": "phone chirp",
+    "motifCue": "rabbit whisper",
+    "returnCue": "overlay fades",
+    "allowedRoomTypes": [
+      "BEDROOM",
+      "HALLWAY_A",
+      "HALLWAY_B",
+      "LIVING_ROOM"
+    ],
+    "variants": [
+      {
+        "roomType": "BEDROOM",
+        "skinId": "psa_chat_predict",
+        "weight": 1
+      },
+      {
+        "roomType": "HALLWAY_A",
+        "skinId": "mirror_chat_predict",
+        "weight": 0.9
+      },
+      {
+        "roomType": "LIVING_ROOM",
+        "skinId": "speaker_chat_predict",
+        "weight": 0.85
+      }
+    ],
+    "params": {
+      "predictionWindowSec": 8,
+      "rewriteDelayMs": 600,
+      "maxPerConnector": 1
+    },
+    "encounterRole": "GUIDE"
+  },
+  {
+    "eventId": "DOOR_HANDLE_JIGGLE_SYNC",
+    "type": "MESO",
+    "minIntensity": 0.5,
+    "cooldownSec": 16,
+    "signature": "AUDIO_DOOR_SYNC",
+    "selectionWeight": 0.84,
+    "anchorCue": "door handle jiggle",
+    "motifCue": "shepard glide",
+    "returnCue": "handle settles",
+    "allowedRoomTypes": [
+      "BEDROOM",
+      "HALLWAY_A",
+      "HALLWAY_B",
+      "ENTRY_HALL"
+    ],
+    "variants": [
+      {
+        "roomType": "BEDROOM",
+        "skinId": "safe_door_violation",
+        "weight": 1
+      },
+      {
+        "roomType": "HALLWAY_A",
+        "skinId": "hall_door_sync",
+        "weight": 0.85
+      },
+      {
+        "roomType": "ENTRY_HALL",
+        "skinId": "front_handle_sync",
+        "weight": 0.75
+      }
+    ],
+    "params": {
+      "durationSecMin": 2,
+      "durationSecMax": 6
+    },
+    "encounterRole": "SETUP"
+  },
+  {
+    "eventId": "BREATH_FOG_ALMOST_WORDS",
+    "type": "MICRO",
+    "minIntensity": 0.2,
+    "cooldownSec": 8,
+    "signature": "REFLECTION_TEXT_FOG",
+    "selectionWeight": 0.72,
+    "anchorCue": "fog bloom",
+    "motifCue": "rabbit whisper",
+    "returnCue": "fog dissipates",
+    "allowedRoomTypes": [
+      "BATHROOM",
+      "BEDROOM",
+      "ENTRY_HALL"
+    ],
+    "variants": [
+      {
+        "roomType": "BATHROOM",
+        "skinId": "mirror_fog",
+        "weight": 1
+      },
+      {
+        "roomType": "BEDROOM",
+        "skinId": "window_fog",
+        "weight": 0.7
+      },
+      {
+        "roomType": "ENTRY_HALL",
+        "skinId": "entry_window_fog",
+        "weight": 0.65
+      }
+    ],
+    "params": {
+      "durationSecMin": 1,
+      "durationSecMax": 3
+    },
+    "encounterRole": "RECOVERY"
+  },
+  {
+    "eventId": "FRAME_SLIP_DOOR_OPEN",
+    "type": "MICRO",
+    "minIntensity": 0.2,
+    "cooldownSec": 8,
+    "signature": "TIME_FRAME_DUPLICATE",
+    "selectionWeight": 0.7,
+    "anchorCue": "door click",
+    "motifCue": "pixel shear",
+    "returnCue": "frame lock restore",
+    "allowedRoomTypes": [
+      "HALLWAY_A",
+      "HALLWAY_B",
+      "ENTRY_HALL",
+      "BASEMENT"
+    ],
+    "variants": [
+      {
+        "roomType": "HALLWAY_A",
+        "skinId": "doorframe_slip",
+        "weight": 1
+      },
+      {
+        "roomType": "HALLWAY_B",
+        "skinId": "stair_slip",
+        "weight": 0.8
+      },
+      {
+        "roomType": "ENTRY_HALL",
+        "skinId": "foyer_slip",
+        "weight": 0.8
+      }
+    ],
+    "params": {
+      "durationFrames": 1
+    },
+    "encounterRole": "STRIKE"
+  },
+  {
+    "eventId": "AUDIO_SOURCE_SWAP",
+    "type": "MESO",
+    "minIntensity": 0.55,
+    "cooldownSec": 18,
+    "signature": "AUDIO_SPACE_PIXEL",
+    "selectionWeight": 1.1,
+    "anchorCue": "speaker distortion",
+    "motifCue": "pixel shear",
+    "returnCue": "voice snaps back",
+    "allowedRoomTypes": [
+      "BEDROOM",
+      "LIVING_ROOM",
+      "HALLWAY_A",
+      "HALLWAY_B"
+    ],
+    "variants": [
+      {
+        "roomType": "LIVING_ROOM",
+        "skinId": "jbl_source_swap",
+        "weight": 1
+      },
+      {
+        "roomType": "BEDROOM",
+        "skinId": "phone_source_swap",
+        "weight": 0.95
+      },
+      {
+        "roomType": "HALLWAY_A",
+        "skinId": "hall_source_swap",
+        "weight": 0.85
+      }
+    ],
+    "params": {
+      "swapDurationSec": 10,
+      "subBassGain": 3
+    },
+    "encounterRole": "RECOVERY"
+  },
+  {
+    "eventId": "HALLWAY_LOOP_REWIRE",
+    "type": "MESO",
+    "minIntensity": 0.55,
+    "cooldownSec": 20,
+    "signature": "SPACE_LIGHT_EYE",
+    "selectionWeight": 1.18,
+    "anchorCue": "door latch + tube flicker",
+    "motifCue": "orange-eye glint",
+    "returnCue": "loop restore",
+    "allowedRoomTypes": [
+      "HALLWAY_A",
+      "HALLWAY_B",
+      "ENTRY_HALL"
+    ],
+    "variants": [
+      {
+        "roomType": "HALLWAY_A",
+        "skinId": "one_shot_loop_a",
+        "weight": 1
+      },
+      {
+        "roomType": "HALLWAY_B",
+        "skinId": "one_shot_loop_b",
+        "weight": 1
+      },
+      {
+        "roomType": "ENTRY_HALL",
+        "skinId": "foyer_loop",
+        "weight": 0.7
+      }
+    ],
+    "params": {
+      "loopCountMax": 1,
+      "loopValidationPropChange": true
+    },
+    "encounterRole": "STRIKE"
+  },
+  {
+    "eventId": "CEILING_STAIN_BLINK",
+    "type": "MICRO",
+    "minIntensity": 0.2,
+    "cooldownSec": 8,
+    "signature": "PAREIDOLIA_BLINK",
+    "selectionWeight": 0.6,
+    "anchorCue": "heartbeat pulse",
+    "motifCue": "shepard glide",
+    "returnCue": "stain still",
+    "allowedRoomTypes": [
+      "BASEMENT",
+      "HALLWAY_B",
+      "LIVING_ROOM"
+    ],
+    "variants": [
+      {
+        "roomType": "BASEMENT",
+        "skinId": "ceiling_stain_blink",
+        "weight": 1
+      },
+      {
+        "roomType": "HALLWAY_B",
+        "skinId": "hall_stain_blink",
+        "weight": 0.9
+      },
+      {
+        "roomType": "LIVING_ROOM",
+        "skinId": "study_stain_blink",
+        "weight": 0.75
+      }
+    ],
+    "params": {
+      "flashMs": 120
+    },
+    "encounterRole": "SETUP"
+  },
+  {
+    "eventId": "MIRROR_EXTRA_DOOR",
+    "type": "MICRO",
+    "minIntensity": 0.24,
+    "cooldownSec": 9,
+    "signature": "REFLECTION_GEOMETRY_DOOR",
+    "selectionWeight": 0.8,
+    "anchorCue": "mirror shimmer",
+    "motifCue": "orange-eye glint",
+    "returnCue": "geometry resync",
+    "allowedRoomTypes": [
+      "BATHROOM",
+      "ENTRY_HALL",
+      "BEDROOM"
+    ],
+    "variants": [
+      {
+        "roomType": "BATHROOM",
+        "skinId": "extra_cabinet_door",
+        "weight": 1
+      },
+      {
+        "roomType": "ENTRY_HALL",
+        "skinId": "phantom_foyer_door",
+        "weight": 0.8
+      },
+      {
+        "roomType": "BEDROOM",
+        "skinId": "phantom_closet_door",
+        "weight": 0.75
+      }
+    ],
+    "params": {
+      "durationSecMin": 0.5,
+      "durationSecMax": 1
+    },
+    "encounterRole": "STRIKE"
+  },
+  {
+    "eventId": "FRACTAL_INK_UPHILL",
+    "type": "MICRO",
+    "minIntensity": 0.24,
+    "cooldownSec": 10,
+    "signature": "PHYSICS_EMISSIVE_CRAWL",
+    "selectionWeight": 0.7,
+    "anchorCue": "wall seep",
+    "motifCue": "shepard glide",
+    "returnCue": "ink dries",
+    "allowedRoomTypes": [
+      "LIVING_ROOM",
+      "BASEMENT",
+      "HALLWAY_A"
+    ],
+    "variants": [
+      {
+        "roomType": "LIVING_ROOM",
+        "skinId": "monitor_wall_crawl",
+        "weight": 1
+      },
+      {
+        "roomType": "BASEMENT",
+        "skinId": "clinical_tile_crawl",
+        "weight": 0.9
+      },
+      {
+        "roomType": "HALLWAY_A",
+        "skinId": "baseboard_crawl",
+        "weight": 0.8
+      }
+    ],
+    "params": {
+      "durationSecMin": 3,
+      "durationSecMax": 8
+    },
+    "encounterRole": "RECOVERY"
+  },
+  {
+    "eventId": "BRAIN_CALL_RELOCATION",
+    "type": "MICRO",
+    "minIntensity": 0.3,
+    "cooldownSec": 11,
+    "signature": "AUDIO_MISDIRECT_HUM",
+    "selectionWeight": 0.78,
+    "anchorCue": "brain hum shift",
+    "motifCue": "rabbit whisper",
+    "returnCue": "hum recenters",
+    "allowedRoomTypes": [
+      "HALLWAY_A",
+      "HALLWAY_B",
+      "LIVING_ROOM",
+      "BEDROOM"
+    ],
+    "variants": [
+      {
+        "roomType": "HALLWAY_A",
+        "skinId": "left_right_hum_shift",
+        "weight": 1
+      },
+      {
+        "roomType": "HALLWAY_B",
+        "skinId": "rear_hum_shift",
+        "weight": 1
+      },
+      {
+        "roomType": "BEDROOM",
+        "skinId": "window_hum_shift",
+        "weight": 0.8
+      }
+    ],
+    "params": {
+      "durationSecMin": 4,
+      "durationSecMax": 8
+    },
+    "encounterRole": "GUIDE"
+  }
+]

@@ -1,0 +1,626 @@
+05_SCARE_DIRECTOR_AND_CONNECTOR_SEGMENTS
+WONDERLAND: YELLOW BRAINS (v1.0)
+Date: 2026-02-10
+
+GOAL
+A director-driven horror pacing system that:
+- fills the space between Chapter Scenes with procedural micro/meso scares
+- scales with TENSION and Brain count
+- stays readable (glitches feel intentional, not bugs)
+- obeys hard pacing constraints (no spam)
+
+This file includes:
+B) Required Scare Director config section (taxonomy, cooldowns, anti-repetition, tension scaling, signature pairing).
+Fear optimization scoring run (20 ideas, scored, ranked, top quartile selected).
+Implementation-ready event library for MVP (top quartile events fully specified).
+
+--------------------------------------------
+B1) EVENT TAXONOMY
+--------------------------------------------
+
+MICRO events (subtle lies, 0.1–4s):
+- Purpose: persistent unease, prediction error, paranoia.
+- Never stop player progress.
+- Often reversible and deniable (player questions reality).
+Examples:
+- reflection lag
+- footstep desync
+- single flicker
+- prop displacement
+- one-frame slip
+
+MESO events (short pressure beats, 2–15s):
+- Purpose: threat imminence and agency erosion without full macro set-piece.
+- Can briefly raise risk (Rabbit gets closer), but must preserve forward path.
+Examples:
+- door distance lie
+- looming silhouette without steps
+- chat prediction rewrite
+- audio source swap into the room
+- hallway loop (single rewire loop)
+
+MACRO set-pieces:
+- Not allowed in connectors.
+- Only Scene Nodes may have macro beats.
+
+--------------------------------------------
+B2) PACING RULES (NON-NEGOTIABLE)
+--------------------------------------------
+These are enforced by ScareDirectorState timers.
+
+Cooldowns:
+- Micro min interval: 4 seconds (default).
+- Meso min interval: 10 seconds (hard rule).
+- Meso max per connector: 2 (early), 3 (mid/late).
+- Post-peak low intensity: always >= 15 seconds after any meso event ends.
+
+Peaks and valleys:
+- If a meso event fired, the next 15 seconds allow only micro events with intensity <= 0.35.
+
+Lost handling:
+- If player is lost > 45 seconds:
+  - Rabbit enters GUIDE mode for <= 10 seconds.
+  - Guide produces one directional cue (knock/whisper) plus a diegetic doorframe edge light.
+  - Guide cannot be followed immediately by a meso event (must wait 10 seconds).
+
+Anti-spam for silence drops:
+- Silence drops are reserved for:
+  - scene macro beats
+  - top-tier meso events only
+- Never use silence drop twice within 20 seconds.
+
+--------------------------------------------
+B3) ANTI-REPETITION RULES
+--------------------------------------------
+Memory:
+- Keep a rolling history of last N=8 events: recentEvents[].
+- Do not repeat same eventId within the last 6 events.
+- Do not repeat same “signature” within last 4 events:
+  signature = primaryLie + primarySense + rabbitPresenceFlag
+
+Weight decay:
+- After an event fires, reduce its weight by 80% for 90 seconds.
+- After 90 seconds, weight recovers linearly.
+
+Room-based variation:
+- Each event must support at least 3 “skins” (different props, different rooms) OR be disabled in rooms where it cannot read clearly.
+
+--------------------------------------------
+B4) TENSION SCALING RULES
+--------------------------------------------
+Inputs:
+- TENSION in [0.0, 1.0]
+- brainsBankedCount in [0, 11]
+- rabbitDistance (meters)
+- playerStressScore (0..1)
+- sceneIndex
+
+Director intensity:
+- intensity = clamp01( 0.55*TENSION + 0.25*(brainsBankedCount/11) + 0.20*playerStressScore )
+
+Event selection:
+- Micro weight multiplier = lerp(0.6, 1.2, intensity)
+- Meso weight multiplier = lerp(0.2, 1.4, intensity)
+- Hard gate: if intensity < 0.35, meso events disabled (connectors stay low).
+
+Comfort caps:
+- Never exceed:
+  - vignette 32%
+  - CA 1.0 px fringe
+  - flash duration <= 120ms for any single bright strobe outside scenes
+
+--------------------------------------------
+B5) SIGNATURE PAIRING RULE (SO “GLITCHES” READ INTENTIONAL)
+--------------------------------------------
+Every scare event must include:
+1) a diegetic anchor cue (player can locate it in-world)
+   examples: a light flicker, a door click, a phone chirp, a floor creak
+AND
+2) a motif cue that marks intention
+   choose exactly one:
+   - Rabbit whisper (very low)
+   - orange-eye glint in reflection (1 frame)
+   - Shepard glide micro-rise (200–400ms)
+AND
+3) a return-to-baseline cue within <= 2 seconds after event ends
+   example: room tone returns, light stabilizes, reflection resyncs
+
+This triple makes “bugs” feel authored.
+
+--------------------------------------------
+FEAR OPTIMIZATION: SCORING METHOD + 20 IDEAS
+--------------------------------------------
+Purpose:
+Fill the “dynamic scare library” gap using a tangible scoring rubric and pick the top quartile for MVP.
+
+Scoring rubric (0–100, weighted):
+- U Uncertainty / unpredictability (0–25)
+  +5 variable timing, +5 ambiguous cause, +5 perceptual lie, +5 deniable-but-repeatable, +5 escalates with tension
+- P Threat proximity / imminence (0–20)
+  +10 implies predator nearby, +5 invades peripersonal space cues, +5 can transition into chase pressure
+- A Agency violation (0–15)
+  +5 blocks an intention briefly, +5 contradicts player input/outcome, +5 manipulates space/doors/UI
+- R Rabbit personalization (0–15)
+  +5 references behavior tag, +5 predicts next action, +5 uses intimate delivery (whisper/phone)
+- D Diegetic readability (0–10)
+  +5 anchored to an object, +5 has motif cue + baseline return
+- V Variability / anti-habituation (0–10)
+  +5 works in multiple rooms, +5 has parameters and skins
+- C Cost / implementation risk (0–5)
+  5 = trivial (transforms/audio), 0 = heavy (complex AI/VFX)
+
+SCORING RUN RULE
+- Each idea is evaluated fully before moving to the next.
+- After 20 ideas: rank all, then select top quartile (top 5).
+
+--------------------------------------------
+IDEA 01: Reflection Lag Spike (Rabbit eyes 1 frame)
+Type: MICRO
+Trigger: When player passes any mirror or reflective surface in a connector; only if Rabbit is in HIDDEN/STALK.
+Lie(s): REFLECTION + TIME
+Duration: 0.2–0.8s
+Implementation notes: Mirror render target lags 1–3 frames; add 200ms orange-eye emissive only in reflection; no world mesh spawn.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 22
+- P Threat proximity (0–20): 12
+- A Agency violation (0–15): 6
+- R Rabbit personalization (0–15): 10
+- D Diegetic readability (0–10): 9
+- V Variability / anti-habituation (0–10): 7
+- C Cost / implementation risk (0–5): 5
+TOTAL: 71/100
+--------------------------------------------
+IDEA 02: Footstep Echo Desync (extra step behind)
+Type: MICRO
+Trigger: Randomized after 2+ door transitions or when player backtracks; only while walking (not sprint).
+Lie(s): AUDIO + SPACE
+Duration: 2–4s
+Implementation notes: Delay player footstep audio by 120–250ms and inject one extra step behind with HRTF; stop immediately if player stops.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 20
+- P Threat proximity (0–20): 15
+- A Agency violation (0–15): 5
+- R Rabbit personalization (0–15): 8
+- D Diegetic readability (0–10): 9
+- V Variability / anti-habituation (0–10): 9
+- C Cost / implementation risk (0–5): 5
+TOTAL: 71/100
+--------------------------------------------
+IDEA 03: Single Flicker + Wrong Shadow Drift
+Type: MICRO
+Trigger: During low tension plateau; when player glances away from a light source.
+Lie(s): LIGHT + SHADOW
+Duration: 0.1–0.3s
+Implementation notes: Single flicker; during flicker, render a shadow silhouette shifted 10–20cm; restore baseline after.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 18
+- P Threat proximity (0–20): 10
+- A Agency violation (0–15): 6
+- R Rabbit personalization (0–15): 6
+- D Diegetic readability (0–10): 9
+- V Variability / anti-habituation (0–10): 8
+- C Cost / implementation risk (0–5): 5
+TOTAL: 62/100
+--------------------------------------------
+IDEA 04: Prop Displacement (1cm when looked away)
+Type: MICRO
+Trigger: When player looks away from a tagged prop (chair, mug) for >0.4s and looks back.
+Lie(s): TIME
+Duration: instant
+Implementation notes: Swap prop transform between two stored states; use a small scrape/cloth sound at -30dB to cue intention.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 19
+- P Threat proximity (0–20): 8
+- A Agency violation (0–15): 7
+- R Rabbit personalization (0–15): 5
+- D Diegetic readability (0–10): 8
+- V Variability / anti-habituation (0–10): 9
+- C Cost / implementation risk (0–5): 5
+TOTAL: 61/100
+--------------------------------------------
+IDEA 05: Door Distance Lie (steps don’t match)
+Type: MESO
+Trigger: On entering a hallway connector; once per connector max; higher chance at higher tension.
+Lie(s): SPACE
+Duration: 5–12s
+Implementation notes: Scale corridor length subtly or adjust player movement scale so steps mismatch; resolve lie when crossing next door.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 22
+- P Threat proximity (0–20): 16
+- A Agency violation (0–15): 10
+- R Rabbit personalization (0–15): 7
+- D Diegetic readability (0–10): 8
+- V Variability / anti-habituation (0–10): 8
+- C Cost / implementation risk (0–5): 4
+TOTAL: 75/100
+--------------------------------------------
+IDEA 06: Rabbit Loom Without Steps (size grows, no translation)
+Type: MESO
+Trigger: Meso peak beat; requires line-of-sight break; never within 15s of previous meso.
+Lie(s): SPACE + PERIPERSONAL
+Duration: 1–2s
+Implementation notes: Spawn Rabbit silhouette at far end; increase apparent size via FOV/scale without translation; apply FOV -2° + vignette spike; vanish on blink or stare >0.5s.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 21
+- P Threat proximity (0–20): 20
+- A Agency violation (0–15): 8
+- R Rabbit personalization (0–15): 10
+- D Diegetic readability (0–10): 8
+- V Variability / anti-habituation (0–10): 7
+- C Cost / implementation risk (0–5): 4
+TOTAL: 78/100
+--------------------------------------------
+IDEA 07: Phone Autocomplete Diacritic Swap
+Type: MICRO
+Trigger: Any phone interaction; low intensity; early scenes 1–4 mainly.
+Lie(s): UI
+Duration: 0.5–1.5s
+Implementation notes: Single-character swap (A→Ä) for 1 frame; autocomplete suggests player-like nicknames; resets on backspace.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 15
+- P Threat proximity (0–20): 6
+- A Agency violation (0–15): 6
+- R Rabbit personalization (0–15): 8
+- D Diegetic readability (0–10): 9
+- V Variability / anti-habituation (0–10): 8
+- C Cost / implementation risk (0–5): 5
+TOTAL: 57/100
+--------------------------------------------
+IDEA 08: Whisper Name Drop Behind Ear (panned center)
+Type: MESO
+Trigger: After player makes a clear choice (opens door, grabs brain) or hesitates >4s; only when audio bed is quiet.
+Lie(s): AUDIO + PERSONALIZATION
+Duration: 0.3–1s
+Implementation notes: Whisper near-center (not fully localizable) with layered low undertone; optionally uses name; always preceded by 600ms silence drop.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 19
+- P Threat proximity (0–20): 18
+- A Agency violation (0–15): 7
+- R Rabbit personalization (0–15): 14
+- D Diegetic readability (0–10): 8
+- V Variability / anti-habituation (0–10): 6
+- C Cost / implementation risk (0–5): 5
+TOTAL: 77/100
+--------------------------------------------
+IDEA 09: Phantom Chair Scrape Behind You (object appears later)
+Type: MESO
+Trigger: In kitchen-adjacent connectors; after player interacts with sink/door; mid tension.
+Lie(s): AUDIO + PROP
+Duration: 3–6s
+Implementation notes: Play chair scrape behind; do NOT spawn chairs yet (that is Scene 11). Later, in next room, one chair is rotated 15° to validate the sound.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 18
+- P Threat proximity (0–20): 17
+- A Agency violation (0–15): 9
+- R Rabbit personalization (0–15): 6
+- D Diegetic readability (0–10): 8
+- V Variability / anti-habituation (0–10): 7
+- C Cost / implementation risk (0–5): 4
+TOTAL: 69/100
+--------------------------------------------
+IDEA 10: Window Double (a still ‘you’ in dark pane)
+Type: MESO
+Trigger: Near any window or glossy surface in dark; mid-late scenes.
+Lie(s): REFLECTION + IDENTITY
+Duration: 0.5–1.5s
+Implementation notes: Render a faint still silhouette of the player (or Rabbit) in pane reflection while camera moves; disappears on direct look.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 20
+- P Threat proximity (0–20): 14
+- A Agency violation (0–15): 6
+- R Rabbit personalization (0–15): 9
+- D Diegetic readability (0–10): 8
+- V Variability / anti-habituation (0–10): 8
+- C Cost / implementation risk (0–5): 4
+TOTAL: 69/100
+--------------------------------------------
+IDEA 11: Phone Chat Prediction (rewrites if defied)
+Type: MESO
+Trigger: Only when phone UI is open during connectors; mid scenes 4–9; not during set-piece silence drops.
+Lie(s): UI + AGENCY
+Duration: 5–10s
+Implementation notes: A diegetic chat overlay predicts next action; if player defies, the line rewrites with a wipe. Keep it subtle, not a HUD.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 24
+- P Threat proximity (0–20): 12
+- A Agency violation (0–15): 14
+- R Rabbit personalization (0–15): 14
+- D Diegetic readability (0–10): 9
+- V Variability / anti-habituation (0–10): 8
+- C Cost / implementation risk (0–5): 4
+TOTAL: 85/100
+--------------------------------------------
+IDEA 12: Door Handle Jiggle Sync to Bass/Heartbeat
+Type: MESO
+Trigger: When bass or heartbeat layer is active (Scenes 9–10 connectors) and player nears a locked door.
+Lie(s): AUDIO + THREAT
+Duration: 2–6s
+Implementation notes: Door handle jiggle in sync with bass/heartbeat. Add micro camera roll drift +0.6° then correct.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 17
+- P Threat proximity (0–20): 18
+- A Agency violation (0–15): 8
+- R Rabbit personalization (0–15): 6
+- D Diegetic readability (0–10): 8
+- V Variability / anti-habituation (0–10): 7
+- C Cost / implementation risk (0–5): 5
+TOTAL: 69/100
+--------------------------------------------
+IDEA 13: Breath Fog Almost-Words (mirror/air)
+Type: MICRO
+Trigger: Bathroom and mirror-adjacent spaces; early-mid scenes.
+Lie(s): REFLECTION + TEXT
+Duration: 1–3s
+Implementation notes: Breath fog curls almost form letters; only completes into words on scripted scene beats, otherwise stays ambiguous.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 18
+- P Threat proximity (0–20): 7
+- A Agency violation (0–15): 5
+- R Rabbit personalization (0–15): 9
+- D Diegetic readability (0–10): 9
+- V Variability / anti-habituation (0–10): 7
+- C Cost / implementation risk (0–5): 5
+TOTAL: 60/100
+--------------------------------------------
+IDEA 14: Frame Slip on Door Open (1 frame duplicate)
+Type: MICRO
+Trigger: Any door open/close; low-cost micro glitch.
+Lie(s): TIME
+Duration: 1 frame
+Implementation notes: Duplicate previous frame on door open; pair with 1–2px pixel shear and a tiny click; must never happen twice in a row.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 16
+- P Threat proximity (0–20): 9
+- A Agency violation (0–15): 5
+- R Rabbit personalization (0–15): 5
+- D Diegetic readability (0–10): 8
+- V Variability / anti-habituation (0–10): 8
+- C Cost / implementation risk (0–5): 5
+TOTAL: 56/100
+--------------------------------------------
+IDEA 15: Audio Source Swap (PSA voice moves into room)
+Type: MESO
+Trigger: When PSA audio is active (Scenes 6–10) and tension >0.5; meso beat.
+Lie(s): AUDIO + SPACE
+Duration: 6–15s
+Implementation notes: Crossfade PSA audio from speaker/phone source to a positional source behind the player; add subtle room reverb and low sub; then snap back to diegetic source.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 21
+- P Threat proximity (0–20): 17
+- A Agency violation (0–15): 9
+- R Rabbit personalization (0–15): 10
+- D Diegetic readability (0–10): 9
+- V Variability / anti-habituation (0–10): 7
+- C Cost / implementation risk (0–5): 4
+TOTAL: 77/100
+--------------------------------------------
+IDEA 16: Hallway Loop Rewire (same door returns you)
+Type: MESO
+Trigger: Door transition in connectors; mid-late scenes; never more than once per connector.
+Lie(s): SPACE + AGENCY
+Duration: 1 transition loop
+Implementation notes: Rewire graph so a door returns player to same hallway (loop) with one prop changed. Must preserve forward path via another door.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 23
+- P Threat proximity (0–20): 15
+- A Agency violation (0–15): 15
+- R Rabbit personalization (0–15): 8
+- D Diegetic readability (0–10): 8
+- V Variability / anti-habituation (0–10): 9
+- C Cost / implementation risk (0–5): 3
+TOTAL: 81/100
+--------------------------------------------
+IDEA 17: Ceiling Stain Blink (only at heartbeat peak)
+Type: MICRO
+Trigger: Only in stained ceiling rooms; low intensity; after a heartbeat pulse.
+Lie(s): PAREIDOLIA
+Duration: 0.1–0.3s
+Implementation notes: Ceiling stain normal map animates a blink once; only visible in periphery.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 17
+- P Threat proximity (0–20): 6
+- A Agency violation (0–15): 4
+- R Rabbit personalization (0–15): 4
+- D Diegetic readability (0–10): 8
+- V Variability / anti-habituation (0–10): 8
+- C Cost / implementation risk (0–5): 5
+TOTAL: 52/100
+--------------------------------------------
+IDEA 18: Mirror Shows Extra Door (geometry mismatch)
+Type: MICRO
+Trigger: Mirror present; early scenes 1–4.
+Lie(s): REFLECTION + GEOMETRY
+Duration: 0.5–1s
+Implementation notes: Mirror reflection briefly includes an extra door behind player; door is not present in world; remove if player stares.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 20
+- P Threat proximity (0–20): 9
+- A Agency violation (0–15): 6
+- R Rabbit personalization (0–15): 7
+- D Diegetic readability (0–10): 8
+- V Variability / anti-habituation (0–10): 7
+- C Cost / implementation risk (0–5): 5
+TOTAL: 62/100
+--------------------------------------------
+IDEA 19: Fractal Ink Crawls Uphill (non-physics)
+Type: MICRO
+Trigger: Near fractal monitor or emissive seep areas; scenes 2–5.
+Lie(s): PHYSICS
+Duration: 3–10s
+Implementation notes: Emissive fractal ‘ink’ creeps uphill on wall/baseboards. Pair with faint Shepard glide rise.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 19
+- P Threat proximity (0–20): 8
+- A Agency violation (0–15): 5
+- R Rabbit personalization (0–15): 6
+- D Diegetic readability (0–10): 8
+- V Variability / anti-habituation (0–10): 8
+- C Cost / implementation risk (0–5): 4
+TOTAL: 58/100
+--------------------------------------------
+IDEA 20: Brain Call Relocation (hum shifts away)
+Type: MICRO
+Trigger: When player gets within 2m of the brain audio beacon in connector-adjacent zones; avoid in actual brain scenes.
+Lie(s): AUDIO + MISDIRECTION
+Duration: 4–8s
+Implementation notes: Brain hum appears to shift location slightly away from player as they approach; resolves when they stop moving or look down.
+
+Score breakdown (0–100):
+- U Uncertainty (0–25): 21
+- P Threat proximity (0–20): 11
+- A Agency violation (0–15): 7
+- R Rabbit personalization (0–15): 6
+- D Diegetic readability (0–10): 8
+- V Variability / anti-habituation (0–10): 9
+- C Cost / implementation risk (0–5): 4
+TOTAL: 66/100
+
+--------------------------------------------
+RANKING (ALL 20)
+--------------------------------------------
+01. Idea 11 (meso): Phone Chat Prediction (rewrites if defied)  -> Total 85/100
+02. Idea 16 (meso): Hallway Loop Rewire (same door returns you)  -> Total 81/100
+03. Idea 06 (meso): Rabbit Loom Without Steps (size grows, no translation)  -> Total 78/100
+04. Idea 08 (meso): Whisper Name Drop Behind Ear (panned center)  -> Total 77/100
+05. Idea 15 (meso): Audio Source Swap (PSA voice moves into room)  -> Total 77/100
+06. Idea 05 (meso): Door Distance Lie (steps don’t match)  -> Total 75/100
+07. Idea 01 (micro): Reflection Lag Spike (Rabbit eyes 1 frame)  -> Total 71/100
+08. Idea 02 (micro): Footstep Echo Desync (extra step behind)  -> Total 71/100
+09. Idea 09 (meso): Phantom Chair Scrape Behind You (object appears later)  -> Total 69/100
+10. Idea 10 (meso): Window Double (a still ‘you’ in dark pane)  -> Total 69/100
+11. Idea 12 (meso): Door Handle Jiggle Sync to Bass/Heartbeat  -> Total 69/100
+12. Idea 20 (micro): Brain Call Relocation (hum shifts away)  -> Total 66/100
+13. Idea 03 (micro): Single Flicker + Wrong Shadow Drift  -> Total 62/100
+14. Idea 18 (micro): Mirror Shows Extra Door (geometry mismatch)  -> Total 62/100
+15. Idea 04 (micro): Prop Displacement (1cm when looked away)  -> Total 61/100
+16. Idea 13 (micro): Breath Fog Almost-Words (mirror/air)  -> Total 60/100
+17. Idea 19 (micro): Fractal Ink Crawls Uphill (non-physics)  -> Total 58/100
+18. Idea 07 (micro): Phone Autocomplete Diacritic Swap  -> Total 57/100
+19. Idea 14 (micro): Frame Slip on Door Open (1 frame duplicate)  -> Total 56/100
+20. Idea 17 (micro): Ceiling Stain Blink (only at heartbeat peak)  -> Total 52/100
+
+--------------------------------------------
+TOP QUARTILE SELECTION (TOP 5)
+--------------------------------------------
+Selected as MVP “signature” meso events:
+- Idea 11: Phone Chat Prediction (rewrites if defied) (85/100)
+- Idea 16: Hallway Loop Rewire (same door returns you) (81/100)
+- Idea 06: Rabbit Loom Without Steps (size grows, no translation) (78/100)
+- Idea 08: Whisper Name Drop Behind Ear (panned center) (77/100)
+- Idea 15: Audio Source Swap (PSA voice moves into room) (77/100)
+
+These become the core connector pressure language. The other 15 are backlog or micro seasoning.
+
+--------------------------------------------
+MVP EVENT LIBRARY: IMPLEMENTATION-READY SPECS (TOP 5)
+--------------------------------------------
+
+EVENT 11: PHONE_CHAT_PREDICTION (Total 85)
+Type: MESO
+Required assets:
+- phone UI overlay prefab (diegetic)
+Parameters:
+- predictionWindowSec: 8
+- rewriteDelayMs: 600
+- maxPredictionsPerConnector: 1
+Trigger:
+- player phone is open AND intensity >= 0.45 AND mesoCooldown ready
+Behavior:
+1) Overlay appears as if reflected in the mirror or on the phone screen (diegetic).
+2) A message predicts the next action using the near-future predictor.
+3) If player complies: log confirms.
+4) If player defies: the message rewrites with a wipe to match what happened.
+Pairing:
+- Anchor cue: phone chirp + cursor blink off-beat
+- Motif cue: very low Rabbit whisper “I know.”
+Return:
+- Overlay fades and phone returns to normal.
+
+EVENT 16: HALLWAY_LOOP_REWIRE (Total 81)
+Type: MESO
+Parameters:
+- loopCountMax: 1 (never more in MVP)
+- loopValidationPropChange: true
+Trigger:
+- OnDoorTransitionStart AND intensity >= 0.55 AND player has backtracked recently
+Behavior:
+1) HouseGraphSystem rewires one non-protected edge so that the chosen door returns the player to the same hallway variant.
+2) On return, one prop is changed (chair rotated, picture frame shifted) to prove intention.
+3) A different, forward door remains available (protected).
+Pairing:
+- Anchor cue: door latch sound + light tube flicker
+- Motif cue: orange-eye glint in reflection for 1 frame
+Return:
+- The loop is one-time; after the loop, rewiring restores normal connectivity.
+
+EVENT 06: RABBIT_LOOM_WITHOUT_STEPS (Total 78)
+Type: MESO
+Parameters:
+- loomDurationMs: 900–1400
+- stareRetreatMs: 500
+Trigger:
+- player in corridor, line-of-sight break exists, intensity >= 0.60
+Behavior:
+1) Spawn Rabbit silhouette at far end (not frontal close).
+2) Increase apparent size without translation (scale + FOV contraction).
+3) Apply peripersonal cues: vignette +6%, FOV -2°, heartbeat gain +10%.
+4) If player stares at it for > stareRetreatMs, it vanishes (retreat rule).
+Pairing:
+- Anchor cue: distant floor creak + fluorescent hum detune
+- Motif cue: Shepard glide micro-rise 300ms
+Return:
+- FOV and vignette recover over 900ms.
+
+EVENT 08: WHISPER_NAME_DROP (Total 77)
+Type: MESO
+Parameters:
+- usesName: true only after Scene 07
+- silenceDropMs: 600
+Trigger:
+- player hesitates or commits to a door; intensity >= 0.50; room tone quiet
+Behavior:
+1) Drop room tone to near-zero for 600ms.
+2) Whisper line plays near-center, layered undertone.
+3) If after Scene 07, allow name usage. Before that, keep it generic.
+Pairing:
+- Anchor cue: silence drop itself (weapon)
+- Motif cue: Rabbit whisper (counts as motif)
+Return:
+- Room tone returns and a faint house creak resets tension baseline.
+
+EVENT 15: AUDIO_SOURCE_SWAP (Total 77)
+Type: MESO
+Parameters:
+- swapDurationSec: 8–12
+- subBassGain: +3dB (do not use true infrasound)
+Trigger:
+- PSA audio active OR tension high enough for room voice; intensity >= 0.55
+Behavior:
+1) Crossfade the voice from its diegetic source into a positional emitter behind the player.
+2) Add Show-Your-Work: the speaker is still playing faintly, but the “real” voice is in the room.
+3) After 8–12 seconds, snap back.
+Pairing:
+- Anchor cue: speaker distortion ramp
+- Motif cue: 1-frame pixel shear at swap point
+Return:
+- Voice returns to device speaker; reverb clears.
+

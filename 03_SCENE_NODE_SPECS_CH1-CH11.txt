@@ -1,0 +1,474 @@
+03_SCENE_NODE_SPECS_CH1-CH11
+WONDERLAND: YELLOW BRAINS (v1.0)
+Date: 2026-02-10
+
+AUTHORITY
+All scene ordering and key beats follow the canonical Chapter 1–11 outline and the visual bible constraints (POV, diegetic UI, silence drops before reveals, rare full Rabbit appearances).
+
+--------------------------------------------
+A) REQUIRED MAPPING TABLE (CHAPTER 1–11)
+--------------------------------------------
+Legend:
+- Set-piece = main authored scare moment
+- Brain placement concept = why the Yellow Brain belongs there
+- Rabbit beat = presence mode + 1 dialogue beat
+- Exit trigger = what transitions player out of scene
+
+| # | Chapter Scene | Main set-piece | Yellow Brain placement concept | Rabbit beat | Exit trigger |
+|---|--------------|----------------|--------------------------------|------------|-------------|
+| 1 | Invocation (WONDERLAND) | strobe ritual + silence cut | Brain 01 hidden in “title shrine” drawer revealed when strobe ends | REFLECTION_ONLY: “Welcome back.” | front door unlocks into Hallway |
+| 2 | Death Montage | operating table POV + “YOU’RE DEAD” slam | Brain 02 is the “old brain in the jar” (yellow) | AUDIO_ONLY: “You are already dead.” | blackout relocation to Study |
+| 3 | Desk Wake / Fractals | wake-jolt + time jitter + monitor dies | Brain 03 behind monitor vent, revealed when monitor cuts to black | REFLECTION_ONLY (dark screen): “Stand up. See?” | bathroom door opens (scene gate) |
+| 4 | Bathroom Rabbit | mirror flash + whisper “supposed to be dead” | Brain 04 in medicine cabinet behind mirror | REFLECTION_ONLY: “You’re supposed to be dead.” | bedroom door slam opens path |
+| 5 | Bedroom Refuge | lock door, false safety, stillness tutorial | Brain 05 appears under pillow after 5s stillness | BEHIND_DOOR_AUDIO: “Locks are for children.” | phone vibrates, PSA begins |
+| 6 | Phone / YouTube PSA | retro training video becomes invasive | Brain 06 “leaks” from phone speaker after watching to completion | PHONE_VOICE: “Lesson one.” | PSA auto-switch to glitch |
+| 7 | Name Glitch (PSILO) | phone says name + UI takeover | Brain 07 emerges from phone screen during glitch peak | PHONE_VOICE: “Psilo.” | forced distraction blackout |
+| 8 | Phone Panic | throw phone, silence beat, crawl retrieve | Brain 08 at phone landing site, in crack revealed by impact | CORNER_PEEK: “You came back.” | connect to JBL (scene gate) |
+| 9 | JBL Distortion | room-filling PSA warps + “Bicycle Day” card | Brain 09 drops from JBL when bass hits peak | AUDIO_ONLY: “Louder.” | door rattling begins |
+|10 | Rabbit Returns | banging + silence drop + 1s rabbit inside | Brain 10 behind the door that was “locked” (now open) | FULL_FLASH: “I’m inside.” | kitchen path unlock |
+|11 | Kitchen / Chairs | chair displacement accumulation + final chase | Brain 11 on chair stack, requires navigating around “new furniture” | CHASE + PREDICTION: “You’ll run.” | front door exit (win) |
+
+Notes:
+- Banking rule: all Brains are banked only on Scene Exit.
+- If caught while carrying the scene’s Brain, it drops and respawns in the scene (same scene index).
+
+--------------------------------------------
+B) SCENE NODE FORMAT (CANONICAL)
+--------------------------------------------
+Each scene is authored using the same fields:
+- Scene ID + short name
+- Objective
+- Set-piece beats
+- Rabbit involvement (presence mode + dialogue beats)
+- Lie budget (allowed perceptual lies)
+- Brain placement (spawn options + “why”)
+- Exit trigger (what transitions player out)
+
+--------------------------------------------
+SCENE 01: SCENE_01_INVOCATION (WONDERLAND)
+--------------------------------------------
+Anchor room: ENTRY_HALL
+Objective:
+1) Regain control: move + look (player tutorial, no UI).
+2) Approach the “title wall” and the hall mirror.
+3) Open the shrine drawer and take Brain 01 (carried).
+4) Reach the front door to bank Brain 01.
+
+Set-piece beats (authored):
+- Beat 01: Darkness. Title “WONDERLAND” appears as a wall projection for 1 second.
+- Beat 02: Uneven strobe of color washes the hall. Each flash shows “WONDERLAND” (diegetic projection, not UI).
+- Beat 03: Drone rises under strobe then hard cut to silence.
+- Beat 04: In the silence, mirror reflection lags 1 frame; orange eyes flicker for 200ms (no full body).
+
+Rabbit involvement:
+- Presence mode: REFLECTION_ONLY
+- Dialogue beats (1–2):
+  - “Welcome back.”
+  - Optional: “Don’t blink. It doesn’t help.”
+
+Lie budget:
+- TIME (strobe rhythm irregular)
+- REFLECTION (lag + eyes)
+- AUDIO (silence drop weaponized)
+
+Brain placement:
+- Brain 01 spawn options:
+  - 70%: shrine drawer under the title wall
+  - 30%: coat closet shelf with faint yellow glow visible only during strobe
+- Why it fits:
+  - The first Brain is the “entry ticket” into the house’s rules.
+
+Exit trigger:
+- Front door unlocks only after Brain 01 pickup.
+- Banking: crossing front door threshold banks Brain 01 and advances scene index to 2.
+- Transition to Connector C01_TO_C02.
+
+--------------------------------------------
+SCENE 02: SCENE_02_DEATH_MONTAGE (YOU’RE DEAD)
+--------------------------------------------
+Anchor room: BASEMENT (re-skinned into clinical operating room)
+Objective:
+1) Limited agency: “wiggle” interaction to loosen restraints (3 latches).
+2) Survive a forced POV sequence (no control for <= 3 seconds total, split into micro beats).
+3) Acquire Brain 02 from the jar and carry it.
+4) Reach the basement stair door to bank Brain 02.
+
+Set-piece beats:
+- Beat 01: Player wakes on a table looking at ceiling panels. Hands appear in view (slightly wrong proportions).
+- Beat 02: Rabbit POV overlay moment (brief), then back to player. (Implemented as camera roll + vignette + 1-frame slip.)
+- Beat 03: Rapid “extinction flashes” in peripheral screens or reflections (short, non-gory).
+- Beat 04: Suffocating hold: robot-brain silhouette lowering (implied).
+- Beat 05: “YOU’RE DEAD” layered scream on cut to black, then immediate return.
+
+Rabbit involvement:
+- Presence mode: AUDIO_ONLY (no full visual)
+- Dialogue beats:
+  - “You’re dead.”
+  - Optional: “Breathe. It won’t save you.”
+
+Lie budget:
+- BODY (hands slightly off)
+- REFLECTION (trays reflect but omit the player camera)
+- TIME (frame slips, strobe intercuts)
+- AUDIO (scream slam)
+
+Brain placement:
+- Brain 02 is the “old brain in the jar”:
+  - Jar is clearly visible on tray, faint yellow internal glow.
+  - Interaction: open jar lid (simple) OR knock it over and pick up brain.
+- Why it fits:
+  - This scene establishes the Brain motif as literal and bodily.
+
+Exit trigger:
+- Basement stair door unlocks only after Brain 02 pickup.
+- Banking at top of stairs threshold.
+- Transition: blackout relocation to Scene 03 anchor (Study). (Allowed by the narrative’s hard cuts.)
+
+--------------------------------------------
+SCENE 03: SCENE_03_DESK_WAKE (FRACTALS)
+--------------------------------------------
+Anchor room: LIVING_ROOM (study corner with desk + monitor)
+Objective:
+1) Wake-jolt: regain movement.
+2) Investigate the monitor (fractals) and a few props (mug, papers).
+3) Trigger the monitor “death” (step away from desk).
+4) Find Brain 03 and carry it.
+5) Enter bathroom door to bank Brain 03.
+
+Set-piece beats:
+- Beat 01: Wake-up startle on desk.
+- Beat 02: Time jitter: props jump 1 inch between glances (no camera cut feeling).
+- Beat 03: Monitor instantly cuts to black with a glitch zap as you stand.
+- Beat 04: Single overhead light flicker as you walk away.
+
+Rabbit involvement:
+- Presence mode: REFLECTION_ONLY (in the dead monitor glass)
+- Dialogue beats:
+  - “Stand up. Watch it die.”
+  - Optional: “You think you woke up. You didn’t.”
+
+Lie budget:
+- TIME (prop displacement)
+- UI (monitor behaves like it has will)
+- REFLECTION (dark screen shows wrong reflection for 1 frame)
+
+Brain placement:
+- Brain 03 spawn options:
+  - 60%: behind the monitor vent (visible glow from cable gap)
+  - 40%: inside the desk drawer under papers
+- Why it fits:
+  - Reward is tied to the “tech chooses” violation.
+
+Exit trigger:
+- Bathroom door is scene-gated locked until Brain 03 pickup.
+- Banking: crossing bathroom threshold banks Brain 03.
+- Transition to Scene 04 (bathroom is the anchor).
+
+--------------------------------------------
+SCENE 04: SCENE_04_BATHROOM_RABBIT (MIRROR)
+--------------------------------------------
+Anchor room: BATHROOM
+Objective:
+1) Approach sink.
+2) Splash water (interact).
+3) Look up at mirror (gaze hold 1 second).
+4) After whisper beat, open medicine cabinet and take Brain 04.
+5) Sprint to bedroom door to bank Brain 04 (pressure beat begins after pickup).
+
+Set-piece beats:
+- Beat 01: Door howl from the bathroom before entry.
+- Beat 02: Silence drop before mirror reveal.
+- Beat 03: 1 second rabbit mask reflection with orange eyes.
+- Beat 04: Whisper line: “You’re supposed to be dead.”
+- Beat 05: When you whip around: nothing. Immediate pressure audio behind you.
+
+Rabbit involvement:
+- Presence mode: REFLECTION_ONLY
+- Dialogue beats:
+  - “You’re supposed to be dead.” (canonical)
+
+Lie budget:
+- REFLECTION (lag + rabbit in mirror only)
+- AUDIO (silence drop + whisper intimacy)
+- SPACE (mirror shows an “extra door” for 1 frame at higher TENSION)
+
+Brain placement:
+- Brain 04 is inside the medicine cabinet behind the mirror.
+- Spawn options:
+  - 70%: behind toiletries (requires opening cabinet)
+  - 30%: inside the sink drawer (cabinet opens empty, drawer holds it)
+- Why it fits:
+  - Mirror reveals rabbit; cabinet reveals brain. Same object, two truths.
+
+Exit trigger:
+- Bedroom door slams open (scripted unlock) after Brain 04 pickup.
+- Banking: crossing into bedroom banks Brain 04 and advances to Scene 05.
+
+--------------------------------------------
+SCENE 05: SCENE_05_BEDROOM_REFUGE (FALSE SAFETY)
+--------------------------------------------
+Anchor room: BEDROOM (first time as “safe zone”)
+Objective:
+1) Slam and lock the door (interact).
+2) Learn stillness: remain still with minimal camera movement for 5 seconds.
+3) Take Brain 05 (revealed by calm).
+4) Exit bedroom into hallway connector to bank Brain 05.
+
+Set-piece beats:
+- Beat 01: Door slam and lock click (diegetic).
+- Beat 02: Heavy breathing. No music. Reality tone.
+- Beat 03: After 5 seconds stillness, a lamp stabilizes and reveals the Brain.
+- Beat 04: Immediately after pickup, distant banging begins (low intensity).
+
+Rabbit involvement:
+- Presence mode: BEHIND_DOOR_AUDIO (never seen)
+- Dialogue beats:
+  - “Locks are for children.”
+  - Optional: “Stillness. Try it.”
+
+Lie budget:
+- AUDIO (wrong-delay footsteps outside door)
+- TIME (breath-FOV coupling increases with stress)
+
+Brain placement:
+- Brain 05 is “earned” by stillness:
+  - 100% spawn: under pillow or on bedside drawer, but only becomes visible after stillness completes.
+- Why it fits:
+  - Teaches the core rule: calm reveals truth.
+
+Exit trigger:
+- Leaving the bedroom banks Brain 05.
+- Transition to Connector C05_TO_C06 (phone focus begins next scene).
+
+--------------------------------------------
+SCENE 06: SCENE_06_PHONE_PSA (RETRO INSTRUCTION)
+--------------------------------------------
+Anchor room: BEDROOM (re-skinned lighting, phone as diegetic UI)
+Objective:
+1) Pick up phone (interact).
+2) Watch the PSA segment to completion (or until a forced beat).
+3) Take Brain 06 when it “leaks” from the phone.
+4) Exit bedroom to bank Brain 06.
+
+Set-piece beats:
+- Beat 01: Retro “how to exist on the higher plane” plays automatically.
+- Beat 02: The tone is cheerful, but the room begins subtle banging far away.
+- Beat 03: The PSA becomes slightly too personal (without revealing player data beyond scripted name use in Scene 07).
+- Beat 04: End of PSA segment hard cuts to a glitch frame.
+
+Rabbit involvement:
+- Presence mode: PHONE_VOICE
+- Dialogue beats:
+  - “Lesson one.”
+  - Optional: “Watch. Don’t look away.”
+
+Lie budget:
+- UI (diegetic phone UI behaving as entity)
+- AUDIO (voice feels inside room, not speaker)
+- TIME (cursor blink off-beat)
+
+Brain placement:
+- Brain 06 emerges from the phone speaker port:
+  - Implementation: a “brain spawn” appears at a socket near the phone in the world, synced to PSA end beat.
+- Why it fits:
+  - The phone becomes the delivery vector for the collectible.
+
+Exit trigger:
+- PSA ends, bedroom door unlocks (if locked), player exits to bank Brain 06.
+- Transition to Scene 07 (name glitch).
+
+--------------------------------------------
+SCENE 07: SCENE_07_NAME_GLITCH (PSILO)
+--------------------------------------------
+Anchor room: BEDROOM or HALLWAY (phone-focused)
+Objective:
+1) Hear the PSA voice say the player name (“Psilo”) in a clean, targeted way.
+2) Survive UI takeover (PSILO text flood).
+3) Extract Brain 07 from the phone (pull-out interaction).
+4) Reach a blackout-safe threshold to bank Brain 07.
+
+Set-piece beats:
+- Beat 01: Player mutters “What the fuck.” (optional voiced reaction, not required mechanically).
+- Beat 02: Phone voice says “Psilo.”
+- Beat 03: PSILO text multiplies across the screen (diegetic overlay).
+- Beat 04: The overlay “spills” into the world for 200ms as floating glyph ribbons (visual bible tie-in, early hint).
+
+Rabbit involvement:
+- Presence mode: PHONE_VOICE
+- Dialogue beats:
+  - “Psilo.” (canonical)
+  - Optional: “I can see what you will do.”
+
+Lie budget:
+- UI (phone overlay attacks the screen)
+- IDENTITY (text bleed hints at later identity bloom)
+- TIME (micro stutters)
+
+Brain placement:
+- Brain 07 is extracted from the phone:
+  - Interaction: hold interact while looking at phone screen as the glitch peaks. Brain “pops” into hand.
+- Why it fits:
+  - The collectible becomes proof the UI corruption is physical.
+
+Exit trigger:
+- Blackout/flicker transition to Scene 08 anchor.
+- Banking occurs at the blackout threshold event.
+
+--------------------------------------------
+SCENE 08: SCENE_08_PHONE_PANIC (THROW / RETRIEVE)
+--------------------------------------------
+Anchor room: HALLWAY (treated as scene, not connector)
+Objective:
+1) Panic action: throw the phone (one-button interaction).
+2) Silence beat (no input required).
+3) Crawl (crouch) to retrieve phone.
+4) Pick up Brain 08 found at the impact crack.
+5) Reach living room doorway to bank Brain 08.
+
+Set-piece beats:
+- Beat 01: Throw. The phone clangs out of view.
+- Beat 02: Silence cut for ~1 second (weaponized).
+- Beat 03: Crawl. Subtle micro-events (reflection lag, footstep desync).
+- Beat 04: The floor shows a hairline crack where the phone hit.
+
+Rabbit involvement:
+- Presence mode: CORNER_PEEK (1 second in peripheral, optional)
+- Dialogue beats:
+  - “You came back.”
+  - Optional: “You always come back.”
+
+Lie budget:
+- SPACE (hallway length lies)
+- TIME (one-frame slips on head turns)
+- AUDIO (silence beat)
+
+Brain placement:
+- Brain 08 spawns at the crack near the phone landing position.
+- Spawn options:
+  - 80%: crack at landing spot
+  - 20%: under the phone itself (must flip it)
+- Why it fits:
+  - Panic action causes the world to fracture and reveal the reward.
+
+Exit trigger:
+- Living room doorway is scene-gated; it unlocks after Brain 08 pickup.
+- Banking occurs upon entering living room (Scene 09 anchor).
+
+--------------------------------------------
+SCENE 09: SCENE_09_JBL_DISTORTION (ROOM-FILLING CORRUPTION)
+--------------------------------------------
+Anchor room: LIVING_ROOM (JBL speaker present)
+Objective:
+1) Connect phone to JBL (interact).
+2) Endure a 15–30 second distortion ramp.
+3) Acquire Brain 09 when the speaker “gives birth” to it.
+4) Reach bedroom door to bank Brain 09.
+
+Set-piece beats:
+- Beat 01: PSA is crisp, then slowly warps (pitch drift, vowel smear, bass rumble).
+- Beat 02: Quick production card flashes “Produced by Bicycle Day Productions.” (diegetic in phone video).
+- Beat 03: Voice sounds like it is in the room, not speaker.
+- Beat 04: Bass pulses align with door handle jiggle.
+
+Rabbit involvement:
+- Presence mode: AUDIO_ONLY
+- Dialogue beats:
+  - “Louder.”
+  - Optional: “Fill the house with it.”
+
+Lie budget:
+- AUDIO (room-localized voice)
+- UI (diegetic card feels like occult stamp)
+- SPACE (door rattles in rhythm with bass)
+
+Brain placement:
+- Brain 09 drops from the JBL speaker at peak bass:
+  - Implementation: spawn brain at a socket near speaker grill, with a short “pop-out” animation.
+- Why it fits:
+  - The collectible is literally delivered by corrupted instruction.
+
+Exit trigger:
+- Door rattling begins. Bedroom door becomes the next gate.
+- Banking occurs when player reaches the bedroom threshold (Scene 10 anchor).
+
+--------------------------------------------
+SCENE 10: SCENE_10_RABBIT_RETURNS (BANGING + FLASH)
+--------------------------------------------
+Anchor room: BEDROOM (safe zone violation)
+Objective:
+1) Survive handle rattle and banging (movement allowed).
+2) Sprint to window and look down (objective marker is diegetic: draft sound).
+3) Experience silence cut and 1-second Rabbit inside.
+4) Grab Brain 10 behind the previously locked door (now open).
+5) Reach kitchen threshold to bank Brain 10.
+
+Set-piece beats:
+- Beat 01: Banging in rhythm with bass.
+- Beat 02: Player line “fuck, I’ll die.” (optional voice line).
+- Beat 03: Banging stops, PSA chokes, hard silence.
+- Beat 04: Rabbit is inside the room for 1 second. Then vanishes.
+
+Rabbit involvement:
+- Presence mode: FULL_FLASH (allowed rarely, near end)
+- Dialogue beats:
+  - “I’m inside.”
+  - Optional: “You thought you were alone.”
+
+Lie budget:
+- AUDIO (silence drop)
+- SPACE (containment violation)
+- REFLECTION (optional: rabbit appears in window reflection, then in room)
+
+Brain placement:
+- Brain 10 is behind the bedroom door that was “safe.”
+- Spawn options:
+  - 70%: on the floor right beyond the door in dim shadow
+  - 30%: hanging from the doorknob like a keychain (diegetic)
+- Why it fits:
+  - The “safe door” becomes the reward and the betrayal.
+
+Exit trigger:
+- Kitchen door unlocks after Brain 10 pickup.
+- Banking occurs on crossing into kitchen (Scene 11 anchor).
+
+--------------------------------------------
+SCENE 11: SCENE_11_KITCHEN_CHAIRS (DISPLACEMENT + FINAL RUN)
+--------------------------------------------
+Anchor room: KITCHEN (with line to ENTRY_HALL exit)
+Objective:
+1) Drink water at sink (interact).
+2) Chair scrape cue, chairs appear behind you.
+3) Navigate around chairs to retrieve Brain 11.
+4) Immediate chase pressure begins after pickup.
+5) Reach the front door and exit to bank Brain 11 and win.
+
+Set-piece beats:
+- Beat 01: “Water will get me ok.” is the safety script (optional voice line).
+- Beat 02: Chair scrape, two chairs appear behind you.
+- Beat 03: Optional escalation: each look adds 1–2 chairs (cap to prevent softlock).
+- Beat 04: Rabbit chase begins only after Brain 11 pickup (final escalation).
+
+Rabbit involvement:
+- Presence mode: CHASE + PREDICTION
+- Dialogue beats:
+  - “You’ll run.”
+  - Optional: “Wrong door.”
+
+Lie budget:
+- PROP DISPLACEMENT (chairs)
+- SPACE (kitchen geometry feels tighter)
+- AUDIO (scrape too loud, wrong direction)
+
+Brain placement:
+- Brain 11 is on the chair stack:
+  - Spawn options:
+    - 60%: on a seat under shadow, visible only at grazing angle
+    - 40%: in the gap between two chairs (requires crouch)
+- Why it fits:
+  - The final Brain is trapped in the world’s cheap, practical lie.
+
+Exit trigger:
+- Front door exit is enabled after Brain 11 pickup.
+- Banking + Win: crossing front door threshold banks Brain 11 and triggers RETURN epilogue state:
+  - Warm lighting, stable audio, no Rabbit, no glitches.
+

@@ -1,0 +1,859 @@
+{
+  "banks": [
+    {
+      "id": "line_welcome_back",
+      "text": "Welcome back.",
+      "tags": [
+        "scene:1",
+        "mode:REFLECTION_ONLY"
+      ],
+      "cooldownSec": 20,
+      "weight": 1,
+      "delivery": "WHISPER"
+    },
+    {
+      "id": "line_dont_blink",
+      "text": "Don't blink. It doesn't help.",
+      "tags": [
+        "scene:1",
+        "mode:REFLECTION_ONLY"
+      ],
+      "cooldownSec": 25,
+      "weight": 0.7,
+      "delivery": "WHISPER"
+    },
+    {
+      "id": "line_dead",
+      "text": "You're dead.",
+      "tags": [
+        "scene:2",
+        "mode:AUDIO_ONLY"
+      ],
+      "cooldownSec": 18,
+      "weight": 1,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "line_stand_up",
+      "text": "Stand up. Watch it die.",
+      "tags": [
+        "scene:3",
+        "mode:REFLECTION_ONLY"
+      ],
+      "cooldownSec": 20,
+      "weight": 1,
+      "delivery": "WHISPER"
+    },
+    {
+      "id": "line_supposed_dead",
+      "text": "You're supposed to be dead.",
+      "tags": [
+        "scene:4",
+        "mode:REFLECTION_ONLY"
+      ],
+      "cooldownSec": 16,
+      "weight": 1,
+      "delivery": "WHISPER"
+    },
+    {
+      "id": "line_locks",
+      "text": "Locks are for children.",
+      "tags": [
+        "scene:5",
+        "mode:BEHIND_DOOR_AUDIO"
+      ],
+      "cooldownSec": 18,
+      "weight": 1,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "line_lesson",
+      "text": "Lesson one.",
+      "tags": [
+        "scene:6",
+        "mode:PHONE_VOICE"
+      ],
+      "cooldownSec": 16,
+      "weight": 1,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "line_psilo",
+      "text": "Psilo.",
+      "tags": [
+        "scene:7",
+        "mode:PHONE_VOICE"
+      ],
+      "cooldownSec": 14,
+      "weight": 1,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "line_came_back",
+      "text": "You came back.",
+      "tags": [
+        "scene:8",
+        "mode:CORNER_PEEK"
+      ],
+      "cooldownSec": 14,
+      "weight": 1,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "line_louder",
+      "text": "Louder.",
+      "tags": [
+        "scene:9",
+        "mode:AUDIO_ONLY"
+      ],
+      "cooldownSec": 12,
+      "weight": 1,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "line_inside",
+      "text": "I'm inside.",
+      "tags": [
+        "scene:10",
+        "mode:FULL_FLASH"
+      ],
+      "cooldownSec": 12,
+      "weight": 1,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "line_youll_run",
+      "text": "You'll run.",
+      "tags": [
+        "scene:11",
+        "mode:CHASE"
+      ],
+      "cooldownSec": 10,
+      "weight": 1,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "pred_open_door",
+      "text": "I know you'll open that door.",
+      "tags": [
+        "predict:OPEN_DOOR"
+      ],
+      "cooldownSec": 20,
+      "weight": 1,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "pred_sprint",
+      "text": "You'll sprint forward.",
+      "tags": [
+        "predict:SPRINT_FORWARD"
+      ],
+      "cooldownSec": 20,
+      "weight": 1,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "pred_backtrack",
+      "text": "You came back already.",
+      "tags": [
+        "predict:BACKTRACK_AGAIN"
+      ],
+      "cooldownSec": 20,
+      "weight": 1,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "pred_watch",
+      "text": "Keep watching.",
+      "tags": [
+        "predict:KEEP_WATCHING"
+      ],
+      "cooldownSec": 20,
+      "weight": 1,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "pred_freeze",
+      "text": "You'll freeze here.",
+      "tags": [
+        "predict:HIDE"
+      ],
+      "cooldownSec": 20,
+      "weight": 1,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "runner_tag",
+      "text": "Running feeds the house.",
+      "tags": [
+        "behavior:RUNNER"
+      ],
+      "cooldownSec": 25,
+      "weight": 0.8,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "hesitate_tag",
+      "text": "Stillness is useful. Fear is not.",
+      "tags": [
+        "behavior:HESITATOR"
+      ],
+      "cooldownSec": 25,
+      "weight": 0.8,
+      "delivery": "WHISPER"
+    },
+    {
+      "id": "backtrack_tag",
+      "text": "Wrong door.",
+      "tags": [
+        "behavior:BACKTRACKER"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.9,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_1_alt_1",
+      "text": "Back where the lights fail.",
+      "tags": [
+        "scene:1",
+        "mode:REFLECTION_ONLY"
+      ],
+      "cooldownSec": 14,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_1_alt_2",
+      "text": "The hall remembers you.",
+      "tags": [
+        "scene:1",
+        "mode:REFLECTION_ONLY"
+      ],
+      "cooldownSec": 17,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_1_alt_3",
+      "text": "Blink slower.",
+      "tags": [
+        "scene:1",
+        "mode:REFLECTION_ONLY"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.62,
+      "delivery": "WHISPER"
+    },
+    {
+      "id": "scene_2_alt_1",
+      "text": "Breathe if you want.",
+      "tags": [
+        "scene:2",
+        "mode:AUDIO_ONLY"
+      ],
+      "cooldownSec": 14,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_2_alt_2",
+      "text": "The table keeps score.",
+      "tags": [
+        "scene:2",
+        "mode:AUDIO_ONLY"
+      ],
+      "cooldownSec": 17,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_2_alt_3",
+      "text": "You woke up dead.",
+      "tags": [
+        "scene:2",
+        "mode:AUDIO_ONLY"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.62,
+      "delivery": "WHISPER"
+    },
+    {
+      "id": "scene_3_alt_1",
+      "text": "The monitor already chose.",
+      "tags": [
+        "scene:3",
+        "mode:REFLECTION_ONLY"
+      ],
+      "cooldownSec": 14,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_3_alt_2",
+      "text": "Stand up and lose it.",
+      "tags": [
+        "scene:3",
+        "mode:REFLECTION_ONLY"
+      ],
+      "cooldownSec": 17,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_3_alt_3",
+      "text": "Time skips for you.",
+      "tags": [
+        "scene:3",
+        "mode:REFLECTION_ONLY"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.62,
+      "delivery": "WHISPER"
+    },
+    {
+      "id": "scene_4_alt_1",
+      "text": "Mirror says no.",
+      "tags": [
+        "scene:4",
+        "mode:REFLECTION_ONLY"
+      ],
+      "cooldownSec": 14,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_4_alt_2",
+      "text": "Don't trust the sink.",
+      "tags": [
+        "scene:4",
+        "mode:REFLECTION_ONLY"
+      ],
+      "cooldownSec": 17,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_4_alt_3",
+      "text": "Turn around too late.",
+      "tags": [
+        "scene:4",
+        "mode:REFLECTION_ONLY"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.62,
+      "delivery": "WHISPER"
+    },
+    {
+      "id": "scene_5_alt_1",
+      "text": "Quiet is a trap.",
+      "tags": [
+        "scene:5",
+        "mode:BEHIND_DOOR_AUDIO"
+      ],
+      "cooldownSec": 14,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_5_alt_2",
+      "text": "Locks are paper here.",
+      "tags": [
+        "scene:5",
+        "mode:BEHIND_DOOR_AUDIO"
+      ],
+      "cooldownSec": 17,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_5_alt_3",
+      "text": "Hold still and listen.",
+      "tags": [
+        "scene:5",
+        "mode:BEHIND_DOOR_AUDIO"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.62,
+      "delivery": "WHISPER"
+    },
+    {
+      "id": "scene_6_alt_1",
+      "text": "Lesson two is pain.",
+      "tags": [
+        "scene:6",
+        "mode:PHONE_VOICE"
+      ],
+      "cooldownSec": 14,
+      "weight": 0.62,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "scene_6_alt_2",
+      "text": "The phone is the room.",
+      "tags": [
+        "scene:6",
+        "mode:PHONE_VOICE"
+      ],
+      "cooldownSec": 17,
+      "weight": 0.62,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "scene_6_alt_3",
+      "text": "Watch until it leaks.",
+      "tags": [
+        "scene:6",
+        "mode:PHONE_VOICE"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.62,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "scene_7_alt_1",
+      "text": "Your name is open.",
+      "tags": [
+        "scene:7",
+        "mode:PHONE_VOICE"
+      ],
+      "cooldownSec": 14,
+      "weight": 0.62,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "scene_7_alt_2",
+      "text": "PSILO sticks to glass.",
+      "tags": [
+        "scene:7",
+        "mode:PHONE_VOICE"
+      ],
+      "cooldownSec": 17,
+      "weight": 0.62,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "scene_7_alt_3",
+      "text": "You are readable now.",
+      "tags": [
+        "scene:7",
+        "mode:PHONE_VOICE"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.62,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "scene_8_alt_1",
+      "text": "Pick it up again.",
+      "tags": [
+        "scene:8",
+        "mode:CORNER_PEEK"
+      ],
+      "cooldownSec": 14,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_8_alt_2",
+      "text": "Crawl where it landed.",
+      "tags": [
+        "scene:8",
+        "mode:CORNER_PEEK"
+      ],
+      "cooldownSec": 17,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_8_alt_3",
+      "text": "Silence means move.",
+      "tags": [
+        "scene:8",
+        "mode:CORNER_PEEK"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.62,
+      "delivery": "WHISPER"
+    },
+    {
+      "id": "scene_9_alt_1",
+      "text": "Make it louder still.",
+      "tags": [
+        "scene:9",
+        "mode:AUDIO_ONLY"
+      ],
+      "cooldownSec": 14,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_9_alt_2",
+      "text": "The speaker is breathing.",
+      "tags": [
+        "scene:9",
+        "mode:AUDIO_ONLY"
+      ],
+      "cooldownSec": 17,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_9_alt_3",
+      "text": "Bass opens doors.",
+      "tags": [
+        "scene:9",
+        "mode:AUDIO_ONLY"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.62,
+      "delivery": "WHISPER"
+    },
+    {
+      "id": "scene_10_alt_1",
+      "text": "Safe rooms are over.",
+      "tags": [
+        "scene:10",
+        "mode:FULL_FLASH"
+      ],
+      "cooldownSec": 14,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_10_alt_2",
+      "text": "I crossed your lock.",
+      "tags": [
+        "scene:10",
+        "mode:FULL_FLASH"
+      ],
+      "cooldownSec": 17,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_10_alt_3",
+      "text": "Window won't save you.",
+      "tags": [
+        "scene:10",
+        "mode:FULL_FLASH"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.62,
+      "delivery": "WHISPER"
+    },
+    {
+      "id": "scene_11_alt_1",
+      "text": "Run where I aimed.",
+      "tags": [
+        "scene:11",
+        "mode:CHASE"
+      ],
+      "cooldownSec": 14,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_11_alt_2",
+      "text": "Chairs choose your route.",
+      "tags": [
+        "scene:11",
+        "mode:CHASE"
+      ],
+      "cooldownSec": 17,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "scene_11_alt_3",
+      "text": "Exit while it shakes.",
+      "tags": [
+        "scene:11",
+        "mode:CHASE"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.62,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "behavior_runner_2",
+      "text": "Keep running. I need that.",
+      "tags": [
+        "behavior:RUNNER"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.66,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "behavior_runner_3",
+      "text": "Sprint into the wrong room.",
+      "tags": [
+        "behavior:RUNNER"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.66,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "behavior_hesitator_2",
+      "text": "Stillness works. Until it doesn't.",
+      "tags": [
+        "behavior:HESITATOR"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.66,
+      "delivery": "WHISPER"
+    },
+    {
+      "id": "behavior_hesitator_3",
+      "text": "Freeze longer. I'll get closer.",
+      "tags": [
+        "behavior:HESITATOR"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.66,
+      "delivery": "WHISPER"
+    },
+    {
+      "id": "behavior_backtracker_2",
+      "text": "You doubled back again.",
+      "tags": [
+        "behavior:BACKTRACKER"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.66,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "behavior_backtracker_3",
+      "text": "Same door. Same mistake.",
+      "tags": [
+        "behavior:BACKTRACKER"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.66,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "behavior_door_1",
+      "text": "You're staring at the latch.",
+      "tags": [
+        "behavior:DOOR_FIXATED"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.66,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "behavior_phone_1",
+      "text": "Keep your eyes on the screen.",
+      "tags": [
+        "behavior:PHONE_LOCK"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.66,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "behavior_stare_1",
+      "text": "Stop looking at me.",
+      "tags": [
+        "behavior:STARE_RABBIT"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.66,
+      "delivery": "WHISPER"
+    },
+    {
+      "id": "behavior_panic_1",
+      "text": "Your camera shakes before you do.",
+      "tags": [
+        "behavior:PANIC_LOOK"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.66,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "behavior_door_2",
+      "text": "Handle first, panic second.",
+      "tags": [
+        "behavior:DOOR_FIXATED"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.66,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "behavior_door_3",
+      "text": "You keep measuring that door.",
+      "tags": [
+        "behavior:DOOR_FIXATED"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.66,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "behavior_phone_2",
+      "text": "Screen glow makes you slow.",
+      "tags": [
+        "behavior:PHONE_LOCK"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.66,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "behavior_phone_3",
+      "text": "Don't look up yet.",
+      "tags": [
+        "behavior:PHONE_LOCK"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.66,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "behavior_stare_2",
+      "text": "Eyes down.",
+      "tags": [
+        "behavior:STARE_RABBIT"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.66,
+      "delivery": "WHISPER"
+    },
+    {
+      "id": "behavior_stare_3",
+      "text": "Staring costs distance.",
+      "tags": [
+        "behavior:STARE_RABBIT"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.66,
+      "delivery": "WHISPER"
+    },
+    {
+      "id": "behavior_panic_2",
+      "text": "I can hear your turns.",
+      "tags": [
+        "behavior:PANIC_LOOK"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.66,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "behavior_panic_3",
+      "text": "Fast look, wrong read.",
+      "tags": [
+        "behavior:PANIC_LOOK"
+      ],
+      "cooldownSec": 20,
+      "weight": 0.66,
+      "delivery": "ROOM_VOICE"
+    },
+    {
+      "id": "pred_open_door_2",
+      "text": "Door first. Then regret.",
+      "tags": [
+        "predict:OPEN_DOOR"
+      ],
+      "cooldownSec": 18,
+      "weight": 0.74,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "pred_open_door_3",
+      "text": "Left hand to the handle.",
+      "tags": [
+        "predict:OPEN_DOOR"
+      ],
+      "cooldownSec": 18,
+      "weight": 0.74,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "pred_sprint_2",
+      "text": "Forward sprint in three seconds.",
+      "tags": [
+        "predict:SPRINT_FORWARD"
+      ],
+      "cooldownSec": 18,
+      "weight": 0.74,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "pred_sprint_3",
+      "text": "You'll run the center lane.",
+      "tags": [
+        "predict:SPRINT_FORWARD"
+      ],
+      "cooldownSec": 18,
+      "weight": 0.74,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "pred_backtrack_2",
+      "text": "You'll turn back. Again.",
+      "tags": [
+        "predict:BACKTRACK_AGAIN"
+      ],
+      "cooldownSec": 18,
+      "weight": 0.74,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "pred_backtrack_3",
+      "text": "Same edge. Same loop.",
+      "tags": [
+        "predict:BACKTRACK_AGAIN"
+      ],
+      "cooldownSec": 18,
+      "weight": 0.74,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "pred_watch_2",
+      "text": "You won't close the phone.",
+      "tags": [
+        "predict:KEEP_WATCHING"
+      ],
+      "cooldownSec": 18,
+      "weight": 0.74,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "pred_watch_3",
+      "text": "Stay on the feed.",
+      "tags": [
+        "predict:KEEP_WATCHING"
+      ],
+      "cooldownSec": 18,
+      "weight": 0.74,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "pred_hide_2",
+      "text": "You'll stop and hide.",
+      "tags": [
+        "predict:HIDE"
+      ],
+      "cooldownSec": 18,
+      "weight": 0.74,
+      "delivery": "PHONE_VOICE"
+    },
+    {
+      "id": "pred_hide_3",
+      "text": "Freeze now. I know.",
+      "tags": [
+        "predict:HIDE"
+      ],
+      "cooldownSec": 18,
+      "weight": 0.74,
+      "delivery": "PHONE_VOICE"
+    }
+  ]
+}

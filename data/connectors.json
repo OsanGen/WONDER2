@@ -1,0 +1,366 @@
+[
+  {
+    "connectorId": "C01_TO_C02",
+    "fromSceneIndex": 1,
+    "toSceneIndex": 2,
+    "roomFlow": [
+      "HALLWAY_A_01",
+      "BASEMENT_01"
+    ],
+    "scareBudget": {
+      "microEventsMax": 3,
+      "mesoEventsMax": 1
+    },
+    "rules": {
+      "mesoCooldownSec": 13,
+      "postPeakLowSec": 20,
+      "lostGuideSec": 50,
+      "guideLockoutSec": 14,
+      "silenceDropSpacingSec": 24
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Connector C01",
+          "durationSec": 1
+        },
+        {
+          "cmd": "RUN_SCARE_EVENT",
+          "eventId": "REFLECTION_LAG_SPIKE",
+          "delayMs": 650
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Scene anchor reached.",
+          "durationSec": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "connectorId": "C02_TO_C03",
+    "fromSceneIndex": 2,
+    "toSceneIndex": 3,
+    "roomFlow": [
+      "HALLWAY_A_01",
+      "LIVING_ROOM_01"
+    ],
+    "scareBudget": {
+      "microEventsMax": 4,
+      "mesoEventsMax": 2
+    },
+    "rules": {
+      "mesoCooldownSec": 12,
+      "postPeakLowSec": 19,
+      "lostGuideSec": 48,
+      "guideLockoutSec": 13,
+      "silenceDropSpacingSec": 22
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "RUN_MESO_EVENT",
+          "eventId": "RABBIT_LOOM_WITHOUT_STEPS",
+          "delayMs": 1400
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Scene anchor reached.",
+          "durationSec": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "connectorId": "C03_TO_C04",
+    "fromSceneIndex": 3,
+    "toSceneIndex": 4,
+    "roomFlow": [
+      "HALLWAY_A_01",
+      "BATHROOM_01"
+    ],
+    "scareBudget": {
+      "microEventsMax": 4,
+      "mesoEventsMax": 2
+    },
+    "rules": {
+      "mesoCooldownSec": 12,
+      "postPeakLowSec": 18,
+      "lostGuideSec": 46,
+      "guideLockoutSec": 12,
+      "silenceDropSpacingSec": 21
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "RUN_MESO_EVENT",
+          "eventId": "WHISPER_NAME_DROP",
+          "delayMs": 1000
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Scene anchor reached.",
+          "durationSec": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "connectorId": "C04_TO_C05",
+    "fromSceneIndex": 4,
+    "toSceneIndex": 5,
+    "roomFlow": [
+      "HALLWAY_A_01",
+      "BEDROOM_01"
+    ],
+    "scareBudget": {
+      "microEventsMax": 5,
+      "mesoEventsMax": 2
+    },
+    "rules": {
+      "mesoCooldownSec": 11,
+      "postPeakLowSec": 17,
+      "lostGuideSec": 44,
+      "guideLockoutSec": 11,
+      "silenceDropSpacingSec": 20
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "RUN_MESO_EVENT",
+          "eventId": "HALLWAY_LOOP_REWIRE",
+          "delayMs": 1200
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Scene anchor reached.",
+          "durationSec": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "connectorId": "C05_TO_C06",
+    "fromSceneIndex": 5,
+    "toSceneIndex": 6,
+    "roomFlow": [
+      "HALLWAY_B_01",
+      "BEDROOM_01"
+    ],
+    "scareBudget": {
+      "microEventsMax": 5,
+      "mesoEventsMax": 2
+    },
+    "rules": {
+      "mesoCooldownSec": 11,
+      "postPeakLowSec": 17,
+      "lostGuideSec": 42,
+      "guideLockoutSec": 11,
+      "silenceDropSpacingSec": 19
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "RUN_MESO_EVENT",
+          "eventId": "PHONE_CHAT_PREDICTION",
+          "delayMs": 1300
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Scene anchor reached.",
+          "durationSec": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "connectorId": "C06_TO_C07",
+    "fromSceneIndex": 6,
+    "toSceneIndex": 7,
+    "roomFlow": [
+      "HALLWAY_A_01",
+      "BEDROOM_01"
+    ],
+    "scareBudget": {
+      "microEventsMax": 6,
+      "mesoEventsMax": 2
+    },
+    "rules": {
+      "mesoCooldownSec": 10,
+      "postPeakLowSec": 16,
+      "lostGuideSec": 40,
+      "guideLockoutSec": 10,
+      "silenceDropSpacingSec": 18
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "RUN_MESO_EVENT",
+          "eventId": "AUDIO_SOURCE_SWAP",
+          "delayMs": 1200
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Scene anchor reached.",
+          "durationSec": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "connectorId": "C07_TO_C08",
+    "fromSceneIndex": 7,
+    "toSceneIndex": 8,
+    "roomFlow": [
+      "HALLWAY_A_01"
+    ],
+    "scareBudget": {
+      "microEventsMax": 6,
+      "mesoEventsMax": 3
+    },
+    "rules": {
+      "mesoCooldownSec": 10,
+      "postPeakLowSec": 16,
+      "lostGuideSec": 39,
+      "guideLockoutSec": 10,
+      "silenceDropSpacingSec": 18
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "RUN_MESO_EVENT",
+          "eventId": "WHISPER_NAME_DROP",
+          "delayMs": 900
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Scene anchor reached.",
+          "durationSec": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "connectorId": "C08_TO_C09",
+    "fromSceneIndex": 8,
+    "toSceneIndex": 9,
+    "roomFlow": [
+      "HALLWAY_B_01",
+      "LIVING_ROOM_01"
+    ],
+    "scareBudget": {
+      "microEventsMax": 6,
+      "mesoEventsMax": 3
+    },
+    "rules": {
+      "mesoCooldownSec": 10,
+      "postPeakLowSec": 15,
+      "lostGuideSec": 38,
+      "guideLockoutSec": 9,
+      "silenceDropSpacingSec": 17
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "RUN_MESO_EVENT",
+          "eventId": "PHONE_CHAT_PREDICTION",
+          "delayMs": 900
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Scene anchor reached.",
+          "durationSec": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "connectorId": "C09_TO_C10",
+    "fromSceneIndex": 9,
+    "toSceneIndex": 10,
+    "roomFlow": [
+      "HALLWAY_B_01",
+      "BEDROOM_01"
+    ],
+    "scareBudget": {
+      "microEventsMax": 7,
+      "mesoEventsMax": 3
+    },
+    "rules": {
+      "mesoCooldownSec": 10,
+      "postPeakLowSec": 15,
+      "lostGuideSec": 36,
+      "guideLockoutSec": 9,
+      "silenceDropSpacingSec": 16
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "RUN_MESO_EVENT",
+          "eventId": "AUDIO_SOURCE_SWAP",
+          "delayMs": 1000
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Scene anchor reached.",
+          "durationSec": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "connectorId": "C10_TO_C11",
+    "fromSceneIndex": 10,
+    "toSceneIndex": 11,
+    "roomFlow": [
+      "HALLWAY_B_01",
+      "KITCHEN_01"
+    ],
+    "scareBudget": {
+      "microEventsMax": 7,
+      "mesoEventsMax": 3
+    },
+    "rules": {
+      "mesoCooldownSec": 10,
+      "postPeakLowSec": 15,
+      "lostGuideSec": 35,
+      "guideLockoutSec": 9,
+      "silenceDropSpacingSec": 16
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "RUN_MESO_EVENT",
+          "eventId": "RABBIT_LOOM_WITHOUT_STEPS",
+          "delayMs": 900
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Scene anchor reached.",
+          "durationSec": 0.9
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "name": "wonder2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test && npm run build",
+    "check:release": "npm run check && npm run test:smoke && npm run test:smoke-sequence && npm run test:win-resume-smoke && npm run test:win-restart-smoke && npm run test:resume-to-win-smoke && npm run test:live-save-smoke && npm run test:capture-smoke && npm run test:menu-resume-smoke && npm run test:endgame-assist-smoke && npm run test:save-smoke && npm run test:pressure-save-smoke && npm run test:save-corruption-smoke && npm run test:restart-smoke && npm run test:soak-browser",
+    "test:smoke": "playwright test tests/browser/progression.smoke.spec.ts --project=chromium",
+    "test:smoke-sequence": "playwright test tests/browser/progression-sequence.smoke.spec.ts --project=chromium",
+    "test:win-resume-smoke": "playwright test tests/browser/win-resume-state.smoke.spec.ts --project=chromium",
+    "test:win-restart-smoke": "playwright test tests/browser/win-restart-continuity.smoke.spec.ts --project=chromium",
+    "test:resume-to-win-smoke": "playwright test tests/browser/resume-to-win.smoke.spec.ts --project=chromium",
+    "test:live-save-smoke": "playwright test tests/browser/live-save-roundtrip.smoke.spec.ts --project=chromium",
+    "test:capture-smoke": "playwright test tests/browser/capture-recovery.smoke.spec.ts --project=chromium",
+    "test:menu-resume-smoke": "playwright test tests/browser/menu-resume-loop.smoke.spec.ts --project=chromium",
+    "test:endgame-assist-smoke": "playwright test tests/browser/endgame-assist-continuity.smoke.spec.ts --project=chromium",
+    "test:save-smoke": "playwright test tests/browser/save-load-continuity.smoke.spec.ts --project=chromium",
+    "test:pressure-save-smoke": "playwright test tests/browser/pressure-save-recovery.smoke.spec.ts --project=chromium",
+    "test:save-corruption-smoke": "playwright test tests/browser/save-corruption-recovery.smoke.spec.ts --project=chromium",
+    "test:restart-smoke": "playwright test tests/browser/restart-fresh-state.smoke.spec.ts --project=chromium",
+    "test:soak-browser": "playwright test tests/browser/soak.smoke.spec.ts --project=chromium",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.182.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.1",
+    "@types/three": "^0.182.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1",
+    "vitest": "^4.0.18"
+  },
+  "type": "module"
+}

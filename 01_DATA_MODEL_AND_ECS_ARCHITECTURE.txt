@@ -1,0 +1,226 @@
+01_DATA_MODEL_AND_ECS_ARCHITECTURE
+WONDERLAND: YELLOW BRAINS (v1.0)
+Date: 2026-02-10
+
+GOAL
+Build an implementation-ready, data-driven architecture suitable for rapid iteration and MVP shipping in a browser-based 3D FPS.
+
+--------------------------------------------
+1) TARGET STACK (BROWSER)
+--------------------------------------------
+Rendering:
+- Babylon.js or Three.js
+  - Recommendation for speed: Babylon.js (built-in collisions, camera, materials).
+  - Recommendation for control: Three.js + custom systems.
+
+Audio:
+- Web Audio API (positional audio, filters, dynamic mixing, silence drops).
+- Use AudioWorklet only if needed. Start with standard nodes.
+
+Physics:
+- Lightweight collisions:
+  - Capsule controller vs static colliders (rooms)
+  - Simple raycasts for interaction
+- If needed: cannon-es or rapier (but keep MVP minimal).
+
+Language + Build:
+- TypeScript, ES modules
+- Vite (fast dev server + bundling)
+- Deploy: static site (Netlify/Vercel/GitHub Pages) OR Replit.
+
+--------------------------------------------
+2) CORE DESIGN: ECS-LITE + EVENT BUS
+--------------------------------------------
+Principle:
+- Systems implement rules.
+- Data config determines content.
+- Avoid per-scene custom code. Author scenes via JSON.
+
+ECS-lite model:
+- Entity: integer id
+- Component: plain data struct (no methods)
+- System: update(dt, world) with deterministic order
+- EventBus: publish/subscribe for gameplay events
+
+Minimal component set (MVP):
+- Transform { position, rotation }
+- Collider { shape, layer, isTrigger }
+- Renderable { meshRef, materialRef, visible }
+- AudioEmitter { clips, radius, occlusion, params }
+- LightSource { type, intensity, colorTemp, flickerProfileId }
+- Interactable { type, promptId, actions[] }
+- Door { edgeId, fromRoomId, toRoomId, locked, transitionType }
+- RoomInstance { roomId, sceneTags[], distortionFlags }
+- BrainCollectible { sceneId, spawnId, state: "spawned|carried|banked" }
+- Player { velocity, isRunning, isCrouching, stillnessTimer, fearState }
+- Rabbit { state, targetPlayerId, nav, awareness, pressure, dialogue, presence }
+- SceneState { currentSceneIndex, scenePhase, objectiveState }
+- Tension { value 0..1, trend, lastPeakTime }
+- RunState { seed, brainsBanked[], brainsCarried?, catchesCount }
+- ScareDirectorState { intensity, cooldowns, recentEvents[] }
+- SaveState { checkpointSceneIndex, roomId, seed, brainsBanked[] }
+
+EventBus events (examples):
+- OnDoorTransitionStart(doorId)
+- OnDoorTransitionEnd(roomId)
+- OnSceneEntered(sceneId)
+- OnObjectiveUpdated(sceneId, key, value)
+- OnBrainSpawned(sceneId)
+- OnBrainPickedUp(sceneId)
+- OnBrainBanked(sceneId)
+- OnRabbitSighted(mode)
+- OnRabbitCaught()
+- OnTensionChanged(value)
+- OnScareEventFired(eventId)
+- OnPlayerLost(secondsLost)
+
+--------------------------------------------
+3) SYSTEMS (ORDER MATTERS)
+--------------------------------------------
+Recommended update order per frame:
+1. InputSystem
+2. PlayerControllerSystem
+3. InteractionSystem (raycast use)
+4. TensionSystem (reads player + rabbit proximity)
+5. SceneDirectorSystem (objective state machine)
+6. HouseGraphSystem (rewire decisions only at allowed triggers)
+7. RabbitAISystem (navigation + pressure decisions)
+8. ScareDirectorSystem (connector micro/meso events)
+9. AudioDirectorSystem (mixing, silence drops, spatial cues)
+10. LightingSystem (flicker, profiles, intensity curves)
+11. RenderSystem
+12. SaveSystem (checkpoint writes on specific events)
+
+Key rule:
+- HouseGraphSystem never rewires during free movement in a room. Only rewires on transition triggers.
+
+--------------------------------------------
+4) DATA FILES (JSON) AND AUTHORING
+--------------------------------------------
+File layout (suggested):
+/data
+  rooms.json
+  house_graph_templates.json
+  scenes.json
+  connectors.json
+  scare_events.json
+  dialogue_banks.json
+  tuning.json
+  lighting_profiles.json
+  audio_profiles.json
+
+Validation:
+- Use JSON schema validation at build time (ajv) or dev load.
+- Fail fast if data invalid.
+
+Deterministic RNG:
+- Run has seed (integer).
+- All randomness uses seeded RNG:
+  - brain spawn option selection within scene
+  - connector event selection
+  - rewiring variant selection
+- Store seed in SaveState. A run is reproducible.
+
+--------------------------------------------
+5) SCHEMA SKETCHES (IMPLEMENTATION READY)
+--------------------------------------------
+
+5.1 RoomDef (rooms.json)
+{
+  "roomId": "bathroom_A",
+  "type": "BATHROOM",
+  "prefab": "prefabs/bathroom_A.glb",
+  "spawnPoints": {
+    "player": ["sp_player_0", "sp_player_1"],
+    "rabbit": ["sp_rabbit_mirror", "sp_rabbit_corner"]
+  },
+  "lightingProfileId": "bathroom_warm_tungsten",
+  "audioProfileId": "bathroom_roomtone",
+  "distortionsAllowed": ["REFLECTION_LAG", "PROP_DISPLACEMENT", "LIGHT_FLICKER"],
+  "sceneEligibility": ["SCENE_04_BATHROOM_RABBIT"]
+}
+
+5.2 SceneNodeDef (scenes.json)
+{
+  "sceneId": "SCENE_04_BATHROOM_RABBIT",
+  "index": 4,
+  "anchorRoomTags": ["BATHROOM"],
+  "objective": {
+    "type": "SEQUENCE",
+    "steps": [
+      { "id": "enter_bathroom", "type": "TRIGGER_VOLUME", "ref": "tv_enter" },
+      { "id": "splash_water", "type": "INTERACT", "ref": "sink" },
+      { "id": "look_mirror", "type": "GAZE_HOLD", "ref": "mirror", "seconds": 1.0 }
+    ]
+  },
+  "setPieceBeats": [
+    { "beatId": "howl_behind_door", "type": "AUDIO_CUE", "audioId": "howl_low" },
+    { "beatId": "silence_drop", "type": "MIX_SILENCE", "ms": 600 },
+    { "beatId": "rabbit_reflection_flash", "type": "RABBIT_PRESENCE", "mode": "REFLECTION_ONLY", "ms": 1000 }
+  ],
+  "lieBudget": ["REFLECTION", "TIME"],
+  "brain": {
+    "brainId": "BRAIN_04",
+    "spawnOptions": [
+      { "spawnId": "cabinet_back", "roomId": "bathroom_A", "socket": "sock_cabinet", "weight": 0.7 },
+      { "spawnId": "sink_drawer", "roomId": "bathroom_A", "socket": "sock_drawer", "weight": 0.3 }
+    ],
+    "pickupRule": "PHYSICAL_PICKUP",
+    "bankRule": "BANK_ON_SCENE_EXIT"
+  },
+  "rabbitBeats": [
+    { "type": "DIALOGUE", "bank": "mirror_whispers", "tags": ["supposed_to_be_dead"] }
+  ],
+  "exit": {
+    "type": "DOOR_UNLOCK",
+    "doorId": "door_to_bedroom",
+    "onExit": ["BANK_BRAIN", "ADVANCE_SCENE"]
+  }
+}
+
+5.3 ConnectorDef (connectors.json)
+{
+  "connectorId": "C04_TO_C05",
+  "fromSceneId": "SCENE_04_BATHROOM_RABBIT",
+  "toSceneId": "SCENE_05_BEDROOM_REFUGE",
+  "roomFlow": ["HALLWAY_A", "HALLWAY_B", "BEDROOM"],
+  "scareBudget": {
+    "microEventsMax": 5,
+    "mesoEventsMax": 2
+  },
+  "rules": {
+    "mesoCooldownSec": 10,
+    "postPeakLowSec": 15,
+    "lostGuideSec": 45
+  }
+}
+
+--------------------------------------------
+6) DEBUGGING, TESTING, AND ITERATION SPEED
+--------------------------------------------
+Dev hotkeys (dev mode only):
+- F1: toggle debug overlay (seed, scene, tension, rabbit state)
+- F2: teleport to current scene anchor
+- F3: force next connector
+- F4: spawn brain (current scene)
+- F5: toggle rabbit visibility (for AI debugging)
+- F9: dump run state to console JSON
+
+Automated checks:
+- Graph reachability check for every scene index (no soft locks).
+- Scene objective completion simulation (unit test).
+- Rewiring invariants: forward path preserved.
+
+Performance targets (desktop):
+- 60 fps on midrange GPU for MVP geometry.
+- Audio mixing stable without crackle.
+
+--------------------------------------------
+7) SECURITY / PRIVACY (OPTIONAL LLM MODE)
+--------------------------------------------
+If dialogue uses an external model:
+- No personal data.
+- No freeform user questions.
+- Strict output schema (JSON).
+- Always fallback to authored lines.
+- Client-side kill switch.

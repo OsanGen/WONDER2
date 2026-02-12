@@ -1,0 +1,266 @@
+04_RABBIT_AI_AND_DIALOGUE_SYSTEM
+WONDERLAND: YELLOW BRAINS (v1.0)
+Date: 2026-02-10
+
+GOAL
+Implement the Yellow Rabbit as a layered system that:
+- continuously follows and pressures the player
+- feels “AI-like” through prediction and commentary
+- remains controlled, authored, and shippable
+
+Constraints:
+- Rare full appearances. Early: reflection only.
+- Dialogue is authored by default (banks + templates).
+- Optional LLM behind strict constraints with fallback.
+
+--------------------------------------------
+1) RABBIT SYSTEM LAYERS (COMPONENT MODEL)
+--------------------------------------------
+
+1.1 Navigation Layer (RabbitNavigation)
+Responsibilities:
+- Maintain a path to a target “stalk point” near the player.
+- Respect room graph and doors.
+- Keep Rabbit out of direct frontal view unless explicitly scripted.
+
+Implementation:
+- Preferred: room waypoint graph (cheap, stable) with per-room nav nodes.
+- Optional: navmesh per room + cross-room portals.
+
+Rules:
+- Rabbit can “teleport” only during occlusion events:
+  - door transitions
+  - blackouts/flickers
+  - player forced phone focus (distraction event)
+- Teleport destinations must be from room-defined rabbit spawn points and obey presence rules.
+
+1.2 Awareness Layer (RabbitAwareness)
+Tracks:
+- player position and velocity
+- whether player is running
+- camera angular velocity (panic indicator)
+- gaze direction vs Rabbit (stare detection)
+- time since player last made progress toward objective
+- “attention lock” on phone/mirror (distraction)
+
+Outputs:
+- playerThreatDistance (meters)
+- playerStressScore (0..1)
+- playerLookAwayWindow (ms since last look behind)
+- playerLostSeconds
+
+1.3 Pressure Layer (RabbitPressure)
+Decides:
+- when to stalk, when to pressure, when to chase, when to vanish
+- how close to get without being seen
+
+Key concept:
+Threat Imminence as a scalar driven by:
+- tension value
+- distance
+- player stress
+- brain count (scene index)
+
+Pressure output:
+- desiredPresenceMode
+- desiredDistanceBehindPlayer
+- chaseIntent (boolean)
+- retreatIntent (boolean)
+
+1.4 Dialogue Layer (RabbitDialogue)
+Selects lines based on:
+- scene index (1..11)
+- objective step
+- player behavior tags (run, hesitate, backtrack, stare, freeze)
+- current rabbit mode (stalk, chase, guide)
+- recent dialogue history (anti-repetition)
+
+1.5 Presence Rules Layer (RabbitPresence)
+Enforces “how the Rabbit appears”:
+- never stand still in front of the player for more than 200ms
+- prefer:
+  - behind player
+  - reflections
+  - corners and door cracks
+  - window glass at night
+- retreat if stared at too long (reduces habituation, keeps mystery)
+
+--------------------------------------------
+2) RABBIT STATE MACHINE (MVP)
+--------------------------------------------
+States (Rabbit.state):
+- HIDDEN
+- STALK (default follow)
+- OBSERVE (visible in reflection/corner, no chase)
+- GUIDE (only when player lost)
+- PRESSURE (loom, door rattle, footsteps behind)
+- CHASE (short chase beats, not constant)
+- CAPTURE (caught sequence trigger)
+- COOLDOWN (post-capture grace window)
+
+Allowed transitions (high level):
+HIDDEN -> STALK
+STALK -> OBSERVE | PRESSURE | GUIDE
+OBSERVE -> STALK | PRESSURE
+PRESSURE -> CHASE | STALK
+CHASE -> CAPTURE | COOLDOWN | STALK
+CAPTURE -> COOLDOWN
+COOLDOWN -> STALK
+
+State selection inputs:
+- TENSION scalar
+- Scene index
+- distance
+- line-of-sight and stare detection
+- pacing constraints (do not chase too often)
+
+--------------------------------------------
+3) ESCALATION BY BRAIN COUNT (SCENE INDEX)
+--------------------------------------------
+Let n = brainsBankedCount (0..11).
+Use an “escalation tier”:
+
+Tier 0: n 0–1
+- Mostly AUDIO_ONLY and REFLECTION_ONLY
+- No chase, only pressure hints
+
+Tier 1: n 2–4
+- Reflection sightings + corner peeks
+- Rare loom events
+- Short “pressure chase” 2–4 seconds, low speed
+
+Tier 2: n 5–8
+- Stalking is visible more often
+- Dialogue gets more predictive and personal
+- House rewiring frequency increases
+- Chase beats 4–8 seconds possible (with cooldown)
+
+Tier 3: n 9–11
+- Close presence (still rarely frontal)
+- Traps via layout manipulation
+- Final chase after Brain 11 pickup
+
+--------------------------------------------
+4) “AI-LIKE” PREDICTION WITHOUT GENERATION
+--------------------------------------------
+Goal:
+Make the Rabbit feel like it predicts you without needing a general intelligence model.
+
+4.1 Player Behavior Tags
+Derive tags each second:
+- RUNNER: sprinting > 2 seconds
+- HESITATOR: stationary or rotating in place > 4 seconds
+- BACKTRACKER: crossed same door edge within 20 seconds
+- DOOR_FIXATED: looking at a door for > 1.5 seconds within 2 meters
+- PHONE_LOCK: phone UI open > 3 seconds
+- STARE_RABBIT: gaze on rabbit/reflection > 0.5 seconds
+- PANIC_LOOK: camera angular speed high for > 1 second
+
+4.2 Near-Future Predictor (Simple, Reliable)
+Predict next action using a small rule set:
+- if DOOR_FIXATED -> predict OPEN_DOOR
+- if RUNNER and objective direction known -> predict SPRINT_FORWARD
+- if BACKTRACKER -> predict BACKTRACK_AGAIN
+- if PHONE_LOCK -> predict KEEP_WATCHING
+- if HESITATOR -> predict HIDE / STAND_STILL
+Assign confidence 0..1 based on how strongly conditions match.
+
+Rabbit speaks predictions only when:
+- confidence >= 0.65
+- last prediction > 15 seconds ago
+- not during silence drop beats
+
+Example:
+“I know you’ll open that door.”
+If player does not do it:
+- Rabbit can say: “You tried not to.” (makes it feel like you were still predictable)
+
+--------------------------------------------
+5) DIALOGUE SYSTEM (AUTHORED BANKS + TEMPLATES)
+--------------------------------------------
+5.1 Dialogue Data
+dialogue_banks.json:
+- banks: list of line entries
+- each line entry:
+  - id
+  - text
+  - tags: [sceneId, behaviorTag, mode]
+  - cooldownSec
+  - weight
+  - delivery: WHISPER | PHONE_VOICE | ROOM_VOICE
+  - mixProfileId
+
+Template entries:
+- “You will {predicted_action}.”
+- “Not that door.”
+- “You came back.”
+- “You think {object} will save you.”
+
+5.2 Selection Algorithm (Deterministic)
+Inputs:
+- currentSceneId, rabbitMode, behaviorTags, tension, recentLines
+Steps:
+1) Filter by tags and mode
+2) Remove lines used in last N=6
+3) Apply weights scaled by tension and scene index
+4) Sample via seeded RNG
+5) Enforce cooldown and “silence drop windows”
+
+5.3 Voice Mixing (Diegetic)
+Mix profiles:
+- WHISPER_LAYERED: human whisper + deep undertone (pitch -12 to -24 semitones), minimal reverb
+- PHONE_VOICE: narrower band-pass, slight VHS hiss
+- ROOM_VOICE: subtle room reverb, localized behind player
+
+Rule:
+- Silence drops before key lines. Implement as AudioDirector momentary attenuation of room tone.
+
+--------------------------------------------
+6) OPTIONAL LLM MODE (STRICT, SAFE, FALLBACK)
+--------------------------------------------
+Default shipping mode:
+- Authored lines only.
+
+Optional advanced mode:
+- LLM generates ONLY from a constrained schema:
+  - output JSON: { "line": "...", "delivery": "...", "tags": ["..."] }
+Constraints:
+- No asking the player questions.
+- No personal data. No real-world referencing.
+- Length cap: 12 words.
+- Must include a safe fallback id if generation fails.
+
+Recommended use:
+- Only for low-stakes connector chatter, never for core set-piece lines.
+
+--------------------------------------------
+7) CAPTURE LOGIC (NO INSTANT DEATH)
+--------------------------------------------
+Capture trigger:
+- Rabbit within captureRadius AND player line-of-sight is broken (attack from behind/corner), OR
+- scripted capture during very high tension after repeated backtracks
+
+On capture:
+1) Freeze input for 300–600ms.
+2) Visual distortion spike (vignette + CA + frame slip).
+3) Rabbit close audio line (short, 1–3 words).
+4) Fade to black and relocate player to a safe checkpoint room.
+5) Apply penalty rules (see 06_TENSION_FAIL_SAVE_BALANCE.txt).
+
+Cooldown:
+- Rabbit cannot chase for 8–12 seconds after relocation (fairness).
+
+--------------------------------------------
+8) IMPLEMENTATION NOTES (BROWSER)
+--------------------------------------------
+- Navigation:
+  - Use a per-room waypoint graph. Connect rooms via door portal nodes.
+  - Pathfinding: A* on graph, very cheap.
+- Occlusion teleport:
+  - During door transition: teleport rabbit to a valid spawn point behind player in destination room, if needed.
+- Presence rendering:
+  - Use LOD style:
+    - silhouette mesh for corner peeks
+    - full mask mesh for 1-second flashes
+    - reflection shader render for mirror-only
+

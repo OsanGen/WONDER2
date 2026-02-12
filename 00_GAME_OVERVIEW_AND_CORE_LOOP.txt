@@ -1,0 +1,186 @@
+WONDERLAND: YELLOW BRAINS
+Scene-Driven Haunted House FPS (Browser)
+Full System Spec + MVP Plan (v1.0)
+Date: 2026-02-10
+
+AUTHORITATIVE INPUTS
+- Narrative backbone: “Wonderland — Chapters 1–11” and “Wonderland — Master Outline v1” (strict order, always POV, $0 vibe, silence drops before reveals, rabbit is brief). 
+- Visual bible: “Down the Fractal — 3D FPS Visual Bible” (perceptual lie library, camera physiology, post stack, tone constraints).
+
+SCOPE OF THIS SPEC
+This is the complete game system spec for the rework:
+- Slender-style loop reworked to 11 chapter-scenes.
+- One Yellow Brain per chapter-scene (scene reward).
+- Procedural Connector Segments between scenes, driven by a Scare Director.
+- A Yellow Rabbit that follows, predicts, teaches, and hunts (AI-like, controlled).
+
+DESIGN PHILOSOPHY (NON-NEGOTIABLE)
+1) MVP-first deployment.
+2) Systems over scripting.
+3) Simple rules, deep consequences.
+4) Data-driven architecture (JSON).
+5) Clarity beats cleverness.
+6) Horror by pursuit + uncertainty + spatial manipulation, not gore.
+7) Always POV. Diegetic UI only.
+
+--------------------------------------------
+1) ONE-SENTENCE PITCH
+--------------------------------------------
+You traverse a haunted house that routes you through 11 “movie scenes.” Each scene yields one Yellow Brain. With every Brain, the house rewires more aggressively and the Yellow Rabbit gets closer, smarter, and louder until your only path out is to collect all Brains and escape without collapsing under pressure.
+
+--------------------------------------------
+2) CORE GAME LOOP
+--------------------------------------------
+Run = one attempt from Scene 1 to Scene 11.
+
+Loop:
+1. Explore current room graph (first person).
+2. Reach the current Scene Node (anchored room) through a Connector Segment.
+3. Complete the scene objective and obtain the Yellow Brain (scene reward).
+4. Survive the immediate post-Brain escalation and reach the scene exit trigger.
+5. Transition through a Connector Segment into the next Scene Node.
+6. Repeat until all 11 Brains are banked, then reach the Exit.
+
+Win condition:
+- 11 Brains banked AND player crosses the final Exit threshold.
+
+Fail condition (no instant death):
+- If caught, trigger Pressure Sequence:
+  - short sensory assault
+  - forced relocation
+  - house rewires
+  - optionally lose unbanked progress (never erase banked Brains)
+
+--------------------------------------------
+3) THE “SCENE-DRIVEN HOUSE” STRUCTURE
+--------------------------------------------
+The haunted house is still a modular graph:
+- Rooms = nodes
+- Doors/halls/stairs = edges
+- Graph can rewire at runtime
+
+New layer:
+- Scene Nodes (11 total): authored set-pieces in strict order.
+- Connector Segments (10 total, between scenes): procedural, replayable scare corridors.
+
+Rule:
+- Each Scene Node contains exactly one Yellow Brain.
+- Connector Segments contain no Brains and no macro set-pieces.
+- Macro set-pieces happen only inside Scene Nodes.
+
+--------------------------------------------
+4) PRIMARY SYSTEMS (HIGH LEVEL)
+--------------------------------------------
+Gameplay:
+- Player controller (WASD + mouse, pointer lock).
+- Interactions (doors, drawers, phone, switches, props).
+- Hiding and stillness mechanic (surrender-as-skill).
+
+Progression:
+- Scene progression (1 → 11).
+- Yellow Brain collection (one per scene).
+- Tension scalar (0.0 to 1.0).
+
+World:
+- HouseGraphSystem (room graph + rewiring).
+- SceneDirectorSystem (guarantees forward path).
+- LightingSystem (profiles + flicker).
+- AudioDirectorSystem (layers + silence drops).
+- ScareDirectorSystem (micro/meso events in connectors).
+
+Antagonist:
+- RabbitAISystem (navigation + awareness + pressure + presence rules).
+- DialogueSystem (authored banks + templates + short memory tokens).
+- Optional LLM mode (strict constraints, always fallback).
+
+Persistence:
+- RunState + SaveSystem (seeded runs, checkpoint at scene transitions).
+
+--------------------------------------------
+5) KEY RULES THAT CREATE “DEEP CONSEQUENCES”
+--------------------------------------------
+Rule A: Brains are safe only when BANKED.
+- Picking up the Brain marks it “carried.”
+- Exiting the scene banks it permanently for this run.
+- If caught while carrying an unbanked Brain, you drop it and must reclaim it inside the same scene.
+- Banked Brains never get deleted by a catch. (Fairness)
+
+Rule B: Running feeds the house.
+- Sprinting increases TENSION faster than walking.
+- High TENSION increases: Rabbit proximity, rewiring frequency, distortion intensity.
+
+Rule C: Stillness is a skill, not a pause.
+- Standing still and controlling camera motion decreases TENSION.
+- Some threats (echo-shadows, pressure loops) soften when you stop fighting.
+
+Rule D: The house rewires only when you can’t verify it.
+- Door transitions
+- Blackouts/flickers
+- Player distraction events (phone focus, loud audio spikes)
+
+--------------------------------------------
+6) THE RABBIT’S ROLE (ANTAGONIST + DIRECTOR + TUTOR)
+--------------------------------------------
+The Rabbit is not “a monster with HP.”
+It is a layered system that:
+- follows you (navigation)
+- watches your behavior (awareness)
+- decides when to pressure (pressure)
+- speaks in controlled, context-aware lines (dialogue)
+- manipulates perception through presence rules (presence)
+
+Presence rules (always enforced):
+- Rarely appears directly in front.
+- Prefers: behind, reflections, corners, door cracks.
+- Retreats if stared at too long (anti-habituation, keeps mystery).
+
+--------------------------------------------
+7) HOW THIS BUILDS ON THE PREVIOUS ITERATION
+--------------------------------------------
+Baseline document: “Down the Fractal: Haunted House Rabbit AI Horror FPS (v0.9)” (single-file spec).
+
+What stays the same:
+- POV-only grammar and diegetic UI.
+- Perceptual lie library: reflection lag, parallax jumps, time jitter, prop displacement.
+- Tension scalar driving audio, lighting, and threat.
+- Surrender mechanic: stillness reduces distortion and pressure.
+- Rabbit layered design (navigation, awareness, pressure, dialogue).
+
+What changes (this rework):
+1) Progression object swap:
+   - Old: generic “anchors/pages” or freeform progression.
+   - New: Yellow Brains (11 total), one per chapter-scene.
+
+2) Content structure swap:
+   - Old: freeform room-to-room exploration with emergent beats.
+   - New: strict Scene Node ordering mapped to the narrative backbone.
+
+3) New connective tissue:
+   - Connector Segments inserted between Scene Nodes.
+   - Scare Director drives micro/meso events with pacing rules.
+
+4) Banking rule for fairness:
+   - Brains are banked at scene exits, and catches can only drop unbanked Brains.
+
+(Implementation details for these deltas are in:
+- 02_HOUSE_GRAPH_AND_SCENE_ROUTING.txt
+- 03_SCENE_NODE_SPECS_CH1-CH11.txt
+- 05_SCARE_DIRECTOR_AND_CONNECTOR_SEGMENTS.txt)
+
+--------------------------------------------
+8) MVP DEFINITION (SHIP-ABLE)
+--------------------------------------------
+MVP must include:
+- One complete house graph (minimum 8 rooms, re-used and re-skinned across scenes).
+- All 11 Scene Nodes in order.
+- 10 Connector Segments (procedural).
+- Rabbit stalking + dialogue + at least one chase mode.
+- Yellow Brain loop: pickup, carry, bank, drop on catch.
+- Tension drives: audio, lighting, rabbit aggression, rewiring.
+- Win state (Exit) and pressure loop (caught).
+
+Definition of done:
+- A full run is playable end-to-end without soft locks.
+- Rabbit feels present and intelligent (not random).
+- House feels alive and hostile.
+- The game remains legible (glitches read as intentional).

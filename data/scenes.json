@@ -1,0 +1,1837 @@
+[
+  {
+    "sceneId": "SCENE_01_INVOCATION",
+    "index": 1,
+    "name": "Invocation",
+    "anchorRoomId": "ENTRY_HALL_01",
+    "rabbitPresence": "REFLECTION_ONLY",
+    "objective": {
+      "type": "SEQUENCE",
+      "steps": [
+        {
+          "id": "move_look",
+          "type": "MOVE_LOOK",
+          "text": "Regain control: move and look around."
+        },
+        {
+          "id": "scan_mirror",
+          "type": "LOOK_AT",
+          "target": "mirror",
+          "seconds": 1,
+          "text": "Face the mirror and hold your stare."
+        },
+        {
+          "id": "open_shrine",
+          "type": "INTERACT",
+          "target": "shrine_drawer",
+          "text": "Open the shrine drawer."
+        },
+        {
+          "id": "approach_shrine",
+          "type": "LOOK_AT",
+          "text": "Face the front route and prepare to move.",
+          "target": "mirror",
+          "seconds": 0.8
+        }
+      ]
+    },
+    "setPieceBeats": [
+      {
+        "beatId": "title_flash",
+        "type": "LIGHT_FLICKER"
+      },
+      {
+        "beatId": "silence_cut",
+        "type": "SILENCE_DROP"
+      },
+      {
+        "beatId": "scene_1_beat_3",
+        "type": "AUDIO_CUE"
+      },
+      {
+        "beatId": "scene_1_beat_4",
+        "type": "SILENCE_DROP"
+      }
+    ],
+    "brain": {
+      "brainId": "BRAIN_01",
+      "spawnOptions": [
+        {
+          "spawnId": "shrine",
+          "roomId": "ENTRY_HALL_01",
+          "socket": "shrine",
+          "weight": 0.6
+        },
+        {
+          "spawnId": "desk",
+          "roomId": "ENTRY_HALL_01",
+          "socket": "desk",
+          "weight": 0.4
+        }
+      ],
+      "bankRule": "BANK_ON_SCENE_EXIT"
+    },
+    "exit": {
+      "edgeId": "E_ENTRY_TO_HALLA",
+      "onExit": [
+        "BANK_BRAIN",
+        "ADVANCE_SCENE"
+      ]
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "WONDERLAND",
+          "durationSec": 1.2
+        },
+        {
+          "cmd": "PULSE_LIGHT",
+          "strength": 1.5,
+          "durationMs": 900,
+          "delayMs": 200
+        },
+        {
+          "cmd": "SILENCE_DROP",
+          "ms": 650,
+          "delayMs": 900
+        },
+        {
+          "cmd": "SAY",
+          "text": "Welcome back.",
+          "delivery": "WHISPER",
+          "delayMs": 1200
+        }
+      ],
+      "onStepComplete": {
+        "move_look": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Mirror check first.",
+            "durationSec": 0.9
+          }
+        ],
+        "scan_mirror": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Now open the shrine drawer.",
+            "durationSec": 1
+          }
+        ],
+        "open_shrine": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Take the Yellow Brain.",
+            "durationSec": 1.2
+          },
+          {
+            "cmd": "PULSE_LIGHT",
+            "strength": 1.4,
+            "durationMs": 700
+          }
+        ],
+        "approach_shrine": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Carry it to the front door.",
+            "durationSec": 1
+          }
+        ]
+      },
+      "onBrainPickup": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Front door unlocked.",
+          "durationSec": 1.4
+        },
+        {
+          "cmd": "ADD_TENSION",
+          "amount": 0.02
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Connector segment begins.",
+          "durationSec": 1.2
+        }
+      ]
+    }
+  },
+  {
+    "sceneId": "SCENE_02_DEATH_MONTAGE",
+    "index": 2,
+    "name": "Death Montage",
+    "anchorRoomId": "BASEMENT_01",
+    "rabbitPresence": "AUDIO_ONLY",
+    "objective": {
+      "type": "SEQUENCE",
+      "steps": [
+        {
+          "id": "restrain_wiggle",
+          "type": "INTERACT",
+          "target": "restraints",
+          "text": "Loosen the restraints."
+        },
+        {
+          "id": "survive_sequence",
+          "type": "TIMER",
+          "seconds": 3,
+          "text": "Survive the forced sequence."
+        },
+        {
+          "id": "open_jar",
+          "type": "INTERACT",
+          "target": "brain_jar",
+          "text": "Take the old brain from the jar."
+        },
+        {
+          "id": "reach_stairs",
+          "type": "MOVE_AWAY",
+          "text": "Move toward the stair door.",
+          "target": "brain_jar",
+          "distance": 2.2
+        }
+      ]
+    },
+    "setPieceBeats": [
+      {
+        "beatId": "you_are_dead",
+        "type": "AUDIO_SLAM"
+      },
+      {
+        "beatId": "camera_roll",
+        "type": "CAMERA_TWIST"
+      },
+      {
+        "beatId": "scene_2_beat_3",
+        "type": "AUDIO_CUE"
+      },
+      {
+        "beatId": "scene_2_beat_4",
+        "type": "SILENCE_DROP"
+      },
+      {
+        "beatId": "scene_2_beat_5",
+        "type": "DIALOGUE"
+      }
+    ],
+    "brain": {
+      "brainId": "BRAIN_02",
+      "spawnOptions": [
+        {
+          "spawnId": "jar",
+          "roomId": "BASEMENT_01",
+          "socket": "jar",
+          "weight": 1
+        }
+      ],
+      "bankRule": "BANK_ON_SCENE_EXIT"
+    },
+    "exit": {
+      "edgeId": "E_BASEMENT_TO_HALLA",
+      "onExit": [
+        "BANK_BRAIN",
+        "ADVANCE_SCENE"
+      ]
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "YOU'RE DEAD",
+          "durationSec": 1.2
+        },
+        {
+          "cmd": "SET_INPUT_LOCK",
+          "ms": 850
+        },
+        {
+          "cmd": "BLACKOUT",
+          "ms": 420,
+          "delayMs": 110
+        },
+        {
+          "cmd": "SAY",
+          "text": "You're dead.",
+          "delivery": "ROOM_VOICE",
+          "delayMs": 300
+        },
+        {
+          "cmd": "PULSE_LIGHT",
+          "strength": 1.7,
+          "durationMs": 900,
+          "delayMs": 350
+        }
+      ],
+      "onStepComplete": {
+        "restrain_wiggle": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Hold through it.",
+            "durationSec": 1
+          },
+          {
+            "cmd": "BLACKOUT",
+            "ms": 280,
+            "delayMs": 120
+          }
+        ],
+        "survive_sequence": [
+          {
+            "cmd": "SILENCE_DROP",
+            "ms": 420
+          }
+        ],
+        "open_jar": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Take the brain and climb.",
+            "durationSec": 1.3
+          }
+        ],
+        "reach_stairs": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Climb now.",
+            "durationSec": 0.9
+          }
+        ]
+      },
+      "onBrainPickup": [
+        {
+          "cmd": "ADD_TENSION",
+          "amount": 0.03
+        },
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Stairs unlocked.",
+          "durationSec": 1.2
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "RUN_MESO_EVENT",
+          "eventId": "RABBIT_LOOM_WITHOUT_STEPS"
+        }
+      ]
+    }
+  },
+  {
+    "sceneId": "SCENE_03_DESK_WAKE",
+    "index": 3,
+    "name": "Desk Wake / Fractals",
+    "anchorRoomId": "LIVING_ROOM_01",
+    "rabbitPresence": "REFLECTION_ONLY",
+    "objective": {
+      "type": "SEQUENCE",
+      "steps": [
+        {
+          "id": "wake_movement",
+          "type": "MOVE_LOOK",
+          "text": "Wake-jolt and reorient from the desk."
+        },
+        {
+          "id": "inspect_monitor",
+          "type": "INTERACT",
+          "target": "monitor",
+          "text": "Inspect the fractal feed."
+        },
+        {
+          "id": "check_speaker",
+          "type": "LOOK_AT",
+          "target": "speaker",
+          "seconds": 1,
+          "text": "Track the speaker hum."
+        },
+        {
+          "id": "step_away",
+          "type": "MOVE_AWAY",
+          "target": "desk",
+          "distance": 3.2,
+          "text": "Step away from the desk."
+        },
+        {
+          "id": "monitor_die",
+          "type": "LOOK_AT",
+          "target": "monitor",
+          "seconds": 1.2,
+          "text": "Watch the monitor die."
+        }
+      ]
+    },
+    "setPieceBeats": [
+      {
+        "beatId": "wake_jolt",
+        "type": "AUDIO_CUE"
+      },
+      {
+        "beatId": "time_jitter",
+        "type": "PROP_SHIFT"
+      },
+      {
+        "beatId": "monitor_cut_black",
+        "type": "SCREEN_KILL"
+      },
+      {
+        "beatId": "overhead_flicker",
+        "type": "LIGHT_FLICKER"
+      }
+    ],
+    "brain": {
+      "brainId": "BRAIN_03",
+      "spawnOptions": [
+        {
+          "spawnId": "monitor",
+          "roomId": "LIVING_ROOM_01",
+          "socket": "monitor",
+          "weight": 0.6
+        },
+        {
+          "spawnId": "desk_drawer",
+          "roomId": "LIVING_ROOM_01",
+          "socket": "desk",
+          "weight": 0.4
+        }
+      ],
+      "bankRule": "BANK_ON_SCENE_EXIT"
+    },
+    "exit": {
+      "edgeId": "E_LIVING_TO_HALLA",
+      "onExit": [
+        "BANK_BRAIN",
+        "ADVANCE_SCENE"
+      ]
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Wake up at the desk.",
+          "durationSec": 1.1
+        },
+        {
+          "cmd": "PULSE_LIGHT",
+          "strength": 1.35,
+          "durationMs": 700
+        },
+        {
+          "cmd": "RUN_SCARE_EVENT",
+          "eventId": "FRACTAL_INK_UPHILL",
+          "delayMs": 320
+        },
+        {
+          "cmd": "SAY",
+          "text": "Stand up. Watch it die.",
+          "delivery": "WHISPER",
+          "delayMs": 700
+        }
+      ],
+      "onStepComplete": {
+        "wake_movement": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Monitor feed active.",
+            "durationSec": 0.9
+          }
+        ],
+        "inspect_monitor": [
+          {
+            "cmd": "RUN_SCARE_EVENT",
+            "eventId": "PROP_DISPLACEMENT_TICK"
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Props shifted. Step away.",
+            "durationSec": 1
+          }
+        ],
+        "check_speaker": [
+          {
+            "cmd": "RUN_SCARE_EVENT",
+            "eventId": "AUDIO_SOURCE_SWAP"
+          }
+        ],
+        "step_away": [
+          {
+            "cmd": "SILENCE_DROP",
+            "ms": 420
+          },
+          {
+            "cmd": "PULSE_LIGHT",
+            "strength": 1.25,
+            "durationMs": 560
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Brain signal exposed.",
+            "durationSec": 1.1
+          }
+        ],
+        "monitor_die": [
+          {
+            "cmd": "SET_PSY_CUE",
+            "cue": "MIRROR_MISMATCH",
+            "intensity": 0.55
+          },
+          {
+            "cmd": "SAY",
+            "text": "You think you woke up. You didn't.",
+            "delivery": "WHISPER"
+          }
+        ]
+      },
+      "onBrainPickup": [
+        {
+          "cmd": "CLEAR_PSY_CUE"
+        },
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Bathroom gate unlocked.",
+          "durationSec": 1.2
+        },
+        {
+          "cmd": "ADD_TENSION",
+          "amount": 0.02
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "RUN_MESO_EVENT",
+          "eventId": "WHISPER_NAME_DROP"
+        }
+      ]
+    }
+  },
+  {
+    "sceneId": "SCENE_04_BATHROOM_RABBIT",
+    "index": 4,
+    "name": "Bathroom Rabbit",
+    "anchorRoomId": "BATHROOM_01",
+    "rabbitPresence": "REFLECTION_ONLY",
+    "objective": {
+      "type": "SEQUENCE",
+      "steps": [
+        {
+          "id": "splash_sink",
+          "type": "INTERACT",
+          "target": "sink",
+          "text": "Splash water at the sink."
+        },
+        {
+          "id": "look_mirror",
+          "type": "GAZE",
+          "target": "mirror",
+          "seconds": 1,
+          "text": "Look at the mirror."
+        },
+        {
+          "id": "open_cabinet",
+          "type": "INTERACT",
+          "target": "cabinet",
+          "text": "Open the medicine cabinet."
+        },
+        {
+          "id": "look_sink",
+          "type": "LOOK_AT",
+          "text": "Approach the sink.",
+          "target": "sink",
+          "seconds": 0.8
+        },
+        {
+          "id": "run_bedroom",
+          "type": "MOVE_AWAY",
+          "text": "Turn and run for the bedroom door.",
+          "target": "mirror",
+          "distance": 2.4
+        }
+      ]
+    },
+    "setPieceBeats": [
+      {
+        "beatId": "door_howl",
+        "type": "AUDIO_CUE"
+      },
+      {
+        "beatId": "whisper_dead",
+        "type": "DIALOGUE"
+      },
+      {
+        "beatId": "scene_4_beat_3",
+        "type": "AUDIO_CUE"
+      },
+      {
+        "beatId": "scene_4_beat_4",
+        "type": "SILENCE_DROP"
+      },
+      {
+        "beatId": "scene_4_beat_5",
+        "type": "DIALOGUE"
+      }
+    ],
+    "brain": {
+      "brainId": "BRAIN_04",
+      "spawnOptions": [
+        {
+          "spawnId": "sink",
+          "roomId": "BATHROOM_01",
+          "socket": "sink",
+          "weight": 0.55
+        },
+        {
+          "spawnId": "cabinet",
+          "roomId": "BATHROOM_01",
+          "socket": "cabinet",
+          "weight": 0.45
+        }
+      ],
+      "bankRule": "BANK_ON_SCENE_EXIT"
+    },
+    "exit": {
+      "edgeId": "E_BATH_TO_HALLA",
+      "onExit": [
+        "BANK_BRAIN",
+        "ADVANCE_SCENE"
+      ]
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Silence before reflection.",
+          "durationSec": 1.4
+        },
+        {
+          "cmd": "SILENCE_DROP",
+          "ms": 600,
+          "delayMs": 600
+        }
+      ],
+      "onStepComplete": {
+        "splash_sink": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Do not blink.",
+            "durationSec": 0.9
+          }
+        ],
+        "look_mirror": [
+          {
+            "cmd": "BLACKOUT",
+            "ms": 220
+          },
+          {
+            "cmd": "SET_PSY_CUE",
+            "cue": "MIRROR_MISMATCH",
+            "intensity": 0.7
+          }
+        ],
+        "open_cabinet": [
+          {
+            "cmd": "CLEAR_PSY_CUE"
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Take the brain and leave.",
+            "durationSec": 1.2
+          }
+        ],
+        "look_sink": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Look up. Do not turn yet.",
+            "durationSec": 0.9
+          }
+        ],
+        "run_bedroom": [
+          {
+            "cmd": "ADD_TENSION",
+            "amount": 0.02
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Bedroom path opened.",
+            "durationSec": 1
+          }
+        ]
+      },
+      "onBrainPickup": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Bedroom door slams open.",
+          "durationSec": 1.3
+        },
+        {
+          "cmd": "START_CHASE",
+          "delayMs": 1100
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "False refuge ahead.",
+          "durationSec": 1.1
+        }
+      ]
+    }
+  },
+  {
+    "sceneId": "SCENE_05_BEDROOM_REFUGE",
+    "index": 5,
+    "name": "Bedroom Refuge",
+    "anchorRoomId": "BEDROOM_01",
+    "rabbitPresence": "BEHIND_DOOR_AUDIO",
+    "objective": {
+      "type": "SEQUENCE",
+      "steps": [
+        {
+          "id": "lock_door",
+          "type": "INTERACT",
+          "target": "bedroom_lock",
+          "text": "Lock the bedroom door."
+        },
+        {
+          "id": "watch_knob",
+          "type": "LOOK_AT",
+          "target": "doorknob",
+          "seconds": 1,
+          "text": "Keep your eyes on the knob."
+        },
+        {
+          "id": "hold_still",
+          "type": "STILLNESS",
+          "seconds": 5,
+          "text": "Hold still. Listen."
+        },
+        {
+          "id": "collect_refuge_brain",
+          "type": "LOOK_AT",
+          "text": "Confirm the calm reveal under the pillow.",
+          "target": "pillow",
+          "seconds": 0.7
+        }
+      ]
+    },
+    "setPieceBeats": [
+      {
+        "beatId": "breathing",
+        "type": "AUDIO_CUE"
+      },
+      {
+        "beatId": "false_safety",
+        "type": "LIGHT_STABILIZE"
+      },
+      {
+        "beatId": "scene_5_beat_3",
+        "type": "AUDIO_CUE"
+      },
+      {
+        "beatId": "scene_5_beat_4",
+        "type": "SILENCE_DROP"
+      }
+    ],
+    "brain": {
+      "brainId": "BRAIN_05",
+      "spawnOptions": [
+        {
+          "spawnId": "pillow",
+          "roomId": "BEDROOM_01",
+          "socket": "pillow",
+          "weight": 0.7
+        },
+        {
+          "spawnId": "window",
+          "roomId": "BEDROOM_01",
+          "socket": "window",
+          "weight": 0.3
+        }
+      ],
+      "bankRule": "BANK_ON_SCENE_EXIT"
+    },
+    "exit": {
+      "edgeId": "E_BED_TO_HALLB",
+      "onExit": [
+        "BANK_BRAIN",
+        "ADVANCE_SCENE"
+      ]
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Lock the door.",
+          "durationSec": 1.2
+        },
+        {
+          "cmd": "SAY",
+          "text": "Locks are for children.",
+          "delivery": "ROOM_VOICE",
+          "delayMs": 750
+        }
+      ],
+      "onStepComplete": {
+        "lock_door": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Watch the doorknob.",
+            "durationSec": 1
+          }
+        ],
+        "watch_knob": [
+          {
+            "cmd": "SILENCE_DROP",
+            "ms": 300
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Now do not move.",
+            "durationSec": 1
+          }
+        ],
+        "hold_still": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Brain exposed.",
+            "durationSec": 1.1
+          }
+        ],
+        "collect_refuge_brain": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Leave the bedroom to bank it.",
+            "durationSec": 1
+          }
+        ]
+      },
+      "onBrainPickup": [
+        {
+          "cmd": "SET_PSY_CUE",
+          "cue": "ECHO_LAYER",
+          "intensity": 0.62
+        },
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Banging starts in the hall.",
+          "durationSec": 1.3
+        },
+        {
+          "cmd": "RUN_MESO_EVENT",
+          "eventId": "AUDIO_SOURCE_SWAP",
+          "delayMs": 700
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Phone vibration incoming.",
+          "durationSec": 1.1
+        }
+      ]
+    }
+  },
+  {
+    "sceneId": "SCENE_06_PHONE_PSA",
+    "index": 6,
+    "name": "Phone / YouTube PSA",
+    "anchorRoomId": "BEDROOM_01",
+    "rabbitPresence": "PHONE_VOICE",
+    "objective": {
+      "type": "SEQUENCE",
+      "steps": [
+        {
+          "id": "pickup_phone",
+          "type": "INTERACT",
+          "target": "phone",
+          "text": "Pick up the phone."
+        },
+        {
+          "id": "watch_psa",
+          "type": "WATCH_PHONE",
+          "seconds": 8,
+          "text": "Watch the PSA transmission."
+        },
+        {
+          "id": "confirm_psa",
+          "type": "HOLD_INTERACT",
+          "target": "phone",
+          "seconds": 1.2,
+          "text": "Hold to acknowledge the lesson."
+        },
+        {
+          "id": "psa_hold_focus",
+          "type": "LOOK_AT",
+          "text": "Keep focus on the phone feed.",
+          "target": "phone",
+          "seconds": 1
+        }
+      ]
+    },
+    "setPieceBeats": [
+      {
+        "beatId": "retro_psa_start",
+        "type": "DIALOGUE"
+      },
+      {
+        "beatId": "invasive_room_tone",
+        "type": "AUDIO_CUE"
+      },
+      {
+        "beatId": "psa_personal_glitch",
+        "type": "UI_GLITCH"
+      },
+      {
+        "beatId": "end_frame_hard_cut",
+        "type": "SILENCE_DROP"
+      }
+    ],
+    "brain": {
+      "brainId": "BRAIN_06",
+      "spawnOptions": [
+        {
+          "spawnId": "phone",
+          "roomId": "BEDROOM_01",
+          "socket": "phone",
+          "weight": 1
+        }
+      ],
+      "bankRule": "BANK_ON_SCENE_EXIT"
+    },
+    "exit": {
+      "edgeId": "E_BED_TO_HALLA",
+      "onExit": [
+        "BANK_BRAIN",
+        "ADVANCE_SCENE"
+      ]
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "SAY",
+          "text": "Lesson one.",
+          "delivery": "PHONE_VOICE"
+        },
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Watch the PSA to completion.",
+          "durationSec": 1.2
+        },
+        {
+          "cmd": "SET_PSY_CUE",
+          "cue": "TYPE_ECHO",
+          "intensity": 0.42,
+          "delayMs": 120
+        },
+        {
+          "cmd": "RUN_SCARE_EVENT",
+          "eventId": "PHONE_AUTOCOMPLETE_SWAP",
+          "delayMs": 420
+        }
+      ],
+      "onStepComplete": {
+        "pickup_phone": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Do not look away.",
+            "durationSec": 0.9
+          },
+          {
+            "cmd": "SAY",
+            "text": "Watch. Don't look away.",
+            "delivery": "PHONE_VOICE",
+            "delayMs": 180
+          }
+        ],
+        "watch_psa": [
+          {
+            "cmd": "RUN_SCARE_EVENT",
+            "eventId": "AUDIO_SOURCE_SWAP"
+          },
+          {
+            "cmd": "PULSE_LIGHT",
+            "strength": 1.22,
+            "durationMs": 620
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Hold to confirm.",
+            "durationSec": 0.9
+          }
+        ],
+        "confirm_psa": [
+          {
+            "cmd": "BLACKOUT",
+            "ms": 220
+          },
+          {
+            "cmd": "SILENCE_DROP",
+            "ms": 520,
+            "delayMs": 120
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "The phone leaks.",
+            "durationSec": 1
+          }
+        ],
+        "psa_hold_focus": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Brain released.",
+            "durationSec": 1
+          },
+          {
+            "cmd": "CLEAR_PSY_CUE"
+          }
+        ]
+      },
+      "onBrainPickup": [
+        {
+          "cmd": "ADD_TENSION",
+          "amount": 0.03
+        },
+        {
+          "cmd": "SET_COPY_COMPRESSION",
+          "pct": 24
+        },
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Leave the room.",
+          "durationSec": 1.1
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "RUN_MESO_EVENT",
+          "eventId": "PHONE_CHAT_PREDICTION"
+        },
+        {
+          "cmd": "RUN_SCARE_EVENT",
+          "eventId": "BRAIN_CALL_RELOCATION",
+          "delayMs": 180
+        }
+      ]
+    }
+  },
+  {
+    "sceneId": "SCENE_07_NAME_GLITCH",
+    "index": 7,
+    "name": "Name Glitch (PSILO)",
+    "anchorRoomId": "BEDROOM_01",
+    "rabbitPresence": "PHONE_VOICE",
+    "objective": {
+      "type": "SEQUENCE",
+      "steps": [
+        {
+          "id": "phone_name",
+          "type": "INTERACT",
+          "target": "phone",
+          "text": "Listen to the voice."
+        },
+        {
+          "id": "ui_takeover",
+          "type": "WATCH_PHONE",
+          "seconds": 5,
+          "text": "Survive the PSILO takeover."
+        },
+        {
+          "id": "extract_brain",
+          "type": "HOLD_INTERACT",
+          "target": "phone",
+          "seconds": 1.5,
+          "text": "Hold interact to extract the brain."
+        },
+        {
+          "id": "stabilize_after_glitch",
+          "type": "TIMER",
+          "text": "Survive the blackout stutter.",
+          "seconds": 1.2
+        }
+      ]
+    },
+    "setPieceBeats": [
+      {
+        "beatId": "psilo_name",
+        "type": "DIALOGUE"
+      },
+      {
+        "beatId": "glyph_bleed",
+        "type": "WORLD_GLYPHS"
+      },
+      {
+        "beatId": "scene_7_beat_3",
+        "type": "AUDIO_CUE"
+      },
+      {
+        "beatId": "scene_7_beat_4",
+        "type": "SILENCE_DROP"
+      }
+    ],
+    "brain": {
+      "brainId": "BRAIN_07",
+      "spawnOptions": [
+        {
+          "spawnId": "phone",
+          "roomId": "BEDROOM_01",
+          "socket": "phone",
+          "weight": 0.7
+        },
+        {
+          "spawnId": "window",
+          "roomId": "BEDROOM_01",
+          "socket": "window",
+          "weight": 0.3
+        }
+      ],
+      "bankRule": "BANK_ON_SCENE_EXIT"
+    },
+    "exit": {
+      "edgeId": "E_BED_TO_HALLA",
+      "onExit": [
+        "BANK_BRAIN",
+        "ADVANCE_SCENE"
+      ]
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "SAY",
+          "text": "Psilo.",
+          "delivery": "PHONE_VOICE"
+        },
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "PSILO // PSILO",
+          "durationSec": 1.2
+        }
+      ],
+      "onStepComplete": {
+        "phone_name": [
+          {
+            "cmd": "SET_COPY_COMPRESSION",
+            "pct": 26
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Name mismatch detected.",
+            "durationSec": 1.1
+          }
+        ],
+        "ui_takeover": [
+          {
+            "cmd": "SET_PSY_CUE",
+            "cue": "TYPE_ECHO",
+            "intensity": 0.8
+          },
+          {
+            "cmd": "SHOW_PROOF_BLOCK",
+            "label": "user record",
+            "value": "PSILO-07",
+            "durationSec": 1.5
+          }
+        ],
+        "extract_brain": [
+          {
+            "cmd": "CLEAR_PSY_CUE"
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Extraction complete.",
+            "durationSec": 1
+          }
+        ],
+        "stabilize_after_glitch": [
+          {
+            "cmd": "BLACKOUT",
+            "ms": 140
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Move before it relocks.",
+            "durationSec": 1
+          }
+        ]
+      },
+      "onBrainPickup": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Blackout threshold armed.",
+          "durationSec": 1.3
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "RUN_MESO_EVENT",
+          "eventId": "WHISPER_NAME_DROP"
+        }
+      ]
+    }
+  },
+  {
+    "sceneId": "SCENE_08_PHONE_PANIC",
+    "index": 8,
+    "name": "Phone Panic",
+    "anchorRoomId": "HALLWAY_A_01",
+    "rabbitPresence": "CORNER_PEEK",
+    "objective": {
+      "type": "SEQUENCE",
+      "steps": [
+        {
+          "id": "throw_phone",
+          "type": "THROW_PHONE",
+          "target": "phone_throw",
+          "text": "Throw the phone down the hall."
+        },
+        {
+          "id": "silence_hold",
+          "type": "TIMER",
+          "text": "Hold through the silence cut.",
+          "seconds": 1
+        },
+        {
+          "id": "crawl_retrieve",
+          "type": "CRAWL_RETRIEVE",
+          "target": "phone_landing",
+          "seconds": 2,
+          "text": "Crawl and retrieve it."
+        },
+        {
+          "id": "locate_impact_crack",
+          "type": "LOOK_AT",
+          "target": "phone_landing",
+          "seconds": 0.8,
+          "text": "Locate the impact crack."
+        },
+        {
+          "id": "retreat_from_phone",
+          "type": "MOVE_AWAY",
+          "target": "phone_landing",
+          "distance": 2.6,
+          "text": "Back away from the landing point."
+        }
+      ]
+    },
+    "setPieceBeats": [
+      {
+        "beatId": "phone_throw_clang",
+        "type": "AUDIO_CUE"
+      },
+      {
+        "beatId": "silence_cut",
+        "type": "SILENCE_DROP"
+      },
+      {
+        "beatId": "crawl_micro_events",
+        "type": "AUDIO_CUE"
+      },
+      {
+        "beatId": "impact_crack_reveal",
+        "type": "PROP_SHIFT"
+      }
+    ],
+    "brain": {
+      "brainId": "BRAIN_08",
+      "spawnOptions": [
+        {
+          "spawnId": "phone_landing",
+          "roomId": "HALLWAY_A_01",
+          "socket": "phone_landing",
+          "weight": 0.8
+        },
+        {
+          "spawnId": "under_phone",
+          "roomId": "HALLWAY_A_01",
+          "socket": "east",
+          "weight": 0.2
+        }
+      ],
+      "bankRule": "BANK_ON_SCENE_EXIT"
+    },
+    "exit": {
+      "edgeId": "E_HALLA_TO_HALLB",
+      "onExit": [
+        "BANK_BRAIN",
+        "ADVANCE_SCENE"
+      ]
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Throw the phone.",
+          "durationSec": 1
+        },
+        {
+          "cmd": "PULSE_LIGHT",
+          "strength": 1.18,
+          "durationMs": 420,
+          "delayMs": 120
+        }
+      ],
+      "onStepComplete": {
+        "throw_phone": [
+          {
+            "cmd": "SILENCE_DROP",
+            "ms": 1000
+          },
+          {
+            "cmd": "BLACKOUT",
+            "ms": 260
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Get low.",
+            "durationSec": 0.8
+          }
+        ],
+        "silence_hold": [
+          {
+            "cmd": "RUN_SCARE_EVENT",
+            "eventId": "REFLECTION_LAG_SPIKE"
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Crawl to it.",
+            "durationSec": 0.9
+          }
+        ],
+        "crawl_retrieve": [
+          {
+            "cmd": "RUN_SCARE_EVENT",
+            "eventId": "FOOTSTEP_ECHO_DESYNC"
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Find the crack.",
+            "durationSec": 0.95
+          }
+        ],
+        "locate_impact_crack": [
+          {
+            "cmd": "RUN_SCARE_EVENT",
+            "eventId": "FRAME_SLIP_DOOR_OPEN"
+          },
+          {
+            "cmd": "SAY",
+            "text": "You came back.",
+            "delivery": "WHISPER"
+          }
+        ],
+        "retreat_from_phone": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Brain path opened.",
+            "durationSec": 1
+          },
+          {
+            "cmd": "PULSE_LIGHT",
+            "strength": 1.24,
+            "durationMs": 520
+          }
+        ]
+      },
+      "onBrainPickup": [
+        {
+          "cmd": "ADD_TENSION",
+          "amount": 0.03
+        },
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Living room gate unlocked.",
+          "durationSec": 1.2
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "RUN_MESO_EVENT",
+          "eventId": "HALLWAY_LOOP_REWIRE"
+        },
+        {
+          "cmd": "CLEAR_PSY_CUE"
+        }
+      ]
+    }
+  },
+  {
+    "sceneId": "SCENE_09_JBL_DISTORTION",
+    "index": 9,
+    "name": "JBL Distortion",
+    "anchorRoomId": "LIVING_ROOM_01",
+    "rabbitPresence": "AUDIO_ONLY",
+    "objective": {
+      "type": "SEQUENCE",
+      "steps": [
+        {
+          "id": "connect_speaker",
+          "type": "INTERACT",
+          "target": "speaker",
+          "text": "Connect to the JBL speaker."
+        },
+        {
+          "id": "scan_monitor",
+          "type": "LOOK_AT",
+          "target": "monitor",
+          "seconds": 1.2,
+          "text": "Check the monitor signal."
+        },
+        {
+          "id": "endure_ramp",
+          "type": "TIMER",
+          "seconds": 9,
+          "text": "Endure the distortion ramp."
+        },
+        {
+          "id": "face_speaker",
+          "type": "LOOK_AT",
+          "target": "speaker",
+          "seconds": 0.9,
+          "text": "Face the source and lock in."
+        }
+      ]
+    },
+    "setPieceBeats": [
+      {
+        "beatId": "bicycle_day",
+        "type": "CARD_FLASH"
+      },
+      {
+        "beatId": "louder",
+        "type": "DIALOGUE"
+      },
+      {
+        "beatId": "scene_9_beat_3",
+        "type": "AUDIO_CUE"
+      },
+      {
+        "beatId": "scene_9_beat_4",
+        "type": "SILENCE_DROP"
+      }
+    ],
+    "brain": {
+      "brainId": "BRAIN_09",
+      "spawnOptions": [
+        {
+          "spawnId": "speaker",
+          "roomId": "LIVING_ROOM_01",
+          "socket": "speaker",
+          "weight": 0.6
+        },
+        {
+          "spawnId": "desk",
+          "roomId": "LIVING_ROOM_01",
+          "socket": "desk",
+          "weight": 0.4
+        }
+      ],
+      "bankRule": "BANK_ON_SCENE_EXIT"
+    },
+    "exit": {
+      "edgeId": "E_LIVING_TO_HALLB",
+      "onExit": [
+        "BANK_BRAIN",
+        "ADVANCE_SCENE"
+      ]
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Connect phone to JBL.",
+          "durationSec": 1.2
+        }
+      ],
+      "onStepComplete": {
+        "connect_speaker": [
+          {
+            "cmd": "SILENCE_DROP",
+            "ms": 210
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Check monitor fidelity.",
+            "durationSec": 0.9
+          }
+        ],
+        "endure_ramp": [
+          {
+            "cmd": "ADD_TENSION",
+            "amount": 0.03
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Ground yourself at the desk.",
+            "durationSec": 0.9
+          }
+        ],
+        "face_speaker": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Signal stabilized. Find the brain.",
+            "durationSec": 1.1
+          }
+        ],
+        "scan_monitor": [
+          {
+            "cmd": "BLACKOUT",
+            "ms": 120
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Hold through the ramp.",
+            "durationSec": 1
+          }
+        ]
+      },
+      "onBrainPickup": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Bedroom door rattles.",
+          "durationSec": 1.2
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "RUN_MESO_EVENT",
+          "eventId": "RABBIT_LOOM_WITHOUT_STEPS"
+        }
+      ]
+    }
+  },
+  {
+    "sceneId": "SCENE_10_RABBIT_RETURNS",
+    "index": 10,
+    "name": "Rabbit Returns",
+    "anchorRoomId": "BEDROOM_01",
+    "rabbitPresence": "FULL_FLASH",
+    "objective": {
+      "type": "SEQUENCE",
+      "steps": [
+        {
+          "id": "survive_banging",
+          "type": "TIMER",
+          "seconds": 7,
+          "text": "Survive the banging at the door."
+        },
+        {
+          "id": "look_window",
+          "type": "LOOK_AT",
+          "target": "window",
+          "seconds": 1.6,
+          "text": "Look at the window. Do not blink."
+        },
+        {
+          "id": "align_knob",
+          "type": "LOOK_AT",
+          "target": "doorknob",
+          "seconds": 0.8,
+          "text": "Shift to the knob."
+        },
+        {
+          "id": "grip_knob",
+          "type": "HOLD_INTERACT",
+          "target": "doorknob",
+          "seconds": 1.1,
+          "text": "Grip the knob and hold."
+        },
+        {
+          "id": "silence_endure",
+          "type": "TIMER",
+          "text": "Hold through the silence cut.",
+          "seconds": 1.1
+        }
+      ]
+    },
+    "setPieceBeats": [
+      {
+        "beatId": "im_inside",
+        "type": "DIALOGUE"
+      },
+      {
+        "beatId": "silence_cut",
+        "type": "SILENCE_DROP"
+      },
+      {
+        "beatId": "scene_10_beat_3",
+        "type": "AUDIO_CUE"
+      },
+      {
+        "beatId": "scene_10_beat_4",
+        "type": "SILENCE_DROP"
+      }
+    ],
+    "brain": {
+      "brainId": "BRAIN_10",
+      "spawnOptions": [
+        {
+          "spawnId": "doorknob",
+          "roomId": "BEDROOM_01",
+          "socket": "doorknob",
+          "weight": 0.6
+        },
+        {
+          "spawnId": "window",
+          "roomId": "BEDROOM_01",
+          "socket": "window",
+          "weight": 0.4
+        }
+      ],
+      "bankRule": "BANK_ON_SCENE_EXIT"
+    },
+    "exit": {
+      "edgeId": "E_BED_TO_KITCHEN",
+      "onExit": [
+        "BANK_BRAIN",
+        "ADVANCE_SCENE"
+      ]
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Banging at the door.",
+          "durationSec": 1.3
+        },
+        {
+          "cmd": "SAY",
+          "text": "I'm inside.",
+          "delivery": "ROOM_VOICE",
+          "delayMs": 1100
+        }
+      ],
+      "onStepComplete": {
+        "survive_banging": [
+          {
+            "cmd": "BLACKOUT",
+            "ms": 240
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Window.",
+            "durationSec": 0.8
+          }
+        ],
+        "look_window": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Find the knob.",
+            "durationSec": 0.8
+          }
+        ],
+        "align_knob": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Hold the knob.",
+            "durationSec": 0.8
+          }
+        ],
+        "grip_knob": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Take the brain and run.",
+            "durationSec": 1
+          }
+        ],
+        "silence_endure": [
+          {
+            "cmd": "SAY",
+            "text": "I'm inside.",
+            "delivery": "ROOM_VOICE"
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Kitchen route is live.",
+            "durationSec": 1
+          }
+        ]
+      },
+      "onBrainPickup": [
+        {
+          "cmd": "START_CHASE"
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Kitchen path unlocked.",
+          "durationSec": 1.1
+        }
+      ]
+    }
+  },
+  {
+    "sceneId": "SCENE_11_KITCHEN_CHAIRS",
+    "index": 11,
+    "name": "Kitchen / Chairs",
+    "anchorRoomId": "KITCHEN_01",
+    "rabbitPresence": "CHASE",
+    "objective": {
+      "type": "SEQUENCE",
+      "steps": [
+        {
+          "id": "drink_water",
+          "type": "INTERACT",
+          "target": "kitchen_sink",
+          "text": "Drink from the sink."
+        },
+        {
+          "id": "scan_stack",
+          "type": "LOOK_AT",
+          "target": "chair_stack",
+          "seconds": 1,
+          "text": "Scan the chair stack."
+        },
+        {
+          "id": "navigate_chairs",
+          "type": "TIMER",
+          "seconds": 3.2,
+          "text": "Navigate through the chair field."
+        },
+        {
+          "id": "retreat_chairs",
+          "type": "MOVE_AWAY",
+          "target": "chair_stack",
+          "distance": 2.8,
+          "text": "Retreat from the stack and secure space."
+        },
+        {
+          "id": "final_exit_align",
+          "type": "LOOK_AT",
+          "text": "Locate the final exit line.",
+          "target": "chair_stack",
+          "seconds": 1
+        }
+      ]
+    },
+    "setPieceBeats": [
+      {
+        "beatId": "chair_scrape",
+        "type": "PROP_SHIFT"
+      },
+      {
+        "beatId": "final_chase",
+        "type": "CHASE_START"
+      },
+      {
+        "beatId": "scene_11_beat_3",
+        "type": "AUDIO_CUE"
+      },
+      {
+        "beatId": "scene_11_beat_4",
+        "type": "SILENCE_DROP"
+      }
+    ],
+    "brain": {
+      "brainId": "BRAIN_11",
+      "spawnOptions": [
+        {
+          "spawnId": "chair_stack",
+          "roomId": "KITCHEN_01",
+          "socket": "chair_stack",
+          "weight": 0.6
+        },
+        {
+          "spawnId": "kitchen_sink",
+          "roomId": "KITCHEN_01",
+          "socket": "kitchen_sink",
+          "weight": 0.4
+        }
+      ],
+      "bankRule": "BANK_ON_SCENE_EXIT"
+    },
+    "exit": {
+      "edgeId": "E_KITCHEN_TO_HALLB",
+      "onExit": [
+        "BANK_BRAIN",
+        "ADVANCE_SCENE",
+        "WIN_RUN"
+      ]
+    },
+    "commands": {
+      "onEnter": [
+        {
+          "cmd": "SHOW_PROOF_BLOCK",
+          "label": "exit decision",
+          "value": "irreversible",
+          "durationSec": 1.8
+        },
+        {
+          "cmd": "SET_COPY_COMPRESSION",
+          "pct": 19
+        },
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "Drink water. Keep moving.",
+          "durationSec": 1.3
+        }
+      ],
+      "onStepComplete": {
+        "drink_water": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Chairs incoming.",
+            "durationSec": 0.9
+          }
+        ],
+        "scan_stack": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Move through the field.",
+            "durationSec": 0.8
+          }
+        ],
+        "navigate_chairs": [
+          {
+            "cmd": "ADD_TENSION",
+            "amount": 0.035
+          },
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Back off the stack.",
+            "durationSec": 0.9
+          }
+        ],
+        "retreat_chairs": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Final brain exposed.",
+            "durationSec": 1.1
+          }
+        ],
+        "final_exit_align": [
+          {
+            "cmd": "SHOW_MESSAGE",
+            "text": "Route to front exit marked.",
+            "durationSec": 1
+          }
+        ]
+      },
+      "onBrainPickup": [
+        {
+          "cmd": "SHOW_PROOF_BLOCK",
+          "label": "egress window",
+          "value": "now",
+          "durationSec": 1.5
+        },
+        {
+          "cmd": "SET_PSY_CUE",
+          "cue": "TYPE_ECHO",
+          "intensity": 0.94,
+          "delayMs": 100
+        },
+        {
+          "cmd": "ADD_TENSION",
+          "amount": 0.05
+        },
+        {
+          "cmd": "START_CHASE"
+        }
+      ],
+      "onExit": [
+        {
+          "cmd": "SHOW_MESSAGE",
+          "text": "RETURN",
+          "durationSec": 2
+        }
+      ]
+    }
+  }
+]
