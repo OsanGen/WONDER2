@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { PointerLockControls } from 'three/examples/jsm/controls/PointerLockControls.js';
 
 import { AudioDirector } from './audio';
+import { resolveBrainDoorGuidance, type DoorGuidanceColor } from './brainDoorGuidance';
 import {
   applyCaptureTensionFloor,
   resolveCaptureAssistOutcome,
@@ -264,6 +265,12 @@ const BRAIN_SCARE_COOLDOWN_SEC = 1.1;
 const BRAIN_TRIP_DURATION_SEC = 3.0;
 const BRAIN_PROXIMITY_EFFECT_MAX_DISTANCE = 7.5;
 const BRAIN_PROXIMITY_EFFECT_MIN_DISTANCE = 1.1;
+const BRAIN_DOOR_GUIDE_GREEN = '#4eea6f';
+const BRAIN_DOOR_GUIDE_RED = '#d34a4a';
+const BRAIN_DOOR_GUIDE_GREEN_OPACITY_MIN = 0.52;
+const BRAIN_DOOR_GUIDE_GREEN_OPACITY_MAX = 0.88;
+const BRAIN_DOOR_GUIDE_RED_OPACITY_MIN = 0.36;
+const BRAIN_DOOR_GUIDE_RED_OPACITY_MAX = 0.68;
 const DOORS_ALWAYS_UNLOCKED = true;
 const THREAT_VISUAL_POOL_SIZE = 24;
 const PHANTOM_ECHO_VISUAL_POOL_SIZE = 24;
@@ -4154,6 +4161,27 @@ export class WonderlandGame {
         ? this.brainSpawnChoice.roomId
         : null;
     const pulse = 0.68 + Math.sin(nowSeconds() * 5.2) * 0.32;
+    const guidanceByEdgeId = new Map<string, DoorGuidanceColor>();
+
+    if (targetRoomId) {
+      const outgoingEdges = this.graph.getEdgesFrom(this.currentRoomId).map((edge) => ({
+        edgeId: edge.edgeId,
+        toRoomId: edge.toRoomId
+      }));
+      const guidance = resolveBrainDoorGuidance({
+        currentRoomId: this.currentRoomId,
+        targetRoomId,
+        outgoingEdges,
+        resolvePathLength: (fromRoomId, toRoomId) => {
+          if (fromRoomId === toRoomId) {
+            return 0;
+          }
+          const path = this.graph.findPath(fromRoomId, toRoomId, true);
+          return path.length > 0 ? path.length : Number.POSITIVE_INFINITY;
+        }
+      });
+      guidance.forEach((color, edgeId) => guidanceByEdgeId.set(edgeId, color));
+    }
 
     for (const interactable of this.interactables) {
       if (interactable.kind !== 'DOOR' || !interactable.edgeId) {
@@ -4164,22 +4192,21 @@ export class WonderlandGame {
         continue;
       }
 
-      const edge = this.graph.getEdge(interactable.edgeId);
-      const pointsToBrain =
-        Boolean(targetRoomId) &&
-        this.currentRoomId !== targetRoomId &&
-        edge?.toRoomId === targetRoomId;
-
       const mat = glyph.material as THREE.MeshBasicMaterial;
-      if (!pointsToBrain) {
+      if (!targetRoomId) {
         glyph.visible = false;
         mat.opacity = 0;
         glyph.scale.set(1, 1, 1);
         continue;
       }
 
+      const color = guidanceByEdgeId.get(interactable.edgeId) ?? 'RED';
+      const isGreen = color === 'GREEN';
       glyph.visible = true;
-      mat.opacity = THREE.MathUtils.lerp(0.48, 0.86, pulse);
+      mat.color.set(isGreen ? BRAIN_DOOR_GUIDE_GREEN : BRAIN_DOOR_GUIDE_RED);
+      mat.opacity = isGreen
+        ? THREE.MathUtils.lerp(BRAIN_DOOR_GUIDE_GREEN_OPACITY_MIN, BRAIN_DOOR_GUIDE_GREEN_OPACITY_MAX, pulse)
+        : THREE.MathUtils.lerp(BRAIN_DOOR_GUIDE_RED_OPACITY_MIN, BRAIN_DOOR_GUIDE_RED_OPACITY_MAX, pulse);
       const scale = THREE.MathUtils.lerp(0.94, 1.1, pulse);
       glyph.scale.set(scale, scale, 1);
     }

@@ -215,7 +215,7 @@ Exit gating:
 Brain door glyphs:
 
 - Door glyph mesh is created for doors.
-- Glyph pulses visible only when door currently points directly to the room containing a spawned brain.
+- During active scene brain hunt, glyphs pulse on doors as route guidance: shortest-path doors are green and other doors are red.
 
 ## Rabbit, Threat, Capture Systems
 
