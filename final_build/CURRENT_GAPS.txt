@@ -1,0 +1,20 @@
+- automate-loop | done | create `npm run game:loop:*` commands + scenario payloads under `scripts/webgame-actions` and wire to `scripts/webgame-runner.mjs`
+- dev-time-simulation | done | wire scripted `advanceTime(ms)` to deterministic debug clock used by nowSeconds()-based systems
+- image-content | done | low-fidelity scene+room concepts were generated with imagegen and published under `output/imagegen/`; 19 assets now exist with expected filenames.
+- image-content-64bit | done | all 19 scene/room contracts now point to locally-upgraded `_64` texture variants and those assets were generated in batch as 64-color, nearest-neighbor pixel-style derivatives.
+- imagegen-live-64bit | done | provided API key is valid and a full 19-item `generate-batch` pass completed; all scene/room `_64` renders were written with successful API outputs.
+- imagegen-live-run | done | imagegen was executed against missing files in `tmp/imagegen/visual_assets_retry.jsonl` and all `output/imagegen/*.png` targets were created.
+- visual-asset-schema | done | add optional `visualAssetId`/`textureUrl` fields in `src/game/types.ts` for both scene and apartment profiles
+- audio-track-loop | done | wire `public/audio/Wonderland.wav` through `AudioDirector` with infinite loop and dispose-safe lifecycle for deterministic soundtrack playback
+- audio-track-mute-ui | done | add menu/audio-toggle control (M/F7), persisted mute preference in localStorage `wonder-audio-muted`, and wired `AudioDirector.setMuted()`
+- automation-loop-observability | done | scripts now write per-iteration artifacts to `output/webgame/<scenario>/` via `web_game_playwright_client.js`
+- automation-loop-determinism | done | local develop-web-game loop pipeline now runs all scenarios without hard-fail errors from pointer-lock/runtime noise; next pass should focus on pause-heavy transition depth testing.
+- room-visual-asset-consumption | done | consume apartment `textureUrl` in `src/game/roomVisuals.ts` with lazy loader and procedural fallback so generated room textures can render automatically.
+- room-visual-assets-paths | done | generated `/output/imagegen/*.png` were copied to `public/output/imagegen/` to ensure Vite serves them on `/output/...` routes.
+- automation-loop-transition-depth | done | ran `npm run game:loop:all` at 4 iterations; no console/runtime errors and transition artifacts captured for all scenarios.
+- release-readiness-gate | done | `npm run check:release` passes (typecheck/unit/build/smoke suite all green).
+- release-readiness-gap | in_progress | re-run `npm run check:release` after this high-fidelity `_64` regeneration; confirm visuals still pass full smoke gate.
+- player-mode-dev-gating | done | `window.render_game_to_text` and `window.advanceTime` are implemented with opt-in dev gating; Playwright automation path uses `scripts/webgame-runner.mjs`.
+- rabbit-visual-pipeline | in_progress | state/mode rabbit sprite profiles are wired in `game.ts` with silhouette fallback; next step is to generate/attach actual `_64` rabbit textures.
+- rabbit-sprite-asset-pack | in_progress | generate `output/imagegen/RABBIT_*_64.png` assets and copy to `public/output/imagegen` so visual profiles resolve to shipped files.
+- rabbit-menace-hardened | done | integrate `rabbitMenaceReadiness` into director and presence rules, add burst suppression/presence behavior tuning, and reset/handoff logic across scene/load/relocation transitions.

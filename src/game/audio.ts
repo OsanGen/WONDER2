@@ -72,11 +72,22 @@ export function resolveAudioTargets(input: AudioTargetInput): AudioTargets {
 export class AudioDirector {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
+  private globalGain: GainNode | null = null;
   private drone: OscillatorNode | null = null;
   private droneGain: GainNode | null = null;
   private pulseGain: GainNode | null = null;
   private profileHz = 52;
   private profileGain = 0.016;
+  private readonly backgroundTrackUrl: string;
+  private readonly backgroundTrackVolume: number;
+  private isMuted = false;
+  private backgroundTrack: HTMLAudioElement | null = null;
+  private didStartBackgroundTrack = false;
+
+  constructor(backgroundTrackUrl = '', backgroundTrackVolume = 0.24) {
+    this.backgroundTrackUrl = backgroundTrackUrl;
+    this.backgroundTrackVolume = clamp01(backgroundTrackVolume);
+  }
 
   private panForDirection(direction: ThreatCueDirection): number {
     if (direction === 'LEFT') {
@@ -96,13 +107,18 @@ export class AudioDirector {
       if (this.ctx.state === 'suspended') {
         void this.ctx.resume();
       }
+      this.startBackgroundTrack();
       return;
     }
 
     const ctx = new AudioContext();
+    const globalGain = ctx.createGain();
+    globalGain.gain.value = this.isMuted ? 0 : 1;
+    globalGain.connect(ctx.destination);
+
     const master = ctx.createGain();
     master.gain.value = 0.6;
-    master.connect(ctx.destination);
+    master.connect(globalGain);
 
     const drone = ctx.createOscillator();
     drone.type = 'triangle';
@@ -126,9 +142,78 @@ export class AudioDirector {
 
     this.ctx = ctx;
     this.master = master;
+    this.globalGain = globalGain;
     this.drone = drone;
     this.droneGain = droneGain;
     this.pulseGain = pulseGain;
+
+    this.startBackgroundTrack();
+  }
+
+  private startBackgroundTrack(): void {
+    if (this.didStartBackgroundTrack || !this.backgroundTrackUrl) {
+      return;
+    }
+
+    this.didStartBackgroundTrack = true;
+
+    const background = new Audio(this.backgroundTrackUrl);
+    background.loop = true;
+    background.preload = 'auto';
+    background.volume = this.isMuted ? 0 : this.backgroundTrackVolume;
+    background.muted = this.isMuted;
+
+    this.backgroundTrack = background;
+
+    void background.play().catch(() => {
+      // Autoplay restrictions may block playback until a gesture is fully established.
+      // The soundtrack is cosmetic; keep running if/when playback later becomes permitted.
+    });
+  }
+
+  setMuted(muted: boolean): void {
+    const next = !!muted;
+    if (this.isMuted === next) {
+      return;
+    }
+
+    this.isMuted = next;
+
+    if (this.globalGain && this.ctx) {
+      const now = this.ctx.currentTime;
+      this.globalGain.gain.cancelScheduledValues(now);
+      this.globalGain.gain.setValueAtTime(next ? 0 : 1, now);
+    }
+
+    if (!this.backgroundTrack) {
+      return;
+    }
+    this.backgroundTrack.volume = next ? 0 : this.backgroundTrackVolume;
+    this.backgroundTrack.muted = next;
+  }
+
+  isMutedEnabled(): boolean {
+    return this.isMuted;
+  }
+
+  public restartBackgroundTrack(): void {
+    if (!this.backgroundTrackUrl) {
+      return;
+    }
+
+    if (!this.backgroundTrack) {
+      this.didStartBackgroundTrack = false;
+      this.startBackgroundTrack();
+      return;
+    }
+
+    if (!this.backgroundTrack.paused) {
+      return;
+    }
+
+    void this.backgroundTrack.play().catch(() => {
+      // Ignore autoplay/permission errors.
+    });
   }
 
   setProfile(profile: { droneHz: number; gain: number }): void {
@@ -317,6 +402,7 @@ export class AudioDirector {
 
   dispose(): void {
     if (!this.ctx) {
+      this.stopBackgroundTrack();
       return;
     }
     try {
@@ -328,8 +414,22 @@ export class AudioDirector {
     this.droneGain = null;
     this.pulseGain = null;
     this.master = null;
+    this.globalGain = null;
     const ctx = this.ctx;
     this.ctx = null;
+    this.stopBackgroundTrack();
     void ctx.close();
+  }
+
+  private stopBackgroundTrack(): void {
+    if (!this.backgroundTrack) {
+      return;
+    }
+    this.backgroundTrack.pause();
+    this.backgroundTrack.currentTime = 0;
+    this.backgroundTrack.src = '';
+    this.backgroundTrack.load();
+    this.backgroundTrack = null;
+    this.didStartBackgroundTrack = false;
   }
 }

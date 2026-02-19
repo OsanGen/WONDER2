@@ -17,6 +17,7 @@ import {
   getApartmentVisualProfile,
   getApartmentSetpieces,
   getConnector,
+  getRabbitVisualProfile,
   getRabbitScenePacing,
   getRoom,
   getScene,
@@ -122,6 +123,7 @@ import {
   resolvePressureBreachLeadSec
 } from './threatSpawnPolicy';
 import { RoomVisualFactory } from './roomVisuals';
+import { RabbitVisualFactory } from './rabbitVisuals';
 import { VisualDirector } from './visualDirector';
 import type {
   ApartmentSetpieceDef,
@@ -280,7 +282,61 @@ const EXIT_ANCHOR_TAG = 'EXIT_ANCHOR';
 const EXIT_ANCHOR_PROP_ID = 'exit_anchor_window';
 const EXIT_ANCHOR_GAZE_SEC = 3.0;
 const SAFE_ZONE_SCENE_MAX = 6;
-const DEV_HOTKEYS_ENABLED = import.meta.env.DEV;
+const DEV_TOOL_QUERY_PARAM = 'dev';
+const DEV_TOOL_LOCAL_STORAGE_KEY = 'wonder-devtools-enabled';
+const AUDIO_MUTED_STORAGE_KEY = 'wonder-audio-muted';
+
+function parseBooleanParam(value: string | null): boolean {
+  if (!value) {
+    return false;
+  }
+  const normalized = value.trim().toLowerCase();
+  return normalized === '1' || normalized === 'true' || normalized === 'on' || normalized === 'yes';
+}
+
+function readDevStorageFlag(): boolean {
+  try {
+    return parseBooleanParam(window.localStorage.getItem(DEV_TOOL_LOCAL_STORAGE_KEY));
+  } catch {
+    return false;
+  }
+}
+
+function readAudioMuteFlag(): boolean {
+  try {
+    return parseBooleanParam(window.localStorage.getItem(AUDIO_MUTED_STORAGE_KEY));
+  } catch {
+    return false;
+  }
+}
+
+function writeAudioMuteFlag(muted: boolean): void {
+  try {
+    window.localStorage.setItem(AUDIO_MUTED_STORAGE_KEY, muted ? '1' : '0');
+  } catch {
+    // Ignore storage errors; runtime audio remains unchanged.
+  }
+}
+
+function isAutomationRuntime(): boolean {
+  return typeof navigator === 'object' && navigator.webdriver === true;
+}
+
+function detectDevToolsEnabled(): boolean {
+  if (!import.meta.env.DEV) {
+    return false;
+  }
+  const queryValue = new URLSearchParams(window.location.search).get(DEV_TOOL_QUERY_PARAM);
+  if (queryValue !== null) {
+    return parseBooleanParam(queryValue);
+  }
+  if (readDevStorageFlag()) {
+    return true;
+  }
+  return isAutomationRuntime();
+}
+
+const DEV_HOTKEYS_ENABLED = detectDevToolsEnabled();
 const SCARE_ROLE_CYCLE: ScareEncounterRole[] = ['SETUP', 'STRIKE', 'RECOVERY'];
 const SCARE_ROLE_BY_EVENT_ID = new Map(
   scareEvents.map((event) => [event.eventId, event.encounterRole ?? (event.type === 'MESO' ? 'STRIKE' : 'SETUP')])
@@ -289,6 +345,28 @@ const SCARE_EVENT_BY_ID = new Map(scareEvents.map((event) => [event.eventId, eve
 
 function matchesHotkey(event: KeyboardEvent, key: string): boolean {
   return event.code === key || event.key === key;
+}
+
+function normalizeInputCode(code: string): string {
+  if (code === 'ArrowUp') {
+    return 'KeyW';
+  }
+  if (code === 'ArrowDown') {
+    return 'KeyS';
+  }
+  if (code === 'ArrowLeft') {
+    return 'KeyA';
+  }
+  if (code === 'ArrowRight') {
+    return 'KeyD';
+  }
+  if (code === 'ShiftRight') {
+    return 'ShiftLeft';
+  }
+  if (code === 'ControlRight') {
+    return 'ControlLeft';
+  }
+  return code;
 }
 
 interface WonderlandDevSnapshot {
@@ -312,6 +390,29 @@ interface WonderlandDevSnapshot {
   telegraphMasteryRemainingSec: number;
 }
 
+interface WonderlandRenderTextSnapshot {
+  phase: GamePhase;
+  player: {
+    x: number;
+    y: number;
+    z: number;
+  };
+  scene: number;
+  roomId: string;
+  catches: number;
+  connectorId: string | null;
+  transitionBusy: boolean;
+  objectiveStepIndex: number;
+  rabbitState: RabbitState;
+  rabbitVisible: boolean;
+  rabbitReadiness: number;
+  rabbitPresenceMode: RabbitPresenceMode;
+  rabbitVisualState: string;
+  pressureLaneBias: 'LEFT' | 'RIGHT' | 'FRONT' | 'REAR' | null;
+  catchAssistRemainingSec: number;
+  telegraphMasteryChain: number;
+}
+
 interface WonderlandDevBridge {
   advance: () => void;
   forceCapture: () => boolean;
@@ -322,6 +423,8 @@ interface WonderlandDevBridge {
 declare global {
   interface Window {
     __wonderDevBridge__?: WonderlandDevBridge;
+    render_game_to_text?: () => string;
+    advanceTime?: (ms: number) => Promise<void>;
   }
 }
 
@@ -355,8 +458,18 @@ function vecFromTuple(tuple: [number, number, number]): THREE.Vector3 {
   return new THREE.Vector3(tuple[0], tuple[1], tuple[2]);
 }
 
+let debugNowOverrideSec: number | null = null;
+
 function nowSeconds(): number {
-  return performance.now() / 1000;
+  return debugNowOverrideSec === null ? performance.now() / 1000 : debugNowOverrideSec;
+}
+
+function setDebugNowOverride(sec: number): void {
+  debugNowOverrideSec = sec;
+}
+
+function clearDebugNowOverride(): void {
+  debugNowOverrideSec = null;
 }
 
 function makeRabbitSilhouetteTexture(): THREE.CanvasTexture {
@@ -518,22 +631,30 @@ export class WonderlandGame {
   private pointLight = new THREE.PointLight('#ffd8b2', 0.8, 24);
 
   private rabbitMesh: THREE.Mesh;
+  private readonly rabbitMaterial: THREE.MeshBasicMaterial;
   private rabbitVisible = false;
   private rabbitState: RabbitState = 'HIDDEN';
   private rabbitCooldownSec = 0;
   private rabbitStareSec = 0;
   private rabbitMode: RabbitPresenceMode = 'HIDDEN';
+  private rabbitMenaceReadiness = 0;
   private rabbitLastTeleportAt = 0;
   private rabbitLastSpawnIndex = -1;
   private rabbitTeleportWindowUntilSec = -100;
+  private rabbitVanishBurstUntilSec = -100;
+  private rabbitVisualTextureKey: string | null = null;
+  private rabbitVisualProfileAnimationMs = 0;
   private catchesInCurrentScene = 0;
   private catchAssistUntilSec = -100;
 
-  private readonly audio = new AudioDirector();
+  private readonly audio = new AudioDirector('/audio/Wonderland.wav', 0.24);
+  private audioMuted = false;
   private readonly beatRunner = new BeatCommandRunner(() => nowSeconds(), (command) =>
     this.executeBeatCommand(command)
   );
   private readonly roomVisualFactory = new RoomVisualFactory();
+  private readonly rabbitVisualFactory = new RabbitVisualFactory();
+  private readonly rabbitFallbackTexture = makeRabbitSilhouetteTexture();
   private readonly visualDirector: VisualDirector;
   private readonly threatTexture = makeThreatSilhouetteTexture();
   private readonly brainDoorGlyphTexture = makeBrainDoorGlyphTexture();
@@ -729,14 +850,21 @@ export class WonderlandGame {
   private debugEnabled = false;
   private animationHandle = 0;
   private lastFrameAt = performance.now();
+  private debugNowSec: number | null = null;
+  private advanceStepDepth = 0;
+  private advanceStepSuppressUntil = 0;
   private systems: RuntimeSystem[] = [];
   private animatedProps: Array<{ mesh: THREE.Object3D; spinSpeed: number }> = [];
   private transientTimers = new Set<number>();
   private destroyed = false;
   private devBridge: WonderlandDevBridge | null = null;
+  private devRenderToTextHook: (() => string) | null = null;
+  private devAdvanceTimeHook: ((ms: number) => Promise<void>) | null = null;
 
   constructor(root: HTMLElement) {
     this.ui = this.buildUi(root);
+    this.audioMuted = readAudioMuteFlag();
+    this.audio.setMuted(this.audioMuted);
     this.visualDirector = new VisualDirector(
       {
         root: this.ui.root,
@@ -788,10 +916,11 @@ export class WonderlandGame {
 
     const rabbitGeometry = new THREE.PlaneGeometry(1.4, 2.2);
     const rabbitMaterial = new THREE.MeshBasicMaterial({
-      map: makeRabbitSilhouetteTexture(),
+      map: this.rabbitFallbackTexture,
       transparent: true,
       alphaTest: 0.4
     });
+    this.rabbitMaterial = rabbitMaterial;
     this.rabbitMesh = new THREE.Mesh(rabbitGeometry, rabbitMaterial);
     this.rabbitMesh.visible = false;
     this.rabbitMesh.position.set(100, 100, 100);
@@ -817,6 +946,8 @@ export class WonderlandGame {
     }
     this.destroyed = true;
     cancelAnimationFrame(this.animationHandle);
+    this.debugNowSec = null;
+    clearDebugNowOverride();
     this.uninstallDevBridge();
     window.removeEventListener('resize', this.handleResize);
     window.removeEventListener('keydown', this.onKeyDown);
@@ -849,11 +980,11 @@ export class WonderlandGame {
     this.clearGroup(this.threatGroup);
     this.scene.remove(this.rabbitMesh);
     this.rabbitMesh.geometry.dispose();
-    const rabbitMaterial = this.rabbitMesh.material as THREE.MeshBasicMaterial;
-    rabbitMaterial.map?.dispose();
-    rabbitMaterial.dispose();
+    this.rabbitMaterial.map?.dispose();
+    this.rabbitMaterial.dispose();
     this.brainDoorGlyphTexture.dispose();
     this.threatTexture.dispose();
+    this.rabbitVisualFactory.dispose();
     this.roomVisualFactory.dispose();
     this.audio.dispose();
     this.renderer.dispose();
@@ -1083,6 +1214,8 @@ export class WonderlandGame {
   }
 
   private readonly onKeyDown = (event: KeyboardEvent): void => {
+    const normalizedCode = normalizeInputCode(event.code);
+
     if (DEV_HOTKEYS_ENABLED && matchesHotkey(event, 'F1')) {
       this.debugEnabled = !this.debugEnabled;
       return;
@@ -1126,6 +1259,11 @@ export class WonderlandGame {
       return;
     }
 
+    if (matchesHotkey(event, 'KeyM') || matchesHotkey(event, 'F7')) {
+      this.toggleAudioMute();
+      return;
+    }
+
     if (DEV_HOTKEYS_ENABLED && matchesHotkey(event, 'F9')) {
       // eslint-disable-next-line no-console
       console.log('runState', this.createSaveState());
@@ -1136,22 +1274,42 @@ export class WonderlandGame {
       return;
     }
 
-    this.keys.add(event.code);
+    this.keys.add(normalizedCode);
 
-    if (event.code === 'KeyQ' && this.inputEnabled && this.phase !== 'MENU') {
+    if ((normalizedCode === 'KeyQ' || normalizedCode === 'KeyB') && this.inputEnabled && this.phase !== 'MENU') {
       this.useBomb();
     }
 
-    if (event.code === 'KeyE') {
+    if (normalizedCode === 'KeyE' || normalizedCode === 'Enter') {
       if (this.lookTarget) {
         this.handleInteract(this.lookTarget);
       }
     }
+
+    if (normalizedCode === 'Space') {
+      this.usePulse();
+    }
   };
 
   private readonly onKeyUp = (event: KeyboardEvent): void => {
-    this.keys.delete(event.code);
+    const normalizedCode = normalizeInputCode(event.code);
+    this.keys.delete(normalizedCode);
   };
+
+  private getAudioMenuLabel(): string {
+    return this.audioMuted ? 'Unmute' : 'Mute';
+  }
+
+  private setAudioMuted(muted: boolean): void {
+    this.audioMuted = muted;
+    this.audio.setMuted(muted);
+    writeAudioMuteFlag(muted);
+    this.message(muted ? 'Sound muted' : 'Sound unmuted', 0.7);
+  }
+
+  private toggleAudioMute(): void {
+    this.setAudioMuted(!this.audioMuted);
+  }
 
   private readonly onMouseDown = (event: MouseEvent): void => {
     if (this.phase === 'MENU') {
@@ -1161,6 +1319,7 @@ export class WonderlandGame {
       this.tryLockControls();
       this.inputEnabled = true;
       this.audio.arm();
+      this.audio.restartBackgroundTrack();
       return;
     }
 
@@ -1185,6 +1344,7 @@ export class WonderlandGame {
     this.inputEnabled = true;
     this.hideMenu();
     this.audio.arm();
+    this.audio.restartBackgroundTrack();
   };
 
   private bindInput(): void {
@@ -1221,6 +1381,84 @@ export class WonderlandGame {
     };
   }
 
+  private createRenderTextSnapshot(): WonderlandRenderTextSnapshot {
+    const snapshot = this.createDevSnapshot();
+    const rabbitVisual = getRabbitVisualProfile(this.rabbitState, this.rabbitMode);
+    return {
+      phase: snapshot.phase,
+      player: {
+        x: this.camera.position.x,
+        y: this.camera.position.y,
+        z: this.camera.position.z
+      },
+      scene: snapshot.currentSceneIndex,
+      roomId: snapshot.currentRoomId,
+      catches: snapshot.catchesCount,
+      connectorId: snapshot.connectorId,
+      transitionBusy: snapshot.transitionBusy,
+      objectiveStepIndex: this.objectiveStepIndex,
+      rabbitState: this.rabbitState,
+      rabbitVisible: this.rabbitVisible,
+      rabbitReadiness: this.rabbitMenaceReadiness,
+      rabbitPresenceMode: this.rabbitMode,
+      rabbitVisualState: rabbitVisual?.visualAssetId ?? `${this.rabbitState}|${this.rabbitMode}`,
+      pressureLaneBias: snapshot.pressureLaneBias,
+      catchAssistRemainingSec: snapshot.catchAssistRemainingSec,
+      telegraphMasteryChain: snapshot.telegraphMasteryChain
+    };
+  }
+
+  private renderGameToText(): string {
+    return JSON.stringify(this.createRenderTextSnapshot());
+  }
+
+  private advanceTime(ms: number): Promise<void> {
+    if (this.destroyed || !Number.isFinite(ms) || ms <= 0) {
+      return Promise.resolve();
+    }
+
+    const msPerFrame = 1000 / 60;
+    const safeMs = Math.max(0, ms);
+    const fullFrames = Math.floor(safeMs / msPerFrame);
+    const remainderMs = safeMs - fullFrames * msPerFrame;
+    const simulatedStepSec = 1 / 60;
+    const remainderSec = remainderMs / 1000;
+    const startedDepth = this.advanceStepDepth;
+
+    if (this.phase === 'MENU') {
+      return Promise.resolve();
+    }
+
+    this.advanceStepDepth += 1;
+    if (this.debugNowSec === null) {
+      this.debugNowSec = nowSeconds();
+    }
+
+    try {
+      for (let i = 0; i < fullFrames; i += 1) {
+        if (this.phase === 'WIN' || this.destroyed) {
+          break;
+        }
+        this.debugNowSec += simulatedStepSec;
+        setDebugNowOverride(this.debugNowSec);
+        this.update(simulatedStepSec);
+      }
+
+      if (remainderSec > 0 && this.phase !== 'WIN' && !this.destroyed) {
+        this.debugNowSec += remainderSec;
+        setDebugNowOverride(this.debugNowSec);
+        this.update(remainderSec);
+      }
+    } finally {
+      this.advanceStepDepth = Math.max(0, startedDepth);
+      this.advanceStepSuppressUntil = performance.now() + 80;
+    }
+
+    this.renderer.render(this.scene, this.camera);
+    this.lastFrameAt = performance.now();
+    return Promise.resolve();
+  }
+
   private devAdvance(): void {
     if (this.phase === 'MENU' || this.phase === 'WIN') {
       return;
@@ -1239,6 +1477,8 @@ export class WonderlandGame {
     if (!DEV_HOTKEYS_ENABLED) {
       return;
     }
+    const renderGameToText = () => this.renderGameToText();
+    const advanceTime = (ms: number) => this.advanceTime(ms);
     this.devBridge = {
       advance: () => this.devAdvance(),
       forceCapture: () => {
@@ -1251,7 +1491,11 @@ export class WonderlandGame {
       startNewRun: () => this.startNewRun(),
       snapshot: () => this.createDevSnapshot()
     };
+    this.devRenderToTextHook = renderGameToText;
+    this.devAdvanceTimeHook = advanceTime;
     window.__wonderDevBridge__ = this.devBridge;
+    window.render_game_to_text = renderGameToText;
+    window.advanceTime = advanceTime;
   }
 
   private uninstallDevBridge(): void {
@@ -1261,6 +1505,14 @@ export class WonderlandGame {
     if (window.__wonderDevBridge__ === this.devBridge) {
       delete window.__wonderDevBridge__;
     }
+    if (window.render_game_to_text === this.devRenderToTextHook) {
+      delete window.render_game_to_text;
+    }
+    if (window.advanceTime === this.devAdvanceTimeHook) {
+      delete window.advanceTime;
+    }
+    this.devRenderToTextHook = null;
+    this.devAdvanceTimeHook = null;
     this.devBridge = null;
   }
 
@@ -1284,13 +1536,17 @@ export class WonderlandGame {
   };
 
   private readonly frame = (timestamp: number): void => {
+    const isAdvanceStepFrame = this.advanceStepDepth > 0 || this.advanceStepSuppressUntil > performance.now();
     if (this.destroyed) {
       return;
+    }
+    if (!isAdvanceStepFrame) {
+      clearDebugNowOverride();
     }
     const dt = Math.min(0.033, (timestamp - this.lastFrameAt) / 1000);
     this.lastFrameAt = timestamp;
 
-    if (this.phase !== 'MENU') {
+    if (this.phase !== 'MENU' && !isAdvanceStepFrame) {
       this.update(dt);
     }
 
@@ -4101,6 +4357,7 @@ export class WonderlandGame {
     this.rabbitState = 'STALK';
     this.rabbitVisible = false;
     this.rabbitMesh.visible = false;
+    this.resetRabbitMenaceState();
     this.rabbitLastSpawnIndex = -1;
     this.rabbitLastTeleportAt = nowSeconds();
     this.maybeUnlockLesson(sceneIndex);
@@ -4293,17 +4550,125 @@ export class WonderlandGame {
     this.applySceneDoorLocks();
   }
 
+  private applyRabbitVisualProfile(): ReturnType<typeof getRabbitVisualProfile> {
+    const profile = getRabbitVisualProfile(this.rabbitState, this.rabbitMode);
+    const textureUrl = profile?.textureUrl?.trim();
+    const key = `${this.rabbitState}|${this.rabbitMode}|${textureUrl ?? ''}|${profile?.scale ?? 1}|${profile?.emissiveHex ?? ''}|${profile?.animationMs ?? 0}`;
+    if (this.rabbitVisualTextureKey === key) {
+      return profile;
+    }
+
+    const texture = this.rabbitVisualFactory.getTexture(textureUrl, this.rabbitFallbackTexture, (nextTexture) => {
+      this.rabbitMaterial.map = nextTexture;
+      this.rabbitMaterial.needsUpdate = true;
+    });
+    this.rabbitMaterial.map = texture;
+
+    const emissiveHex = profile?.emissiveHex ?? '#f6f2c7';
+    this.rabbitMaterial.color.set('#f6f2c7');
+    this.rabbitMaterial.emissive.set(emissiveHex);
+    this.rabbitMaterial.emissiveIntensity = profile?.emissiveHex ? 0.18 : 0;
+    this.rabbitMaterial.needsUpdate = true;
+
+    this.rabbitVisualTextureKey = key;
+    this.rabbitVisualProfileAnimationMs = profile?.animationMs ?? 0;
+    return profile;
+  }
+
+  private getRabbitVisualScale(now: number): number {
+    const profile = this.applyRabbitVisualProfile();
+    const baseScale = profile?.scale ?? 1;
+    const animationMs = profile?.animationMs;
+    if (!animationMs || animationMs <= 0) {
+      return baseScale;
+    }
+    const pulse = Math.sin((now * 1000) / animationMs * Math.PI * 2) * 0.03;
+    return baseScale * (1 + pulse);
+  }
+
+  private getRabbitVisualStateTag(): string {
+    return getRabbitVisualProfile(this.rabbitState, this.rabbitMode)?.visualAssetId ?? `${this.rabbitState}|${this.rabbitMode}`;
+  }
+
+  private updateRabbitMenaceReadiness(dt: number, rabbitDistance: number): void {
+    if (dt <= 0) {
+      return;
+    }
+
+    if (this.phase === 'MENU' || this.phase === 'WIN') {
+      this.rabbitMenaceReadiness = Math.max(0, this.rabbitMenaceReadiness - dt);
+      return;
+    }
+
+    const stillnessSignal = clamp01((this.stillnessSec - 0.8) / 3);
+    const panicSignal = clamp01(this.panicLookSec / 1.8);
+    const fixationSignal = clamp01(this.doorFixatedSec / 2.6);
+    const proximitySignal = this.rabbitVisible ? clamp01((10 - rabbitDistance) / 7) : 0;
+    const stareSignal = clamp01(this.rabbitStareSec / 1.2);
+    const escapeSignal = this.rabbitState === 'CHASE' && this.moveForwardIntent < 0 ? 1 : 0;
+    const corridorSignal = this.phase === 'CONNECTOR' ? clamp01(this.corridorPressureSec / 4) : 0;
+
+    const pressureSignal = clamp01(
+      0.2 * stillnessSignal +
+        0.16 * panicSignal +
+        0.14 * fixationSignal +
+        0.2 * proximitySignal +
+        0.16 * stareSignal +
+        0.12 * corridorSignal +
+        0.1 * escapeSignal +
+        (this.rabbitState === 'PRESSURE' || this.rabbitState === 'CAPTURE' ? 0.14 : 0)
+    );
+    const baselineDecay =
+      this.rabbitState === 'COOLDOWN'
+        ? 0.62
+        : this.rabbitState === 'HIDDEN'
+          ? 0.35
+          : this.rabbitState === 'CAPTURE'
+            ? 0.4
+            : 0.2;
+    const hiddenPenalty = this.rabbitVisible ? 0 : 0.12;
+    const capturePenalty = this.rabbitState === 'PRESSURE' ? 0.06 : 0;
+    const delta = (pressureSignal - baselineDecay - hiddenPenalty - capturePenalty + 0.08) * dt;
+
+    if (this.rabbitState === 'CAPTURE') {
+      this.rabbitMenaceReadiness = clamp01(this.rabbitMenaceReadiness + delta * 1.3);
+    } else {
+      this.rabbitMenaceReadiness = clamp01(this.rabbitMenaceReadiness + delta);
+    }
+  }
+
+  private resetRabbitMenaceState(): void {
+    this.rabbitMenaceReadiness = 0;
+    this.rabbitVanishBurstUntilSec = -100;
+  }
+
+  private startRabbitVanishBurst(
+    scenePacing: { sceneRelocationVisibilityScale?: number } | undefined,
+    boostSec = 0
+  ): void {
+    const readiness = clamp01(this.rabbitMenaceReadiness);
+    const pacingScale = clamp01(scenePacing?.sceneRelocationVisibilityScale ?? 1);
+    const baseDuration = THREE.MathUtils.lerp(0.16, 0.48, readiness) * THREE.MathUtils.lerp(0.82, 1.18, pacingScale);
+    const phaseScale = this.phase === 'CONNECTOR' ? 0.88 : 1;
+    const jitter = (this.rng.next() - 0.5) * 0.09;
+    const durationSec = Math.max(0.08, baseDuration * phaseScale + boostSec + jitter);
+    this.rabbitVanishBurstUntilSec = nowSeconds() + durationSec;
+  }
+
   private updateRabbit(dt: number): void {
     const room = getRoom(this.currentRoomId);
     const playerPos = this.camera.position;
     const now = nowSeconds();
     const assistActive = isCatchAssistActive(now, this.catchAssistUntilSec);
     const scenePacing = getRabbitScenePacing(this.currentSceneIndex);
+    let rabbitDistance = this.rabbitMesh.position.distanceTo(playerPos);
+    this.updateRabbitMenaceReadiness(dt, rabbitDistance);
 
     const intensity = this.computeDirectorIntensity();
     const safeZoneBlockedChase = this.isEarlySafeZoneRoom();
     const scene11Unlocked =
       this.currentSceneIndex !== 11 || this.phase !== 'SCENE' || this.carriedBrainScene === 11;
+    const previousRabbitState = this.rabbitState;
     const stateResolution = resolveRabbitState({
       phase: this.phase,
       rabbitMode: this.rabbitMode,
@@ -4319,11 +4684,29 @@ export class WonderlandGame {
       postBrainWindowSec: this.postBrainWindowSec,
       doorsAlwaysUnlocked: DOORS_ALWAYS_UNLOCKED,
       directorIntensity: intensity,
-      bankedBrains: this.banks.size
+      bankedBrains: this.banks.size,
+      rabbitMenaceReadiness: this.rabbitMenaceReadiness
     });
     this.rabbitState = stateResolution.nextState;
     this.rabbitCooldownSec = stateResolution.nextCooldownSec;
+    this.applyRabbitVisualProfile();
+    if (
+      previousRabbitState !== this.rabbitState &&
+      this.rabbitState === 'OBSERVE' &&
+      this.rabbitMenaceReadiness >= 0.5
+    ) {
+      this.startRabbitVanishBurst(scenePacing, 0.03);
+    }
     if (stateResolution.forceHidden) {
+      this.rabbitVisible = false;
+      this.rabbitMesh.visible = false;
+    }
+
+    if (
+      this.rabbitState !== 'CHASE' &&
+      this.rabbitState !== 'CAPTURE' &&
+      now < this.rabbitVanishBurstUntilSec
+    ) {
       this.rabbitVisible = false;
       this.rabbitMesh.visible = false;
     }
@@ -4406,9 +4789,11 @@ export class WonderlandGame {
       toward.normalize();
 
       const distanceScalar = dist > 5.3 ? 1.24 : dist < 2 ? 0.84 : 1;
+      const menaceChaseScale = 1 + this.rabbitMenaceReadiness * 0.22;
       const chaseSpeed =
         (1.8 + this.currentSceneIndex * 0.16 + this.tension * 1.2 + (this.phase === 'CONNECTOR' ? 0.14 : 0)) *
-        distanceScalar;
+        distanceScalar *
+        menaceChaseScale;
       this.rabbitMesh.position.addScaledVector(toward, chaseSpeed * dt);
       this.rabbitMesh.position.y = 1.05;
       this.tryRabbitFeint(room, playerPos, toward, now);
@@ -4426,32 +4811,39 @@ export class WonderlandGame {
       this.rabbitMesh.position.y = 1.0 + wobble;
     }
 
+    rabbitDistance = this.rabbitMesh.position.distanceTo(playerPos);
+
     this.enforceRabbitPresenceRules(room);
 
     if (this.rabbitVisible) {
-      const pulse = 1 + Math.sin(now * 10.5) * tuning.presentation.silhouettePulse * 0.08;
-      this.rabbitMesh.scale.set(pulse, pulse, pulse);
+      const profileScale = this.getRabbitVisualScale(now);
+      const silhouettePulse = 1 + Math.sin(now * 10.5) * tuning.presentation.silhouettePulse * 0.06;
+      const scale = Math.max(0.25, profileScale * silhouettePulse);
+      this.rabbitMesh.scale.set(scale, scale, scale);
       this.rabbitMesh.quaternion.copy(this.camera.quaternion);
-      const rabbitMaterial = this.rabbitMesh.material as THREE.MeshBasicMaterial;
-      const shade = 0.55 + Math.sin(now * 6.2) * 0.08 + this.tension * 0.1;
-      rabbitMaterial.color.setRGB(shade, shade * 0.94, shade * 0.52);
     } else {
       this.rabbitMesh.scale.set(1, 1, 1);
     }
 
-    const rabbitDistance = this.rabbitMesh.position.distanceTo(playerPos);
     if (rabbitDistance < 9 && this.rabbitVisible) {
       const gazeDir = new THREE.Vector3();
       this.camera.getWorldDirection(gazeDir);
       const toRabbit = new THREE.Vector3().subVectors(this.rabbitMesh.position, this.camera.position).normalize();
       const dot = gazeDir.dot(toRabbit);
+      const stareThreshold =
+        this.rabbitState === 'PRESSURE'
+          ? 0.42
+          : Math.max(0.28, 0.52 - this.rabbitMenaceReadiness * 0.16);
       if (dot > 0.94) {
         this.rabbitStareSec += dt;
       } else {
         this.rabbitStareSec = Math.max(0, this.rabbitStareSec - dt * 2);
       }
 
-      if (this.rabbitStareSec > 0.5 && this.rabbitState !== 'CHASE') {
+      if (this.rabbitStareSec > stareThreshold && this.rabbitState !== 'CHASE') {
+        const vanishBoost =
+          this.rabbitState === 'PRESSURE' ? 0.06 : this.rabbitMenaceReadiness > 0.55 ? 0.12 : 0.03;
+        this.startRabbitVanishBurst(scenePacing, vanishBoost);
         this.rabbitVisible = false;
         this.rabbitMesh.visible = false;
       }
@@ -4484,6 +4876,15 @@ export class WonderlandGame {
   }
 
   private enforceRabbitPresenceRules(room: RoomDef): void {
+    const now = nowSeconds();
+    if (
+      now < this.rabbitVanishBurstUntilSec &&
+      this.rabbitState !== 'CHASE' &&
+      this.rabbitState !== 'CAPTURE'
+    ) {
+      return;
+    }
+
     if (
       this.phase !== 'SCENE' ||
       !this.rabbitVisible ||
@@ -4511,11 +4912,19 @@ export class WonderlandGame {
     forward.normalize();
     const rabbitForward = toRabbit.clone().normalize();
     const frontDot = forward.dot(rabbitForward);
-    if (!shouldForceFrontalRetreat(frontDot, this.rabbitMode, getRabbitScenePacing(this.currentSceneIndex))) {
+    if (
+      !shouldForceFrontalRetreat(
+        frontDot,
+        this.rabbitMode,
+        getRabbitScenePacing(this.currentSceneIndex),
+        this.rabbitMenaceReadiness
+      )
+    ) {
       return;
     }
 
     const spawnPoints = room.spawnPoints.rabbit.map((spawn) => vecFromTuple(spawn));
+    const scenePacing = getRabbitScenePacing(this.currentSceneIndex);
     const sideOrRearIndexes = collectSideOrRearSpawnIndexes(
       spawnPoints,
       { x: this.camera.position.x, y: this.camera.position.y, z: this.camera.position.z },
@@ -4542,6 +4951,9 @@ export class WonderlandGame {
     this.rabbitMesh.position.set(selected.x, 1.0, selected.z);
     this.rabbitLastTeleportAt = nowSeconds();
     this.rabbitLastSpawnIndex = selectedIndex;
+    if (this.rabbitState === 'PRESSURE' || this.rabbitMenaceReadiness > 0.5) {
+      this.startRabbitVanishBurst(scenePacing);
+    }
     if (this.rabbitMode !== 'FULL_FLASH') {
       this.rabbitVisible = false;
       this.rabbitMesh.visible = false;
@@ -4824,6 +5236,7 @@ export class WonderlandGame {
       tuning.capture.cooldownMaxSec,
       () => this.rng.next()
     );
+    this.rabbitMenaceReadiness = Math.min(1, this.rabbitMenaceReadiness + 0.28);
     this.pendingMesoEventId = null;
     this.pendingMesoFireAt = -100;
 
@@ -7976,6 +8389,7 @@ export class WonderlandGame {
 
   private resetRuntimePressureState(lastConnectorTraverseAt: number, spikeBaselineAt = -100): void {
     const connectorStartedAt = lastConnectorTraverseAt > -50 ? lastConnectorTraverseAt : 0;
+    this.resetRabbitMenaceState();
     this.refreshConnectorWindow(connectorStartedAt);
     this.loadSettleUntilSec = -100;
     this.rabbitTeleportWindowUntilSec = -100;
@@ -8115,6 +8529,7 @@ export class WonderlandGame {
     this.rabbitCooldownSec = Math.max(0, state.rabbitCooldownSec ?? 0);
     this.rabbitVisible = false;
     this.rabbitMesh.visible = false;
+    this.resetRabbitMenaceState();
     this.rabbitLastSpawnIndex = -1;
     this.rabbitLastTeleportAt = now;
     this.rabbitTeleportWindowUntilSec = this.restoreWindowDeadline(state.rabbitTeleportWindowSec, now);
@@ -8181,6 +8596,8 @@ export class WonderlandGame {
   }
 
   private startNewRun(): void {
+    this.debugNowSec = null;
+    clearDebugNowOverride();
     this.clearTransientTimeouts();
     this.beatRunner.clear();
     this.clearInputLock();
@@ -8233,6 +8650,7 @@ export class WonderlandGame {
     this.rabbitState = 'STALK';
     this.rabbitVisible = false;
     this.rabbitMesh.visible = false;
+    this.resetRabbitMenaceState();
     this.rabbitLastSpawnIndex = -1;
     this.rabbitLastTeleportAt = nowSeconds();
     this.rabbitCooldownSec = 0;
@@ -8261,6 +8679,8 @@ export class WonderlandGame {
   }
 
   private showMenu(hasSave: boolean): void {
+    this.debugNowSec = null;
+    clearDebugNowOverride();
     this.phase = 'MENU';
     this.resetBrainTripVisuals();
     this.clearMicroEventEffects();
@@ -8270,7 +8690,7 @@ export class WonderlandGame {
     this.ui.menuTitle.textContent = 'WONDERLAND: YELLOW BRAINS';
 
     this.ui.menuBody.innerHTML =
-      '<p>Scene-driven haunted house FPS. 11 Brains. One way out.</p><p>Controls: WASD move, mouse look, Shift sprint, Ctrl crouch, E interact, LMB pulse, Q/RMB bomb, F6 comfort.</p>';
+      '<p>Scene-driven haunted house FPS. 11 Brains. One way out.</p><p>Controls: WASD or Arrow keys, mouse look, Shift sprint, Ctrl crouch, E/Enter interact, LMB/Space pulse, B/Q bomb, F6 comfort, M/F7 audio.</p>';
 
     this.ui.menuActions.innerHTML = '';
 
@@ -8278,7 +8698,18 @@ export class WonderlandGame {
     newRunBtn.textContent = 'Start New Run';
     newRunBtn.onclick = () => this.startNewRun();
 
+    const audioBtn = document.createElement('button');
+    const refreshAudioButtonText = (): void => {
+      audioBtn.textContent = this.getAudioMenuLabel();
+    };
+    refreshAudioButtonText();
+    audioBtn.onclick = () => {
+      this.toggleAudioMute();
+      refreshAudioButtonText();
+    };
+
     this.ui.menuActions.appendChild(newRunBtn);
+    this.ui.menuActions.appendChild(audioBtn);
 
     if (hasSave) {
       const resumeBtn = document.createElement('button');
@@ -8319,6 +8750,16 @@ export class WonderlandGame {
       this.message('Saved.', 0.8);
     };
 
+    const audioBtn = document.createElement('button');
+    const refreshAudioButtonText = (): void => {
+      audioBtn.textContent = this.getAudioMenuLabel();
+    };
+    refreshAudioButtonText();
+    audioBtn.onclick = () => {
+      this.toggleAudioMute();
+      refreshAudioButtonText();
+    };
+
     const mainBtn = document.createElement('button');
     mainBtn.textContent = 'Main Menu';
     mainBtn.onclick = () => {
@@ -8326,7 +8767,7 @@ export class WonderlandGame {
       this.showMenu(true);
     };
 
-    this.ui.menuActions.append(resumeBtn, saveBtn, mainBtn);
+    this.ui.menuActions.append(resumeBtn, saveBtn, audioBtn, mainBtn);
   }
 
   private showWinMenu(): void {

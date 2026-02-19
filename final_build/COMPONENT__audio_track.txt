@@ -1,0 +1,35 @@
+Component: Audio soundtrack integration (looping ambience)
+Purpose:
+- Add `Wonderland.wav` as the looped global game soundtrack.
+- Keep gameplay systems unchanged while adding a non-blocking ambient music layer.
+- Ensure the soundtrack starts on user-armed interaction and loops continuously.
+- Add player-facing mute control with persistence and keyboard access.
+
+Inputs:
+- `public/audio/Wonderland.wav`: master soundtrack asset.
+- `src/game/game.ts`: audio director construction and lock-state hooks.
+- `src/game/audio.ts`: existing `AudioDirector` with WebAudio cue synthesis.
+- `src/game/game.ts` menu/input layer for mute button and keybind.
+
+Outputs:
+- `AudioDirector` now accepts optional soundtrack URL/volume, creates an `HTMLAudioElement`, and loops playback.
+- `audio.start` is triggered from `onMouseDown` and `onControlsLock` in `WonderlandGame`.
+- `AudioDirector.dispose()` now stops and resets any active background track.
+- `AudioDirector` now exposes `setMuted()` and `isMutedEnabled()` and applies mute to both WebAudio master gain and music track volume.
+- Start menu and pause menu include a `Mute/Unmute` button, plus `M`/`F7` key toggle.
+- Mute preference is persisted in `window.localStorage['wonder-audio-muted']`.
+
+State:
+- `AudioDirector` tracks one active track instance, one-shot start guard, and mute state.
+- User input / pointer-lock is still the trigger that attempts playback.
+- Playback failures due to browser policies are swallowed and do not block runtime.
+
+Dependencies:
+- `public/audio/Wonderland.wav` must exist for final artifact delivery.
+- Browser autoplay policy still requires user interaction; this integration is started from lock flow.
+
+Acceptance checks:
+- Starting a run with a user click should begin background playback and continue looping.
+- Returning to destroy/cleanup should stop track and release the audio element.
+- Core gameplay and existing synthesized audio cues remain unchanged.
+- Mute control should silence both synth and background music and restore on unmute.
